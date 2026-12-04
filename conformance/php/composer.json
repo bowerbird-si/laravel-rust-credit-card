@@ -5,9 +5,11 @@
     "license": "MIT",
     "require": {
         "php": "^8.4",
-        "laravel-validation-rules/credit-card": "1.12.3"
+        "laravel-validation-rules/credit-card": "1.12.3",
+        "laravel/framework": "13.45.0"
     },
     "config": {
-        "sort-packages": true
+        "sort-packages": true,
+        "platform-check": false
     }
 }

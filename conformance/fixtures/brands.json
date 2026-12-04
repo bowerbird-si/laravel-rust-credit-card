@@ -1,0 +1,3870 @@
+{
+    "generated_by": {
+        "format_version": 1,
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "laravel-validation-rules/credit-card": "1.12.3",
+            "laravel/framework": "v13.45.0",
+            "nesbot/carbon": "3.15.2"
+        }
+    },
+    "group": "brands",
+    "cases": [
+        {
+            "id": "metadata-dankort",
+            "ability": "card.metadata",
+            "op": "brand_metadata",
+            "input": {
+                "brand": "dankort"
+            },
+            "php": {
+                "type": "debit",
+                "name": "dankort",
+                "brand": "Dankort",
+                "implements_contract": true,
+                "pattern_is_public_static": true
+            }
+        },
+        {
+            "id": "brand-dankort-valid-len-16",
+            "ability": "brand.dankort",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "5019000000000008"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "dankort",
+                "brand": "Dankort"
+            }
+        },
+        {
+            "id": "brand-dankort-direct-valid",
+            "ability": "brand.dankort",
+            "op": "card_direct",
+            "input": {
+                "brand": "dankort",
+                "value": {
+                    "kind": "string",
+                    "value": "5019000000000008"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "dankort",
+                "brand": "Dankort"
+            }
+        },
+        {
+            "id": "brand-dankort-invalid-len-15",
+            "ability": "brand.dankort",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "501900000000005"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-dankort-invalid-len-17",
+            "ability": "brand.dankort",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "50190000000000005"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-dankort-bad-luhn",
+            "ability": "brand.dankort",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "5019000000000009"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "checksum"
+            }
+        },
+        {
+            "id": "metadata-forbrugsforeningen",
+            "ability": "card.metadata",
+            "op": "brand_metadata",
+            "input": {
+                "brand": "forbrugsforeningen"
+            },
+            "php": {
+                "type": "debit",
+                "name": "forbrugsforeningen",
+                "brand": "Forbrugsforeningen",
+                "implements_contract": true,
+                "pattern_is_public_static": true
+            }
+        },
+        {
+            "id": "brand-forbrugsforeningen-valid-len-16",
+            "ability": "brand.forbrugsforeningen",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6000000000000007"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "forbrugsforeningen",
+                "brand": "Forbrugsforeningen"
+            }
+        },
+        {
+            "id": "brand-forbrugsforeningen-direct-valid",
+            "ability": "brand.forbrugsforeningen",
+            "op": "card_direct",
+            "input": {
+                "brand": "forbrugsforeningen",
+                "value": {
+                    "kind": "string",
+                    "value": "6000000000000007"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "forbrugsforeningen",
+                "brand": "Forbrugsforeningen"
+            }
+        },
+        {
+            "id": "brand-forbrugsforeningen-invalid-len-15",
+            "ability": "brand.forbrugsforeningen",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "600000000000004"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-forbrugsforeningen-invalid-len-17",
+            "ability": "brand.forbrugsforeningen",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "60000000000000004"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-forbrugsforeningen-bad-luhn",
+            "ability": "brand.forbrugsforeningen",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6000000000000008"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "checksum"
+            }
+        },
+        {
+            "id": "metadata-maestro",
+            "ability": "card.metadata",
+            "op": "brand_metadata",
+            "input": {
+                "brand": "maestro"
+            },
+            "php": {
+                "type": "debit",
+                "name": "maestro",
+                "brand": "Maestro",
+                "implements_contract": true,
+                "pattern_is_public_static": true
+            }
+        },
+        {
+            "id": "brand-maestro-valid-len-12",
+            "ability": "brand.maestro",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "501800000009"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "maestro",
+                "brand": "Maestro"
+            }
+        },
+        {
+            "id": "brand-maestro-valid-len-13",
+            "ability": "brand.maestro",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "5018000000007"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "maestro",
+                "brand": "Maestro"
+            }
+        },
+        {
+            "id": "brand-maestro-valid-len-14",
+            "ability": "brand.maestro",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "50180000000009"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "maestro",
+                "brand": "Maestro"
+            }
+        },
+        {
+            "id": "brand-maestro-valid-len-15",
+            "ability": "brand.maestro",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "501800000000007"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "maestro",
+                "brand": "Maestro"
+            }
+        },
+        {
+            "id": "brand-maestro-valid-len-16",
+            "ability": "brand.maestro",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "5018000000000009"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "maestro",
+                "brand": "Maestro"
+            }
+        },
+        {
+            "id": "brand-maestro-valid-len-17",
+            "ability": "brand.maestro",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "50180000000000007"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "maestro",
+                "brand": "Maestro"
+            }
+        },
+        {
+            "id": "brand-maestro-valid-len-18",
+            "ability": "brand.maestro",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "501800000000000009"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "maestro",
+                "brand": "Maestro"
+            }
+        },
+        {
+            "id": "brand-maestro-valid-len-19",
+            "ability": "brand.maestro",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "5018000000000000007"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "maestro",
+                "brand": "Maestro"
+            }
+        },
+        {
+            "id": "brand-maestro-direct-valid",
+            "ability": "brand.maestro",
+            "op": "card_direct",
+            "input": {
+                "brand": "maestro",
+                "value": {
+                    "kind": "string",
+                    "value": "501800000009"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "maestro",
+                "brand": "Maestro"
+            }
+        },
+        {
+            "id": "brand-maestro-invalid-len-11",
+            "ability": "brand.maestro",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "50180000007"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-maestro-invalid-len-20",
+            "ability": "brand.maestro",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "50180000000000000009"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-maestro-bad-luhn",
+            "ability": "brand.maestro",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "501800000000"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "checksum"
+            }
+        },
+        {
+            "id": "metadata-visaelectron",
+            "ability": "card.metadata",
+            "op": "brand_metadata",
+            "input": {
+                "brand": "visaelectron"
+            },
+            "php": {
+                "type": "debit",
+                "name": "visaelectron",
+                "brand": "Visa Electron",
+                "implements_contract": true,
+                "pattern_is_public_static": true
+            }
+        },
+        {
+            "id": "brand-visaelectron-valid-len-16",
+            "ability": "brand.visaelectron",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "4026000000000002"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "visaelectron",
+                "brand": "Visa Electron"
+            }
+        },
+        {
+            "id": "brand-visaelectron-valid-len-17",
+            "ability": "brand.visaelectron",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "40260000000000001"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "visaelectron",
+                "brand": "Visa Electron"
+            }
+        },
+        {
+            "id": "brand-visaelectron-direct-valid",
+            "ability": "brand.visaelectron",
+            "op": "card_direct",
+            "input": {
+                "brand": "visaelectron",
+                "value": {
+                    "kind": "string",
+                    "value": "4026000000000002"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "visaelectron",
+                "brand": "Visa Electron"
+            }
+        },
+        {
+            "id": "brand-visaelectron-invalid-len-15",
+            "ability": "brand.visaelectron",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "402600000000001"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-visaelectron-invalid-len-18",
+            "ability": "brand.visaelectron",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "402600000000000002"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-visaelectron-bad-luhn",
+            "ability": "brand.visaelectron",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "4026000000000003"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "checksum"
+            }
+        },
+        {
+            "id": "metadata-elo",
+            "ability": "card.metadata",
+            "op": "brand_metadata",
+            "input": {
+                "brand": "elo"
+            },
+            "php": {
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo",
+                "implements_contract": true,
+                "pattern_is_public_static": true
+            }
+        },
+        {
+            "id": "brand-elo-valid-len-16",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "4011780000000006"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-direct-valid",
+            "ability": "brand.elo",
+            "op": "card_direct",
+            "input": {
+                "brand": "elo",
+                "value": {
+                    "kind": "string",
+                    "value": "4011780000000006"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-invalid-len-15",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "401178000000009"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-elo-invalid-len-17",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "40117800000000009"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-elo-bad-luhn",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "4011780000000007"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "checksum"
+            }
+        },
+        {
+            "id": "metadata-amex",
+            "ability": "card.metadata",
+            "op": "brand_metadata",
+            "input": {
+                "brand": "amex"
+            },
+            "php": {
+                "type": "credit",
+                "name": "amex",
+                "brand": "American Express",
+                "implements_contract": true,
+                "pattern_is_public_static": true
+            }
+        },
+        {
+            "id": "brand-amex-valid-len-15",
+            "ability": "brand.amex",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "340000000000009"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "amex",
+                "brand": "American Express"
+            }
+        },
+        {
+            "id": "brand-amex-valid-len-16",
+            "ability": "brand.amex",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "3400000000000000"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "amex",
+                "brand": "American Express"
+            }
+        },
+        {
+            "id": "brand-amex-direct-valid",
+            "ability": "brand.amex",
+            "op": "card_direct",
+            "input": {
+                "brand": "amex",
+                "value": {
+                    "kind": "string",
+                    "value": "340000000000009"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "amex",
+                "brand": "American Express"
+            }
+        },
+        {
+            "id": "brand-amex-invalid-len-14",
+            "ability": "brand.amex",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "34000000000000"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-amex-invalid-len-17",
+            "ability": "brand.amex",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "34000000000000009"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-amex-bad-luhn",
+            "ability": "card.luhn-checksum",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "340000000000000"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "checksum"
+            }
+        },
+        {
+            "id": "metadata-dinersclub",
+            "ability": "card.metadata",
+            "op": "brand_metadata",
+            "input": {
+                "brand": "dinersclub"
+            },
+            "php": {
+                "type": "credit",
+                "name": "dinersclub",
+                "brand": "Diners Club International",
+                "implements_contract": true,
+                "pattern_is_public_static": true
+            }
+        },
+        {
+            "id": "brand-dinersclub-valid-len-14",
+            "ability": "brand.dinersclub",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "30000000000004"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "dinersclub",
+                "brand": "Diners Club International"
+            }
+        },
+        {
+            "id": "brand-dinersclub-direct-valid",
+            "ability": "brand.dinersclub",
+            "op": "card_direct",
+            "input": {
+                "brand": "dinersclub",
+                "value": {
+                    "kind": "string",
+                    "value": "30000000000004"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "dinersclub",
+                "brand": "Diners Club International"
+            }
+        },
+        {
+            "id": "brand-dinersclub-invalid-len-13",
+            "ability": "brand.dinersclub",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "3000000000007"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-dinersclub-invalid-len-15",
+            "ability": "brand.dinersclub",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "300000000000007"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-dinersclub-bad-luhn",
+            "ability": "brand.dinersclub",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "30000000000005"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "checksum"
+            }
+        },
+        {
+            "id": "metadata-discover",
+            "ability": "card.metadata",
+            "op": "brand_metadata",
+            "input": {
+                "brand": "discover"
+            },
+            "php": {
+                "type": "credit",
+                "name": "discover",
+                "brand": "Discover",
+                "implements_contract": true,
+                "pattern_is_public_static": true
+            }
+        },
+        {
+            "id": "brand-discover-valid-len-16",
+            "ability": "brand.discover",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6011000000000004"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "discover",
+                "brand": "Discover"
+            }
+        },
+        {
+            "id": "brand-discover-direct-valid",
+            "ability": "brand.discover",
+            "op": "card_direct",
+            "input": {
+                "brand": "discover",
+                "value": {
+                    "kind": "string",
+                    "value": "6011000000000004"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "discover",
+                "brand": "Discover"
+            }
+        },
+        {
+            "id": "brand-discover-invalid-len-15",
+            "ability": "brand.discover",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "601100000000001"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-discover-invalid-len-17",
+            "ability": "brand.discover",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "60110000000000001"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-discover-bad-luhn",
+            "ability": "brand.discover",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6011000000000005"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "checksum"
+            }
+        },
+        {
+            "id": "metadata-jcb",
+            "ability": "card.metadata",
+            "op": "brand_metadata",
+            "input": {
+                "brand": "jcb"
+            },
+            "php": {
+                "type": "credit",
+                "name": "jcb",
+                "brand": "JCB",
+                "implements_contract": true,
+                "pattern_is_public_static": true
+            }
+        },
+        {
+            "id": "brand-jcb-valid-len-16",
+            "ability": "brand.jcb",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "3528000000000007"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "jcb",
+                "brand": "JCB"
+            }
+        },
+        {
+            "id": "brand-jcb-valid-len-17",
+            "ability": "brand.jcb",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "35280000000000007"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "jcb",
+                "brand": "JCB"
+            }
+        },
+        {
+            "id": "brand-jcb-valid-len-18",
+            "ability": "brand.jcb",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "352800000000000007"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "jcb",
+                "brand": "JCB"
+            }
+        },
+        {
+            "id": "brand-jcb-valid-len-19",
+            "ability": "brand.jcb",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "3528000000000000007"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "jcb",
+                "brand": "JCB"
+            }
+        },
+        {
+            "id": "brand-jcb-direct-valid",
+            "ability": "brand.jcb",
+            "op": "card_direct",
+            "input": {
+                "brand": "jcb",
+                "value": {
+                    "kind": "string",
+                    "value": "3528000000000007"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "jcb",
+                "brand": "JCB"
+            }
+        },
+        {
+            "id": "brand-jcb-invalid-len-15",
+            "ability": "brand.jcb",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "352800000000007"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-jcb-invalid-len-20",
+            "ability": "brand.jcb",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "35280000000000000007"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-jcb-bad-luhn",
+            "ability": "brand.jcb",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "3528000000000008"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "checksum"
+            }
+        },
+        {
+            "id": "metadata-hipercard",
+            "ability": "card.metadata",
+            "op": "brand_metadata",
+            "input": {
+                "brand": "hipercard"
+            },
+            "php": {
+                "type": "credit",
+                "name": "hipercard",
+                "brand": "Hipercard",
+                "implements_contract": true,
+                "pattern_is_public_static": true
+            }
+        },
+        {
+            "id": "brand-hipercard-valid-len-16",
+            "ability": "brand.hipercard",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6062820000000003"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "hipercard",
+                "brand": "Hipercard"
+            }
+        },
+        {
+            "id": "brand-hipercard-valid-len-19",
+            "ability": "brand.hipercard",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6062820000000000002"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "hipercard",
+                "brand": "Hipercard"
+            }
+        },
+        {
+            "id": "brand-hipercard-direct-valid",
+            "ability": "brand.hipercard",
+            "op": "card_direct",
+            "input": {
+                "brand": "hipercard",
+                "value": {
+                    "kind": "string",
+                    "value": "6062820000000003"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "hipercard",
+                "brand": "Hipercard"
+            }
+        },
+        {
+            "id": "brand-hipercard-invalid-len-15",
+            "ability": "brand.hipercard",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "606282000000002"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "card_not_found"
+            }
+        },
+        {
+            "id": "brand-hipercard-invalid-len-17",
+            "ability": "brand.hipercard",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "60628200000000002"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-hipercard-invalid-len-18",
+            "ability": "brand.hipercard",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "606282000000000003"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-hipercard-invalid-len-20",
+            "ability": "brand.hipercard",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "60628200000000000003"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-hipercard-bad-luhn",
+            "ability": "brand.hipercard",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6062820000000004"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "checksum"
+            }
+        },
+        {
+            "id": "metadata-mastercard",
+            "ability": "card.metadata",
+            "op": "brand_metadata",
+            "input": {
+                "brand": "mastercard"
+            },
+            "php": {
+                "type": "credit",
+                "name": "mastercard",
+                "brand": "Mastercard",
+                "implements_contract": true,
+                "pattern_is_public_static": true
+            }
+        },
+        {
+            "id": "brand-mastercard-valid-len-16",
+            "ability": "brand.mastercard",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "5100000000000008"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "mastercard",
+                "brand": "Mastercard"
+            }
+        },
+        {
+            "id": "brand-mastercard-direct-valid",
+            "ability": "brand.mastercard",
+            "op": "card_direct",
+            "input": {
+                "brand": "mastercard",
+                "value": {
+                    "kind": "string",
+                    "value": "5100000000000008"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "mastercard",
+                "brand": "Mastercard"
+            }
+        },
+        {
+            "id": "brand-mastercard-invalid-len-15",
+            "ability": "brand.mastercard",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "510000000000003"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-mastercard-invalid-len-17",
+            "ability": "brand.mastercard",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "51000000000000003"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-mastercard-bad-luhn",
+            "ability": "brand.mastercard",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "5100000000000009"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "checksum"
+            }
+        },
+        {
+            "id": "metadata-unionpay",
+            "ability": "card.metadata",
+            "op": "brand_metadata",
+            "input": {
+                "brand": "unionpay"
+            },
+            "php": {
+                "type": "credit",
+                "name": "unionpay",
+                "brand": "Union Pay",
+                "implements_contract": true,
+                "pattern_is_public_static": true
+            }
+        },
+        {
+            "id": "brand-unionpay-valid-len-16",
+            "ability": "brand.unionpay",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6200000000000005"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "unionpay",
+                "brand": "Union Pay"
+            }
+        },
+        {
+            "id": "brand-unionpay-valid-len-17",
+            "ability": "brand.unionpay",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "62000000000000000"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "unionpay",
+                "brand": "Union Pay"
+            }
+        },
+        {
+            "id": "brand-unionpay-valid-len-18",
+            "ability": "brand.unionpay",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "620000000000000005"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "unionpay",
+                "brand": "Union Pay"
+            }
+        },
+        {
+            "id": "brand-unionpay-valid-len-19",
+            "ability": "brand.unionpay",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6200000000000000000"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "unionpay",
+                "brand": "Union Pay"
+            }
+        },
+        {
+            "id": "brand-unionpay-direct-valid",
+            "ability": "brand.unionpay",
+            "op": "card_direct",
+            "input": {
+                "brand": "unionpay",
+                "value": {
+                    "kind": "string",
+                    "value": "6200000000000005"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "unionpay",
+                "brand": "Union Pay"
+            }
+        },
+        {
+            "id": "brand-unionpay-invalid-len-15",
+            "ability": "brand.unionpay",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "620000000000000"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-unionpay-invalid-len-20",
+            "ability": "brand.unionpay",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "62000000000000000005"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-unionpay-bad-luhn",
+            "ability": "card.luhn-checksum",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6200000000000006"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "unionpay",
+                "brand": "Union Pay"
+            }
+        },
+        {
+            "id": "metadata-visa",
+            "ability": "card.metadata",
+            "op": "brand_metadata",
+            "input": {
+                "brand": "visa"
+            },
+            "php": {
+                "type": "credit",
+                "name": "visa",
+                "brand": "Visa",
+                "implements_contract": true,
+                "pattern_is_public_static": true
+            }
+        },
+        {
+            "id": "brand-visa-valid-len-13",
+            "ability": "brand.visa",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "4111000000001"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "visa",
+                "brand": "Visa"
+            }
+        },
+        {
+            "id": "brand-visa-valid-len-16",
+            "ability": "brand.visa",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "4111000000000008"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "visa",
+                "brand": "Visa"
+            }
+        },
+        {
+            "id": "brand-visa-direct-valid",
+            "ability": "brand.visa",
+            "op": "card_direct",
+            "input": {
+                "brand": "visa",
+                "value": {
+                    "kind": "string",
+                    "value": "4111000000001"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "visa",
+                "brand": "Visa"
+            }
+        },
+        {
+            "id": "brand-visa-invalid-len-12",
+            "ability": "brand.visa",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "411100000008"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-visa-invalid-len-14",
+            "ability": "brand.visa",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "41110000000008"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-visa-invalid-len-15",
+            "ability": "brand.visa",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "411100000000001"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-visa-invalid-len-17",
+            "ability": "brand.visa",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "41110000000000001"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-visa-bad-luhn",
+            "ability": "card.luhn-checksum",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "4111000000002"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "checksum"
+            }
+        },
+        {
+            "id": "metadata-mir",
+            "ability": "card.metadata",
+            "op": "brand_metadata",
+            "input": {
+                "brand": "mir"
+            },
+            "php": {
+                "type": "credit",
+                "name": "mir",
+                "brand": "Mir",
+                "implements_contract": true,
+                "pattern_is_public_static": true
+            }
+        },
+        {
+            "id": "brand-mir-valid-len-16",
+            "ability": "brand.mir",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "2200000000000004"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "mir",
+                "brand": "Mir"
+            }
+        },
+        {
+            "id": "brand-mir-direct-valid",
+            "ability": "brand.mir",
+            "op": "card_direct",
+            "input": {
+                "brand": "mir",
+                "value": {
+                    "kind": "string",
+                    "value": "2200000000000004"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "mir",
+                "brand": "Mir"
+            }
+        },
+        {
+            "id": "brand-mir-invalid-len-15",
+            "ability": "brand.mir",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "220000000000004"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-mir-invalid-len-17",
+            "ability": "brand.mir",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "22000000000000004"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-mir-bad-luhn",
+            "ability": "brand.mir",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "2200000000000005"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "checksum"
+            }
+        },
+        {
+            "id": "metadata-troy",
+            "ability": "card.metadata",
+            "op": "brand_metadata",
+            "input": {
+                "brand": "troy"
+            },
+            "php": {
+                "type": "credit",
+                "name": "troy",
+                "brand": "Troy",
+                "implements_contract": true,
+                "pattern_is_public_static": true
+            }
+        },
+        {
+            "id": "brand-troy-valid-len-16",
+            "ability": "brand.troy",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "9792010000000002"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "troy",
+                "brand": "Troy"
+            }
+        },
+        {
+            "id": "brand-troy-direct-valid",
+            "ability": "brand.troy",
+            "op": "card_direct",
+            "input": {
+                "brand": "troy",
+                "value": {
+                    "kind": "string",
+                    "value": "9792010000000002"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "troy",
+                "brand": "Troy"
+            }
+        },
+        {
+            "id": "brand-troy-invalid-len-15",
+            "ability": "brand.troy",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "979201000000001"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-troy-invalid-len-17",
+            "ability": "brand.troy",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "97920100000000001"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-troy-bad-luhn",
+            "ability": "brand.troy",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "9792010000000003"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "checksum"
+            }
+        },
+        {
+            "id": "brand-maestro-prefix-5020",
+            "ability": "brand.maestro",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "5020000000000005"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "maestro",
+                "brand": "Maestro"
+            }
+        },
+        {
+            "id": "brand-maestro-prefix-5030",
+            "ability": "brand.maestro",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "5030000000000003"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "maestro",
+                "brand": "Maestro"
+            }
+        },
+        {
+            "id": "brand-maestro-prefix-5050",
+            "ability": "brand.maestro",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "5050000000000008"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "maestro",
+                "brand": "Maestro"
+            }
+        },
+        {
+            "id": "brand-maestro-prefix-5600",
+            "ability": "brand.maestro",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "5600000000000003"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "maestro",
+                "brand": "Maestro"
+            }
+        },
+        {
+            "id": "brand-maestro-prefix-5700",
+            "ability": "brand.maestro",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "5700000000000002"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "maestro",
+                "brand": "Maestro"
+            }
+        },
+        {
+            "id": "brand-maestro-prefix-5800",
+            "ability": "brand.maestro",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "5800000000000001"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "maestro",
+                "brand": "Maestro"
+            }
+        },
+        {
+            "id": "brand-maestro-prefix-6100",
+            "ability": "brand.maestro",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6100000000000006"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "maestro",
+                "brand": "Maestro"
+            }
+        },
+        {
+            "id": "brand-maestro-prefix-6390",
+            "ability": "brand.maestro",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6390000000000005"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "maestro",
+                "brand": "Maestro"
+            }
+        },
+        {
+            "id": "brand-maestro-prefix-6700",
+            "ability": "brand.maestro",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6700000000000000"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "maestro",
+                "brand": "Maestro"
+            }
+        },
+        {
+            "id": "brand-maestro-prefix-6800",
+            "ability": "brand.maestro",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6800000000000009"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "maestro",
+                "brand": "Maestro"
+            }
+        },
+        {
+            "id": "brand-maestro-prefix-6900",
+            "ability": "brand.maestro",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6900000000000008"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "maestro",
+                "brand": "Maestro"
+            }
+        },
+        {
+            "id": "brand-visaelectron-prefix-417500",
+            "ability": "brand.visaelectron",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "4175000000000001"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "visaelectron",
+                "brand": "Visa Electron"
+            }
+        },
+        {
+            "id": "brand-visaelectron-prefix-4405",
+            "ability": "brand.visaelectron",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "4405000000000003"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "visaelectron",
+                "brand": "Visa Electron"
+            }
+        },
+        {
+            "id": "brand-visaelectron-prefix-4508",
+            "ability": "brand.visaelectron",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "4508000000000009"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "visaelectron",
+                "brand": "Visa Electron"
+            }
+        },
+        {
+            "id": "brand-visaelectron-prefix-4844",
+            "ability": "brand.visaelectron",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "4844000000000002"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "visaelectron",
+                "brand": "Visa Electron"
+            }
+        },
+        {
+            "id": "brand-visaelectron-prefix-4913",
+            "ability": "brand.visaelectron",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "4913000000000008"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "visaelectron",
+                "brand": "Visa Electron"
+            }
+        },
+        {
+            "id": "brand-visaelectron-prefix-4917",
+            "ability": "brand.visaelectron",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "4917000000000004"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "visaelectron",
+                "brand": "Visa Electron"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-401179",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "4011790000000005"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-431274",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "4312740000000006"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-438935",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "4389350000000002"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-451416",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "4514160000000003"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-457393",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "4573930000000007"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-457631",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "4576310000000009"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-457632",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "4576320000000008"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-504175",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "5041750000000000"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-506699",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "5066990000000002"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-506700",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "5067000000000009"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-506778",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "5067780000000006"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-509000",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "5090000000000000"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-509999",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "5099990000000003"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-627780",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6277800000000006"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-636297",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6362970000000003"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-636368",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6363680000000007"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-650031",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6500310000000005"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-650033",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6500330000000003"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-650035",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6500350000000001"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-650051",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6500510000000000"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-650405",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6504050000000003"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-650439",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6504390000000003"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-650480",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6504800000000001"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-650538",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6505380000000003"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-650541",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6505410000000008"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-650598",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6505980000000000"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-650700",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6507000000000005"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-650718",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6507180000000005"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-650720",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6507200000000001"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-650727",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6507270000000004"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-650901",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6509010000000002"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-650920",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6509200000000009"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-651652",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6516520000000001"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-651679",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6516790000000000"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-655000",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6550000000000001"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-655019",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6550190000000000"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-655021",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6550210000000006"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-elo-prefix-655058",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6550580000000002"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "brand-amex-prefix-3700",
+            "ability": "brand.amex",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "370000000000002"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "amex",
+                "brand": "American Express"
+            }
+        },
+        {
+            "id": "brand-dinersclub-prefix-3050",
+            "ability": "brand.dinersclub",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "30500000000003"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "dinersclub",
+                "brand": "Diners Club International"
+            }
+        },
+        {
+            "id": "brand-dinersclub-prefix-3600",
+            "ability": "brand.dinersclub",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "36000000000008"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "dinersclub",
+                "brand": "Diners Club International"
+            }
+        },
+        {
+            "id": "brand-dinersclub-prefix-3800",
+            "ability": "brand.dinersclub",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "38000000000006"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "dinersclub",
+                "brand": "Diners Club International"
+            }
+        },
+        {
+            "id": "brand-dinersclub-prefix-3841",
+            "ability": "brand.dinersclub",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "38410000000007"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "dinersclub",
+                "brand": "Diners Club International"
+            }
+        },
+        {
+            "id": "brand-discover-prefix-622126",
+            "ability": "brand.discover",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6221260000000000"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "discover",
+                "brand": "Discover"
+            }
+        },
+        {
+            "id": "brand-discover-prefix-622925",
+            "ability": "brand.discover",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6229250000000003"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "discover",
+                "brand": "Discover"
+            }
+        },
+        {
+            "id": "brand-discover-prefix-6440",
+            "ability": "brand.discover",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6440000000000005"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "discover",
+                "brand": "Discover"
+            }
+        },
+        {
+            "id": "brand-discover-prefix-6490",
+            "ability": "brand.discover",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6490000000000004"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "discover",
+                "brand": "Discover"
+            }
+        },
+        {
+            "id": "brand-discover-prefix-6500",
+            "ability": "brand.discover",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6500000000000002"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "discover",
+                "brand": "Discover"
+            }
+        },
+        {
+            "id": "brand-jcb-prefix-1800",
+            "ability": "brand.jcb",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "1800000000000000"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "jcb",
+                "brand": "JCB"
+            }
+        },
+        {
+            "id": "brand-jcb-prefix-2131",
+            "ability": "brand.jcb",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "2131000000000008"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "jcb",
+                "brand": "JCB"
+            }
+        },
+        {
+            "id": "brand-jcb-prefix-35000",
+            "ability": "brand.jcb",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "3500000000000009"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "jcb",
+                "brand": "JCB"
+            }
+        },
+        {
+            "id": "brand-jcb-prefix-35999",
+            "ability": "brand.jcb",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "3599900000000002"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "jcb",
+                "brand": "JCB"
+            }
+        },
+        {
+            "id": "brand-mastercard-prefix-5000",
+            "ability": "brand.mastercard",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "5000000000000009"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "mastercard",
+                "brand": "Mastercard"
+            }
+        },
+        {
+            "id": "brand-mastercard-prefix-5200",
+            "ability": "brand.mastercard",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "5200000000000007"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "mastercard",
+                "brand": "Mastercard"
+            }
+        },
+        {
+            "id": "brand-mastercard-prefix-5500",
+            "ability": "brand.mastercard",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "5500000000000004"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "mastercard",
+                "brand": "Mastercard"
+            }
+        },
+        {
+            "id": "brand-mastercard-prefix-2221",
+            "ability": "brand.mastercard",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "2221000000000009"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "mastercard",
+                "brand": "Mastercard"
+            }
+        },
+        {
+            "id": "brand-mastercard-prefix-2229",
+            "ability": "brand.mastercard",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "2229000000000001"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "mastercard",
+                "brand": "Mastercard"
+            }
+        },
+        {
+            "id": "brand-mastercard-prefix-2230",
+            "ability": "brand.mastercard",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "2230000000000008"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "mastercard",
+                "brand": "Mastercard"
+            }
+        },
+        {
+            "id": "brand-mastercard-prefix-2300",
+            "ability": "brand.mastercard",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "2300000000000003"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "mastercard",
+                "brand": "Mastercard"
+            }
+        },
+        {
+            "id": "brand-mastercard-prefix-2600",
+            "ability": "brand.mastercard",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "2600000000000000"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "mastercard",
+                "brand": "Mastercard"
+            }
+        },
+        {
+            "id": "brand-mastercard-prefix-2700",
+            "ability": "brand.mastercard",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "2700000000000009"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "mastercard",
+                "brand": "Mastercard"
+            }
+        },
+        {
+            "id": "brand-mastercard-prefix-2710",
+            "ability": "brand.mastercard",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "2710000000000007"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "mastercard",
+                "brand": "Mastercard"
+            }
+        },
+        {
+            "id": "brand-mastercard-prefix-2720",
+            "ability": "brand.mastercard",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "2720000000000005"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "mastercard",
+                "brand": "Mastercard"
+            }
+        },
+        {
+            "id": "brand-unionpay-prefix-622127",
+            "ability": "brand.unionpay",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6221270000000009"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "unionpay",
+                "brand": "Union Pay"
+            }
+        },
+        {
+            "id": "brand-unionpay-prefix-622924",
+            "ability": "brand.unionpay",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6229240000000004"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "unionpay",
+                "brand": "Union Pay"
+            }
+        },
+        {
+            "id": "brand-unionpay-prefix-627000",
+            "ability": "brand.unionpay",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6270000000000000"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "unionpay",
+                "brand": "Union Pay"
+            }
+        },
+        {
+            "id": "brand-troy-prefix-900000",
+            "ability": "brand.troy",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "9000000000000001"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "troy",
+                "brand": "Troy"
+            }
+        },
+        {
+            "id": "brand-troy-prefix-979202",
+            "ability": "brand.troy",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "9792020000000001"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "troy",
+                "brand": "Troy"
+            }
+        },
+        {
+            "id": "brand-troy-prefix-979288",
+            "ability": "brand.troy",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "9792880000000008"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "troy",
+                "brand": "Troy"
+            }
+        },
+        {
+            "id": "elo-gap-506779-to-mc",
+            "ability": "factory.priority-order",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "5067790000000005"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "mastercard",
+                "brand": "Mastercard"
+            }
+        },
+        {
+            "id": "elo-gap-650034-to-discover",
+            "ability": "factory.priority-order",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6500340000000002"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "discover",
+                "brand": "Discover"
+            }
+        },
+        {
+            "id": "elo-gap-650539-to-discover",
+            "ability": "factory.priority-order",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6505390000000002"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "discover",
+                "brand": "Discover"
+            }
+        },
+        {
+            "id": "elo-gap-655020-to-discover",
+            "ability": "factory.priority-order",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6550200000000007"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "discover",
+                "brand": "Discover"
+            }
+        },
+        {
+            "id": "mc-gap-2220-not-found",
+            "ability": "brand.mastercard",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "2220000000000000"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "card_not_found"
+            }
+        },
+        {
+            "id": "mc-gap-2721-not-found",
+            "ability": "brand.mastercard",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "2721000000000004"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "card_not_found"
+            }
+        },
+        {
+            "id": "priority-visaelectron-13-does-not-fallback-to-visa",
+            "ability": "factory.priority-order",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "4026000000001"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "priority-elo-401178-13-does-not-fallback-to-visa",
+            "ability": "factory.priority-order",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "4011780000009"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "priority-elo-504175-before-mastercard",
+            "ability": "factory.priority-order",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "5041750000000000"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "elo",
+                "brand": "Elo"
+            }
+        },
+        {
+            "id": "priority-elo-627780-before-unionpay-bad-luhn",
+            "ability": "factory.priority-order",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6277800000000007"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "checksum"
+            }
+        },
+        {
+            "id": "priority-dankort-5019-before-mastercard",
+            "ability": "factory.priority-order",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "5019000000000008"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "dankort",
+                "brand": "Dankort"
+            }
+        },
+        {
+            "id": "priority-maestro-5018-before-mastercard",
+            "ability": "factory.priority-order",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "5018000000000009"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "maestro",
+                "brand": "Maestro"
+            }
+        },
+        {
+            "id": "priority-dinersclub-shadows-hipercard-3841",
+            "ability": "factory.priority-order",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "3841000000000000004"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-hipercard-direct-3841-19-valid",
+            "ability": "brand.hipercard",
+            "op": "card_direct",
+            "input": {
+                "brand": "hipercard",
+                "value": {
+                    "kind": "string",
+                    "value": "3841000000000000004"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "hipercard",
+                "brand": "Hipercard"
+            }
+        },
+        {
+            "id": "brand-hipercard-direct-606282-13-pattern",
+            "ability": "brand.hipercard",
+            "op": "card_direct",
+            "input": {
+                "brand": "hipercard",
+                "value": {
+                    "kind": "string",
+                    "value": "6062820000002"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "pattern"
+            }
+        },
+        {
+            "id": "brand-hipercard-factory-606282-13-not-found",
+            "ability": "brand.hipercard",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6062820000002"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "card_not_found"
+            }
+        },
+        {
+            "id": "brand-hipercard-unanchored-overlength",
+            "ability": "brand.hipercard",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "11113841000000000000004"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-troy-excluded-979200",
+            "ability": "brand.troy",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "9792000000000003"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "card_not_found"
+            }
+        },
+        {
+            "id": "brand-troy-excluded-979289",
+            "ability": "brand.troy",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "9792890000000007"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "card_not_found"
+            }
+        },
+        {
+            "id": "card-direct-visa-rejects-mastercard-pattern",
+            "ability": "card.set-number",
+            "op": "card_direct",
+            "input": {
+                "brand": "visa",
+                "value": {
+                    "kind": "string",
+                    "value": "5100000000000008"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "pattern"
+            }
+        },
+        {
+            "id": "brand-visaelectron-direct-rejects-plain-visa",
+            "ability": "brand.visaelectron",
+            "op": "card_direct",
+            "input": {
+                "brand": "visaelectron",
+                "value": {
+                    "kind": "string",
+                    "value": "4111000000000008"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "pattern"
+            }
+        },
+        {
+            "id": "brand-troy-prefix-979200-adjacent-979201",
+            "ability": "brand.troy",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "9792010000000002"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "troy",
+                "brand": "Troy"
+            }
+        },
+        {
+            "id": "brand-troy-prefix-979289-adjacent-979290",
+            "ability": "brand.troy",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "9792900000000004"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "troy",
+                "brand": "Troy"
+            }
+        },
+        {
+            "id": "brand-mir-vs-mastercard-2221-boundary",
+            "ability": "factory.priority-order",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "2221000000000009"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "mastercard",
+                "brand": "Mastercard"
+            }
+        },
+        {
+            "id": "brand-mir-2209-vs-mastercard-2210",
+            "ability": "factory.priority-order",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "2210000000000002"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "card_not_found"
+            }
+        },
+        {
+            "id": "brand-discover-622125-below-range-to-unionpay",
+            "ability": "factory.priority-order",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6221250000000001"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "unionpay",
+                "brand": "Union Pay"
+            }
+        },
+        {
+            "id": "brand-discover-622126-boundary",
+            "ability": "factory.priority-order",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6221260000000000"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "discover",
+                "brand": "Discover"
+            }
+        },
+        {
+            "id": "brand-unionpay-622126-length-17-fails-luhn-not-applied",
+            "ability": "brand.unionpay",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "62212600000000001"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "brand-unionpay-direct-bad-luhn-valid",
+            "ability": "brand.unionpay",
+            "op": "card_direct",
+            "input": {
+                "brand": "unionpay",
+                "value": {
+                    "kind": "string",
+                    "value": "6200000000000006"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "unionpay",
+                "brand": "Union Pay"
+            }
+        },
+        {
+            "id": "brand-unionpay-bad-luhn-length-19-valid",
+            "ability": "card.luhn-checksum",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6200000000000000001"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "unionpay",
+                "brand": "Union Pay"
+            }
+        },
+        {
+            "id": "brand-visa-direct-bad-luhn-invalid",
+            "ability": "card.luhn-checksum",
+            "op": "card_direct",
+            "input": {
+                "brand": "visa",
+                "value": {
+                    "kind": "string",
+                    "value": "4111000000000009"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "checksum"
+            }
+        },
+        {
+            "id": "brand-visa-direct-13-valid",
+            "ability": "brand.visa",
+            "op": "card_direct",
+            "input": {
+                "brand": "visa",
+                "value": {
+                    "kind": "string",
+                    "value": "4111000000001"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "visa",
+                "brand": "Visa"
+            }
+        },
+        {
+            "id": "brand-visa-direct-14-pattern-order-length-first",
+            "ability": "brand.visa",
+            "op": "card_direct",
+            "input": {
+                "brand": "visa",
+                "value": {
+                    "kind": "string",
+                    "value": "41110000000008"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "card-direct-visa-wrong-brand-bad-luhn-reports-checksum-first",
+            "ability": "card.is-valid-number",
+            "op": "card_direct",
+            "input": {
+                "brand": "visa",
+                "value": {
+                    "kind": "string",
+                    "value": "5100000000000009"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "checksum"
+            }
+        },
+        {
+            "id": "card-direct-visa-wrong-brand-bad-length-reports-length-first",
+            "ability": "card.is-valid-number",
+            "op": "card_direct",
+            "input": {
+                "brand": "visa",
+                "value": {
+                    "kind": "string",
+                    "value": "510000000000003"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "card-direct-amex-grouped-with-newlines-valid",
+            "ability": "card.set-number",
+            "op": "card_direct",
+            "input": {
+                "brand": "amex",
+                "value": {
+                    "kind": "string",
+                    "value": "3700\n000000\n00002"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "amex",
+                "brand": "American Express"
+            }
+        },
+        {
+            "id": "card-direct-hipercard-3841-17-length",
+            "ability": "brand.hipercard",
+            "op": "card_direct",
+            "input": {
+                "brand": "hipercard",
+                "value": {
+                    "kind": "string",
+                    "value": "38410000000000004"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "card-direct-hipercard-unanchored-inner-match-length",
+            "ability": "brand.hipercard",
+            "op": "card_direct",
+            "input": {
+                "brand": "hipercard",
+                "value": {
+                    "kind": "string",
+                    "value": "003841000000000000004"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        }
+    ]
+}

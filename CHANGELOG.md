@@ -9,3 +9,9 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 ### Added
 
 - The package scaffold.
+- `design/SPEC.md`: the behaviour specification the implementation follows, written from public
+  specifications and the PHP package's observed behaviour. The package is an independent
+  implementation of an Apache-2.0 upstream.
+- The threat model and the decision to implement independently.
+- PHP parity fixtures: 587 cases run through laravel-validation-rules/credit-card 1.12.3, and the
+  42-ability coverage matrix in `parity.toml`. No ability is implemented yet.

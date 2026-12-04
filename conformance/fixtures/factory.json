@@ -1,0 +1,806 @@
+{
+    "generated_by": {
+        "format_version": 1,
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "laravel-validation-rules/credit-card": "1.12.3",
+            "laravel/framework": "v13.45.0",
+            "nesbot/carbon": "3.15.2"
+        }
+    },
+    "group": "factory",
+    "cases": [
+        {
+            "id": "factory-visa-string",
+            "ability": "factory.make-from-number",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "4111111111111111"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "visa",
+                "brand": "Visa"
+            }
+        },
+        {
+            "id": "factory-visa-int",
+            "ability": "factory.make-from-number",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "int",
+                    "value": 4111111111111111
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "visa",
+                "brand": "Visa"
+            }
+        },
+        {
+            "id": "factory-unknown-prefix",
+            "ability": "factory.make-from-number",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "1234000000000006"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "card_not_found"
+            }
+        },
+        {
+            "id": "factory-amex-too-short-prefix-2",
+            "ability": "factory.make-from-number",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "34"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "card_not_found"
+            }
+        },
+        {
+            "id": "factory-amex-prefix-3-short-len",
+            "ability": "factory.make-from-number",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "340"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "factory-diners-too-short-prefix-3",
+            "ability": "factory.make-from-number",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "300"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "card_not_found"
+            }
+        },
+        {
+            "id": "factory-jcb-too-short-prefix-4",
+            "ability": "factory.make-from-number",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "3500"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "card_not_found"
+            }
+        },
+        {
+            "id": "factory-empty-string",
+            "ability": "factory.make-from-number",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": ""
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "card_not_found"
+            }
+        },
+        {
+            "id": "factory-zero-string",
+            "ability": "factory.make-from-number",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "0"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "card_not_found"
+            }
+        },
+        {
+            "id": "factory-int-zero",
+            "ability": "factory.make-from-number",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "int",
+                    "value": 0
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "card_not_found"
+            }
+        },
+        {
+            "id": "factory-negative-int",
+            "ability": "factory.make-from-number",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "int",
+                    "value": -4111
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "card_not_found"
+            }
+        },
+        {
+            "id": "factory-null",
+            "ability": "factory.non-string-input",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "null"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "invalid_type"
+            }
+        },
+        {
+            "id": "factory-array",
+            "ability": "factory.non-string-input",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "array",
+                    "value": [
+                        {
+                            "kind": "string",
+                            "value": "4111111111111111"
+                        }
+                    ]
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "invalid_type"
+            }
+        },
+        {
+            "id": "factory-bool-true",
+            "ability": "factory.non-string-input",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "bool",
+                    "value": true
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "invalid_type"
+            }
+        },
+        {
+            "id": "factory-bool-false",
+            "ability": "factory.non-string-input",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "bool",
+                    "value": false
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "invalid_type"
+            }
+        },
+        {
+            "id": "factory-float",
+            "ability": "factory.non-string-input",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "float",
+                    "value": 4111.5
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "invalid_type"
+            }
+        },
+        {
+            "id": "factory-spaces-grouped-visa",
+            "ability": "factory.whitespace",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "4111 1111 1111 1111"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "visa",
+                "brand": "Visa"
+            }
+        },
+        {
+            "id": "factory-trailing-space-visa",
+            "ability": "factory.whitespace",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "4111111111111111 "
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "visa",
+                "brand": "Visa"
+            }
+        },
+        {
+            "id": "factory-leading-space-visa",
+            "ability": "factory.whitespace",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": " 4111111111111111"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "card_not_found"
+            }
+        },
+        {
+            "id": "factory-space-inside-amex-prefix",
+            "ability": "factory.whitespace",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "37 0000000000002"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "card_not_found"
+            }
+        },
+        {
+            "id": "factory-space-splits-visaelectron-prefix",
+            "ability": "factory.whitespace",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "40 26000000000002"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "visa",
+                "brand": "Visa"
+            }
+        },
+        {
+            "id": "factory-spaces-grouped-hipercard",
+            "ability": "factory.whitespace",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6062 8200 0000 0003"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "card_not_found"
+            }
+        },
+        {
+            "id": "factory-ascii-ctrl-whitespace-visa",
+            "ability": "factory.whitespace",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "4111\t1111\n1111\r11\u000b1\f1"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "visa",
+                "brand": "Visa"
+            }
+        },
+        {
+            "id": "factory-nbsp-rejected",
+            "ability": "factory.whitespace",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "4111 111111111111"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "characters"
+            }
+        },
+        {
+            "id": "factory-hyphens-rejected",
+            "ability": "factory.whitespace",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "4111-1111-1111-1111"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "characters"
+            }
+        },
+        {
+            "id": "factory-nul-rejected",
+            "ability": "factory.whitespace",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "4111\u0000111111111111"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "characters"
+            }
+        },
+        {
+            "id": "card-direct-leading-space-visa",
+            "ability": "card.set-number",
+            "op": "card_direct",
+            "input": {
+                "brand": "visa",
+                "value": {
+                    "kind": "string",
+                    "value": " 4111111111111111"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "visa",
+                "brand": "Visa"
+            }
+        },
+        {
+            "id": "card-direct-space-in-amex-prefix",
+            "ability": "card.set-number",
+            "op": "card_direct",
+            "input": {
+                "brand": "amex",
+                "value": {
+                    "kind": "string",
+                    "value": "37 0000000000002"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "amex",
+                "brand": "American Express"
+            }
+        },
+        {
+            "id": "card-direct-grouped-hipercard",
+            "ability": "card.set-number",
+            "op": "card_direct",
+            "input": {
+                "brand": "hipercard",
+                "value": {
+                    "kind": "string",
+                    "value": "6062 8200 0000 0003"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "hipercard",
+                "brand": "Hipercard"
+            }
+        },
+        {
+            "id": "card-chars-letters",
+            "ability": "card.is-valid-number",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "4111111x11111111"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "characters"
+            }
+        },
+        {
+            "id": "card-chars-decimal",
+            "ability": "card.is-valid-number",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "4.11111111111111"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "characters"
+            }
+        },
+        {
+            "id": "card-chars-exponent",
+            "ability": "card.is-valid-number",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "4e11111111111111"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "characters"
+            }
+        },
+        {
+            "id": "card-chars-unicode-digits",
+            "ability": "card.is-valid-number",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "4１１１１１１１１１１１１１１１"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "characters"
+            }
+        },
+        {
+            "id": "card-direct-empty",
+            "ability": "card.is-valid-number",
+            "op": "card_direct",
+            "input": {
+                "brand": "visa",
+                "value": {
+                    "kind": "string",
+                    "value": ""
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "empty"
+            }
+        },
+        {
+            "id": "card-direct-spaces-only",
+            "ability": "card.is-valid-number",
+            "op": "card_direct",
+            "input": {
+                "brand": "visa",
+                "value": {
+                    "kind": "string",
+                    "value": "   "
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "empty"
+            }
+        },
+        {
+            "id": "card-direct-zero",
+            "ability": "card.is-valid-number",
+            "op": "card_direct",
+            "input": {
+                "brand": "visa",
+                "value": {
+                    "kind": "string",
+                    "value": "0"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "empty"
+            }
+        },
+        {
+            "id": "card-state-empty-construct",
+            "ability": "card.construct-and-state",
+            "op": "card_construct_state",
+            "input": {
+                "brand": "visa",
+                "mode": "empty"
+            },
+            "php": {
+                "is_valid_after": false,
+                "error": "empty"
+            }
+        },
+        {
+            "id": "card-state-zero-construct",
+            "ability": "card.construct-and-state",
+            "op": "card_construct_state",
+            "input": {
+                "brand": "visa",
+                "mode": "construct_arg",
+                "value": {
+                    "kind": "string",
+                    "value": "0"
+                }
+            },
+            "php": {
+                "construct_ok": false,
+                "error": "empty"
+            }
+        },
+        {
+            "id": "card-state-failed-pattern-retains",
+            "ability": "card.construct-and-state",
+            "op": "card_construct_state",
+            "input": {
+                "brand": "visa",
+                "mode": "failed_pattern_retains_state",
+                "initial": {
+                    "kind": "string",
+                    "value": "4111111111111111"
+                },
+                "second": {
+                    "kind": "string",
+                    "value": "5100000000000008"
+                }
+            },
+            "php": {
+                "second_error": "pattern",
+                "is_valid_after": true
+            }
+        },
+        {
+            "id": "card-custom-missing-type",
+            "ability": "card.custom-implementation",
+            "op": "card_custom",
+            "input": {
+                "mode": "missing_type"
+            },
+            "php": {
+                "ok": false,
+                "error": "type"
+            }
+        },
+        {
+            "id": "card-custom-bad-type",
+            "ability": "card.custom-implementation",
+            "op": "card_custom",
+            "input": {
+                "mode": "bad_type"
+            },
+            "php": {
+                "ok": false,
+                "error": "type"
+            }
+        },
+        {
+            "id": "card-custom-missing-name",
+            "ability": "card.custom-implementation",
+            "op": "card_custom",
+            "input": {
+                "mode": "missing_name"
+            },
+            "php": {
+                "ok": false,
+                "error": "name"
+            }
+        },
+        {
+            "id": "card-custom-name-not-string",
+            "ability": "card.custom-implementation",
+            "op": "card_custom",
+            "input": {
+                "mode": "name_not_string"
+            },
+            "php": {
+                "ok": false,
+                "error": "name"
+            }
+        },
+        {
+            "id": "card-custom-missing-pattern",
+            "ability": "card.custom-implementation",
+            "op": "card_custom",
+            "input": {
+                "mode": "missing_pattern"
+            },
+            "php": {
+                "ok": false,
+                "error": "pattern"
+            }
+        },
+        {
+            "id": "card-custom-pattern-not-string",
+            "ability": "card.custom-implementation",
+            "op": "card_custom",
+            "input": {
+                "mode": "pattern_not_string"
+            },
+            "php": {
+                "ok": false,
+                "error": "pattern"
+            }
+        },
+        {
+            "id": "card-custom-missing-number-lengths",
+            "ability": "card.custom-implementation",
+            "op": "card_custom",
+            "input": {
+                "mode": "missing_number_lengths"
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "card-custom-missing-cvc-lengths",
+            "ability": "card.custom-implementation",
+            "op": "card_custom",
+            "input": {
+                "mode": "missing_cvc_lengths"
+            },
+            "php": {
+                "ok": false,
+                "error": "cvc_config"
+            }
+        },
+        {
+            "id": "card-custom-missing-checksum-flag",
+            "ability": "card.custom-implementation",
+            "op": "card_custom",
+            "input": {
+                "mode": "missing_checksum_flag"
+            },
+            "php": {
+                "ok": false,
+                "error": "checksum"
+            }
+        },
+        {
+            "id": "card-custom-valid-debit",
+            "ability": "card.custom-implementation",
+            "op": "card_custom",
+            "input": {
+                "mode": "valid_debit"
+            },
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "demo",
+                "brand": null
+            }
+        },
+        {
+            "id": "card-custom-valid-credit",
+            "ability": "card.custom-implementation",
+            "op": "card_custom",
+            "input": {
+                "mode": "valid_credit"
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "demo",
+                "brand": null
+            }
+        },
+        {
+            "id": "card-custom-display-brand-optional",
+            "ability": "card.custom-implementation",
+            "op": "card_custom",
+            "input": {
+                "mode": "display_brand_absent"
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "demo",
+                "brand": null
+            }
+        },
+        {
+            "id": "card-state-failed-checksum-does-not-retain",
+            "ability": "card.construct-and-state",
+            "op": "card_construct_state",
+            "input": {
+                "brand": "visa",
+                "mode": "failed_pattern_retains_state",
+                "initial": {
+                    "kind": "string",
+                    "value": "4111000000000008"
+                },
+                "second": {
+                    "kind": "string",
+                    "value": "4111000000000009"
+                }
+            },
+            "php": {
+                "second_error": "checksum",
+                "is_valid_after": false,
+                "after_error": "checksum"
+            }
+        }
+    ]
+}

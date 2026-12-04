@@ -1,0 +1,3080 @@
+{
+  "description": "ExpirationDateValidator, CardExpirationYear, CardExpirationMonth and CardExpirationDate rules with frozen clocks.",
+  "cases": [
+    {
+      "id": "exp-current-month-valid",
+      "ability": "expiration.validate",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "2026"
+        },
+        "month": {
+          "kind": "string",
+          "value": "10"
+        }
+      }
+    },
+    {
+      "id": "exp-next-month-valid",
+      "ability": "expiration.validate",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "2026"
+        },
+        "month": {
+          "kind": "string",
+          "value": "11"
+        }
+      }
+    },
+    {
+      "id": "exp-prev-month-invalid",
+      "ability": "expiration.validate",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "2026"
+        },
+        "month": {
+          "kind": "string",
+          "value": "09"
+        }
+      }
+    },
+    {
+      "id": "exp-next-year-valid",
+      "ability": "expiration.validate",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "2027"
+        },
+        "month": {
+          "kind": "string",
+          "value": "01"
+        }
+      }
+    },
+    {
+      "id": "exp-prev-year-invalid",
+      "ability": "expiration.validate",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "2025"
+        },
+        "month": {
+          "kind": "string",
+          "value": "12"
+        }
+      }
+    },
+    {
+      "id": "exp-year-2digit-current",
+      "ability": "expiration.year",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "26"
+        },
+        "month": {
+          "kind": "string",
+          "value": "10"
+        }
+      }
+    },
+    {
+      "id": "exp-year-2digit-70-valid",
+      "ability": "expiration.year",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "70"
+        },
+        "month": {
+          "kind": "string",
+          "value": "05"
+        }
+      }
+    },
+    {
+      "id": "exp-year-2digit-99-valid",
+      "ability": "expiration.year",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "99"
+        },
+        "month": {
+          "kind": "string",
+          "value": "12"
+        }
+      }
+    },
+    {
+      "id": "exp-year-2099-valid",
+      "ability": "expiration.year",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "2099"
+        },
+        "month": {
+          "kind": "string",
+          "value": "12"
+        }
+      }
+    },
+    {
+      "id": "exp-year-2100-out-of-century",
+      "ability": "expiration.year",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "2100"
+        },
+        "month": {
+          "kind": "string",
+          "value": "01"
+        }
+      }
+    },
+    {
+      "id": "exp-year-1999-out-of-century",
+      "ability": "expiration.year",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "1999"
+        },
+        "month": {
+          "kind": "string",
+          "value": "12"
+        }
+      }
+    },
+    {
+      "id": "exp-year-trimmed-spaces",
+      "ability": "expiration.year",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": " 2026 "
+        },
+        "month": {
+          "kind": "string",
+          "value": "10"
+        }
+      }
+    },
+    {
+      "id": "exp-year-trimmed-vtab",
+      "ability": "expiration.year",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "\u000b26\n"
+        },
+        "month": {
+          "kind": "string",
+          "value": "10"
+        }
+      }
+    },
+    {
+      "id": "exp-year-formfeed-rejected",
+      "ability": "expiration.year",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "\f2026"
+        },
+        "month": {
+          "kind": "string",
+          "value": "10"
+        }
+      }
+    },
+    {
+      "id": "exp-year-nul-trimmed-php-diverged",
+      "ability": "expiration.year",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "\u00002026"
+        },
+        "month": {
+          "kind": "string",
+          "value": "10"
+        }
+      }
+    },
+    {
+      "id": "exp-year-empty",
+      "ability": "expiration.year",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": ""
+        },
+        "month": {
+          "kind": "string",
+          "value": "10"
+        }
+      }
+    },
+    {
+      "id": "exp-year-spaces-only",
+      "ability": "expiration.year",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": " "
+        },
+        "month": {
+          "kind": "string",
+          "value": "10"
+        }
+      }
+    },
+    {
+      "id": "exp-year-1digit",
+      "ability": "expiration.year",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "1"
+        },
+        "month": {
+          "kind": "string",
+          "value": "10"
+        }
+      }
+    },
+    {
+      "id": "exp-year-5digit",
+      "ability": "expiration.year",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "02026"
+        },
+        "month": {
+          "kind": "string",
+          "value": "10"
+        }
+      }
+    },
+    {
+      "id": "exp-year-non-digits",
+      "ability": "expiration.year",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "j2027"
+        },
+        "month": {
+          "kind": "string",
+          "value": "10"
+        }
+      }
+    },
+    {
+      "id": "exp-year-2char-non-digits",
+      "ability": "expiration.year",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "ab"
+        },
+        "month": {
+          "kind": "string",
+          "value": "10"
+        }
+      }
+    },
+    {
+      "id": "exp-year-interior-space",
+      "ability": "expiration.year",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "2 6"
+        },
+        "month": {
+          "kind": "string",
+          "value": "10"
+        }
+      }
+    },
+    {
+      "id": "exp-month-1digit-valid",
+      "ability": "expiration.month",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "2027"
+        },
+        "month": {
+          "kind": "string",
+          "value": "1"
+        }
+      }
+    },
+    {
+      "id": "exp-month-1digit-past",
+      "ability": "expiration.month",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "2026"
+        },
+        "month": {
+          "kind": "string",
+          "value": "9"
+        }
+      }
+    },
+    {
+      "id": "exp-month-trimmed-spaces",
+      "ability": "expiration.month",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "2026"
+        },
+        "month": {
+          "kind": "string",
+          "value": " 10 "
+        }
+      }
+    },
+    {
+      "id": "exp-month-trimmed-vtab",
+      "ability": "expiration.month",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "2026"
+        },
+        "month": {
+          "kind": "string",
+          "value": "\u000b10"
+        }
+      }
+    },
+    {
+      "id": "exp-month-formfeed-rejected",
+      "ability": "expiration.month",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "2026"
+        },
+        "month": {
+          "kind": "string",
+          "value": "\f10"
+        }
+      }
+    },
+    {
+      "id": "exp-month-nul-trimmed-php-diverged",
+      "ability": "expiration.month",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "2026"
+        },
+        "month": {
+          "kind": "string",
+          "value": "\u000010"
+        }
+      }
+    },
+    {
+      "id": "exp-month-interior-nul-rejected",
+      "ability": "expiration.month",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "2026"
+        },
+        "month": {
+          "kind": "string",
+          "value": "1\u00000"
+        }
+      }
+    },
+    {
+      "id": "exp-month-empty",
+      "ability": "expiration.month",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "2027"
+        },
+        "month": {
+          "kind": "string",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "exp-month-zero",
+      "ability": "expiration.month",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "2027"
+        },
+        "month": {
+          "kind": "string",
+          "value": "0"
+        }
+      }
+    },
+    {
+      "id": "exp-month-00",
+      "ability": "expiration.month",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "2027"
+        },
+        "month": {
+          "kind": "string",
+          "value": "00"
+        }
+      }
+    },
+    {
+      "id": "exp-month-13",
+      "ability": "expiration.month",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "2027"
+        },
+        "month": {
+          "kind": "string",
+          "value": "13"
+        }
+      }
+    },
+    {
+      "id": "exp-month-001",
+      "ability": "expiration.month",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "2027"
+        },
+        "month": {
+          "kind": "string",
+          "value": "001"
+        }
+      }
+    },
+    {
+      "id": "exp-month-plus-sign",
+      "ability": "expiration.month",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "2027"
+        },
+        "month": {
+          "kind": "string",
+          "value": "+1"
+        }
+      }
+    },
+    {
+      "id": "exp-month-alpha",
+      "ability": "expiration.month",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "2027"
+        },
+        "month": {
+          "kind": "string",
+          "value": "12s"
+        }
+      }
+    },
+    {
+      "id": "exp-boundary-last-second-valid",
+      "ability": "expiration.boundaries",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-12-31 23:59:59",
+        "year": {
+          "kind": "string",
+          "value": "2026"
+        },
+        "month": {
+          "kind": "string",
+          "value": "12"
+        }
+      }
+    },
+    {
+      "id": "exp-boundary-first-second-next-month-invalid",
+      "ability": "expiration.boundaries",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2027-01-01 00:00:00",
+        "year": {
+          "kind": "string",
+          "value": "2026"
+        },
+        "month": {
+          "kind": "string",
+          "value": "12"
+        }
+      }
+    },
+    {
+      "id": "exp-boundary-jan28-feb-valid",
+      "ability": "expiration.boundaries",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-01-28 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "2026"
+        },
+        "month": {
+          "kind": "string",
+          "value": "02"
+        }
+      }
+    },
+    {
+      "id": "exp-boundary-jan29-feb-valid",
+      "ability": "expiration.boundaries",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-01-29 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "2026"
+        },
+        "month": {
+          "kind": "string",
+          "value": "02"
+        }
+      }
+    },
+    {
+      "id": "exp-boundary-jan31-feb-valid",
+      "ability": "expiration.boundaries",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-01-31 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "2026"
+        },
+        "month": {
+          "kind": "string",
+          "value": "02"
+        }
+      }
+    },
+    {
+      "id": "exp-boundary-jan31-jan-valid",
+      "ability": "expiration.boundaries",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-01-31 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "2026"
+        },
+        "month": {
+          "kind": "string",
+          "value": "01"
+        }
+      }
+    },
+    {
+      "id": "exp-boundary-jan31-prev-dec-invalid",
+      "ability": "expiration.boundaries",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-01-31 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "2025"
+        },
+        "month": {
+          "kind": "string",
+          "value": "12"
+        }
+      }
+    },
+    {
+      "id": "exp-boundary-mar31-apr-valid",
+      "ability": "expiration.boundaries",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-03-31 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "2026"
+        },
+        "month": {
+          "kind": "string",
+          "value": "04"
+        }
+      }
+    },
+    {
+      "id": "exp-boundary-mar31-feb-invalid",
+      "ability": "expiration.boundaries",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-03-31 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "2026"
+        },
+        "month": {
+          "kind": "string",
+          "value": "02"
+        }
+      }
+    },
+    {
+      "id": "exp-boundary-leap-2028-jan31-feb-valid",
+      "ability": "expiration.boundaries",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2028-01-31 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "2028"
+        },
+        "month": {
+          "kind": "string",
+          "value": "02"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-year-str-valid",
+      "ability": "rule.card-expiration-year",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_year",
+          "month": {
+            "kind": "string",
+            "value": "10"
+          }
+        },
+        "value": {
+          "kind": "string",
+          "value": "2026"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-year-2digit-valid",
+      "ability": "rule.card-expiration-year",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_year",
+          "month": {
+            "kind": "string",
+            "value": "10"
+          }
+        },
+        "value": {
+          "kind": "string",
+          "value": "26"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-year-int-both-valid",
+      "ability": "rule.card-expiration-year",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_year",
+          "month": {
+            "kind": "int",
+            "value": 10
+          }
+        },
+        "value": {
+          "kind": "int",
+          "value": 2026
+        }
+      }
+    },
+    {
+      "id": "rule-exp-year-2digit-int-valid",
+      "ability": "rule.card-expiration-year",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_year",
+          "month": {
+            "kind": "int",
+            "value": 10
+          }
+        },
+        "value": {
+          "kind": "int",
+          "value": 26
+        }
+      }
+    },
+    {
+      "id": "rule-exp-year-past-invalid",
+      "ability": "rule.card-expiration-year",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_year",
+          "month": {
+            "kind": "string",
+            "value": "12"
+          }
+        },
+        "value": {
+          "kind": "string",
+          "value": "2025"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-year-null-month-invalid",
+      "ability": "rule.card-expiration-year",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_year",
+          "month": {
+            "kind": "null"
+          }
+        },
+        "value": {
+          "kind": "string",
+          "value": "2027"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-year-array-month-invalid",
+      "ability": "rule.card-expiration-year",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_year",
+          "month": {
+            "kind": "array",
+            "value": [
+              {
+                "kind": "string",
+                "value": "12"
+              }
+            ]
+          }
+        },
+        "value": {
+          "kind": "string",
+          "value": "2027"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-year-float-value-invalid",
+      "ability": "rule.card-expiration-year",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_year",
+          "month": {
+            "kind": "string",
+            "value": "12"
+          }
+        },
+        "value": {
+          "kind": "float",
+          "value": 2027.5
+        }
+      }
+    },
+    {
+      "id": "rule-exp-year-bool-value-invalid",
+      "ability": "rule.card-expiration-year",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_year",
+          "month": {
+            "kind": "string",
+            "value": "12"
+          }
+        },
+        "value": {
+          "kind": "bool",
+          "value": true
+        }
+      }
+    },
+    {
+      "id": "rule-exp-month-str-valid",
+      "ability": "rule.card-expiration-month",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_month",
+          "year": {
+            "kind": "string",
+            "value": "2026"
+          }
+        },
+        "value": {
+          "kind": "string",
+          "value": "10"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-month-1digit-valid",
+      "ability": "rule.card-expiration-month",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_month",
+          "year": {
+            "kind": "string",
+            "value": "2027"
+          }
+        },
+        "value": {
+          "kind": "string",
+          "value": "1"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-month-int-both-valid",
+      "ability": "rule.card-expiration-month",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_month",
+          "year": {
+            "kind": "int",
+            "value": 26
+          }
+        },
+        "value": {
+          "kind": "int",
+          "value": 10
+        }
+      }
+    },
+    {
+      "id": "rule-exp-month-past-invalid",
+      "ability": "rule.card-expiration-month",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_month",
+          "year": {
+            "kind": "string",
+            "value": "2026"
+          }
+        },
+        "value": {
+          "kind": "string",
+          "value": "09"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-month-null-year-invalid",
+      "ability": "rule.card-expiration-month",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_month",
+          "year": {
+            "kind": "null"
+          }
+        },
+        "value": {
+          "kind": "string",
+          "value": "12"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-month-array-value-invalid",
+      "ability": "rule.card-expiration-month",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_month",
+          "year": {
+            "kind": "string",
+            "value": "2027"
+          }
+        },
+        "value": {
+          "kind": "array",
+          "value": [
+            {
+              "kind": "string",
+              "value": "12"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rule-exp-month-float-year-invalid",
+      "ability": "rule.card-expiration-month",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_month",
+          "year": {
+            "kind": "float",
+            "value": 2027.5
+          }
+        },
+        "value": {
+          "kind": "string",
+          "value": "12"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-ym-dash-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2026-10"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-m-slash-Y-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "m/Y"
+        },
+        "value": {
+          "kind": "string",
+          "value": "12/2030"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-m-dash-y-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "m-y"
+        },
+        "value": {
+          "kind": "string",
+          "value": "12-30"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-m-slash-y-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "m/y"
+        },
+        "value": {
+          "kind": "string",
+          "value": "05/40"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-mY-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "mY"
+        },
+        "value": {
+          "kind": "string",
+          "value": "102026"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-Ym-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Ym"
+        },
+        "value": {
+          "kind": "string",
+          "value": "202610"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-YM-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "YM"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2026Oct"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-YF-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "YF"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2026October"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-ym-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "ym"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2610"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-my-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "my"
+        },
+        "value": {
+          "kind": "string",
+          "value": "1026"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-n-slash-y-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "n/y"
+        },
+        "value": {
+          "kind": "string",
+          "value": "1/27"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-n-slash-y-padded-fails-format",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "n/y"
+        },
+        "value": {
+          "kind": "string",
+          "value": "01/27"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-greedy-nY-12027-fails-format",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "nY"
+        },
+        "value": {
+          "kind": "string",
+          "value": "12027"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-greedy-nY-112026-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "nY"
+        },
+        "value": {
+          "kind": "string",
+          "value": "112026"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-M-case-mismatch-fails-format",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "M y"
+        },
+        "value": {
+          "kind": "string",
+          "value": "jan 30"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-escaped-backslash-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y\\\\m"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2026\\10"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-escaped-literal-m-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-01-15 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y\\m"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2026m"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-trailing-space-in-format-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "m/Y "
+        },
+        "value": {
+          "kind": "string",
+          "value": "10/2026 "
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-trailing-space-not-in-format-fails",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "m/Y"
+        },
+        "value": {
+          "kind": "string",
+          "value": "12/2030 "
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-ymd-past-day-current-month-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m-d"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2026-10-01"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-ymd-leap-2028-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m-d"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2028-02-29"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-ymd-nonleap-2027-fails-format",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m-d"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2027-02-29"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-ymdhis-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m-d H:i:s"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2026-10-08 12:00:00"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-ymdhis-bad-hour-fails",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m-d H:i:s"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2027-01-01 24:00:00"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-bang-default-Y-only-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2027"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-bang-default-m-only-invalid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "m"
+        },
+        "value": {
+          "kind": "string",
+          "value": "12"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-pivot-69-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "m/y"
+        },
+        "value": {
+          "kind": "string",
+          "value": "05/69"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-pivot-70-invalid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "m/y"
+        },
+        "value": {
+          "kind": "string",
+          "value": "05/70"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-month-overflow-22-fails-format",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2025-22"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-jan31-feb-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-01-31 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "m/y"
+        },
+        "value": {
+          "kind": "string",
+          "value": "02/26"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-mar31-apr-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-03-31 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "m/y"
+        },
+        "value": {
+          "kind": "string",
+          "value": "04/26"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-last-second-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-12-31 23:59:59",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2026-12"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-first-second-expired",
+      "ability": "rule.card-expiration-date.messages",
+      "op": "rule_direct",
+      "input": {
+        "now": "2027-01-01 00:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2026-12"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-raw-int-rejected-format",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Ym"
+        },
+        "value": {
+          "kind": "int",
+          "value": 203012
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-null-rejected-format",
+      "ability": "rule.card-expiration-date.messages",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "m/y"
+        },
+        "value": {
+          "kind": "null"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-array-rejected-format",
+      "ability": "rule.card-expiration-date.messages",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "m/y"
+        },
+        "value": {
+          "kind": "array",
+          "value": [
+            {
+              "kind": "string",
+              "value": "12/30"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-empty-format-empty-value",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": ""
+        },
+        "value": {
+          "kind": "string",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-low-4digit-year-0026-diverged",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m"
+        },
+        "value": {
+          "kind": "string",
+          "value": "0026-12"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-nul-input-diverged",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2026-\u000010"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-exotic-format-c-diverged",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "c"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2026-10-08T12:00:00+00:00"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-exotic-format-U-diverged",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "U"
+        },
+        "value": {
+          "kind": "string",
+          "value": "1893456000"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-reuse-sticky-message-diverged",
+      "ability": "rule.card-expiration-date.messages",
+      "op": "rule_reuse",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m"
+        },
+        "values": [
+          {
+            "kind": "string",
+            "value": "bad"
+          },
+          {
+            "kind": "string",
+            "value": "2020-01"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rule-exp-date-greedy-nY-2026-invalid-month-no-backtrack",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-01-15 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "nY"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2026"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-greedy-nY-2126-overflow",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-01-15 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "nY"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2126"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-greedy-nY-12026-roundtrip-fails",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-01-15 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "nY"
+        },
+        "value": {
+          "kind": "string",
+          "value": "12026"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-greedy-nY-122026-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "nY"
+        },
+        "value": {
+          "kind": "string",
+          "value": "122026"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-greedy-nY-012026-padded-fails",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "nY"
+        },
+        "value": {
+          "kind": "string",
+          "value": "012026"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-greedy-mY-012026-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "mY"
+        },
+        "value": {
+          "kind": "string",
+          "value": "012026"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-greedy-mY-12026-fails",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "mY"
+        },
+        "value": {
+          "kind": "string",
+          "value": "12026"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-greedy-n-2026-trailing",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "n"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2026"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-greedy-n-12-epoch-year-invalid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "n"
+        },
+        "value": {
+          "kind": "string",
+          "value": "12"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-greedy-nj-312-fails",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "n j"
+        },
+        "value": {
+          "kind": "string",
+          "value": "31 2"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-Y-two-digits-fails-format",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y"
+        },
+        "value": {
+          "kind": "string",
+          "value": "26"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-Y-three-digits-fails-format",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y"
+        },
+        "value": {
+          "kind": "string",
+          "value": "026"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-Y-low-year-0026-expired",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y"
+        },
+        "value": {
+          "kind": "string",
+          "value": "0026"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-Y-low-year-0099-diverged",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m"
+        },
+        "value": {
+          "kind": "string",
+          "value": "0099-12"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-Y-0100-date-invalid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m"
+        },
+        "value": {
+          "kind": "string",
+          "value": "0100-12"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-Y-five-digits-trailing-fails",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y"
+        },
+        "value": {
+          "kind": "string",
+          "value": "20261"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-Y-0026-month-12-diverged",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m"
+        },
+        "value": {
+          "kind": "string",
+          "value": "0026-12"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-M-y-jan-case-sensitive-roundtrip",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "M y"
+        },
+        "value": {
+          "kind": "string",
+          "value": "jan 30"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-M-y-upper-roundtrip",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "M y"
+        },
+        "value": {
+          "kind": "string",
+          "value": "JAN 30"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-M-y-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "M y"
+        },
+        "value": {
+          "kind": "string",
+          "value": "Jan 30"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-M-Y-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "M/Y"
+        },
+        "value": {
+          "kind": "string",
+          "value": "Jan/2030"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-M-dash-Y-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "M-Y"
+        },
+        "value": {
+          "kind": "string",
+          "value": "Jan-2030"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-F-y-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "F y"
+        },
+        "value": {
+          "kind": "string",
+          "value": "January 30"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-F-y-abbrev-fails",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "F y"
+        },
+        "value": {
+          "kind": "string",
+          "value": "Jan 30"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-F-y-lower-roundtrip",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "F y"
+        },
+        "value": {
+          "kind": "string",
+          "value": "january 30"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-M-y-sept-abbrev-fails",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "M y"
+        },
+        "value": {
+          "kind": "string",
+          "value": "Sept 30"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-M-y-full-name-fails",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "M y"
+        },
+        "value": {
+          "kind": "string",
+          "value": "January 30"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-M-dot-y-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "M. y"
+        },
+        "value": {
+          "kind": "string",
+          "value": "Mar. 30"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-F-y-double-space-fails",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "F y"
+        },
+        "value": {
+          "kind": "string",
+          "value": "January  30"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-d-slash-m-slash-Y-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "d/m/Y"
+        },
+        "value": {
+          "kind": "string",
+          "value": "08/10/2026"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-m-slash-d-slash-Y-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "m/d/Y"
+        },
+        "value": {
+          "kind": "string",
+          "value": "10/08/2026"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-n-slash-j-slash-y-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "n/j/y"
+        },
+        "value": {
+          "kind": "string",
+          "value": "12/8/26"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-Y-m-d-escaped-T-Z",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m-d\\TH:i:s\\Z"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2026-10-08T12:00:00Z"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-Y-m-d-escaped-literal-m",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m-d\\m"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2026-10-08m"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-d-space-in-value-tab-fails",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "m Y"
+        },
+        "value": {
+          "kind": "string",
+          "value": "10\t2026"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-leading-space-in-format-double-space-fails",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": " m/Y"
+        },
+        "value": {
+          "kind": "string",
+          "value": "  10/2026"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-format-trailing-two-spaces-fails",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "m/Y "
+        },
+        "value": {
+          "kind": "string",
+          "value": "10/2026  "
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-format-space-missing-fails",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "m/Y "
+        },
+        "value": {
+          "kind": "string",
+          "value": "10/2026"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-month-00-fails-format",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2026-00"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-month-13-fails-format",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2026-13"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-day-31-apr-fails",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m-d"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2026-04-31"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-day-00-fails",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m-d"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2026-10-00"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-minute-60-fails",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m-d H:i"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2027-01-01 12:60"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-hour-unpadded-9-fails",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m-d H:i"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2026-10-08 9:05"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-y-m-two-digit-year-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "y-m"
+        },
+        "value": {
+          "kind": "string",
+          "value": "26-10"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-y-m-99-past",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "y-m"
+        },
+        "value": {
+          "kind": "string",
+          "value": "99-12"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-y-m-70-past",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "y-m"
+        },
+        "value": {
+          "kind": "string",
+          "value": "70-12"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-expired-past-year-future-month",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2025-11"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-current-year-past-month",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2026-09"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-Y-m-d-earlier-year-invalid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2025-12"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-y-m-d-feb-29-2028-valid",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "y-m-d"
+        },
+        "value": {
+          "kind": "string",
+          "value": "28-02-29"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-empty-string-fails",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m"
+        },
+        "value": {
+          "kind": "string",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-whitespace-only-fails",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m"
+        },
+        "value": {
+          "kind": "string",
+          "value": "   "
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-leading-whitespace-fails",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m"
+        },
+        "value": {
+          "kind": "string",
+          "value": " 2026-10"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-float-value-rejected-format",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Ym"
+        },
+        "value": {
+          "kind": "float",
+          "value": 202610.0
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-bool-value-rejected-format",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Ym"
+        },
+        "value": {
+          "kind": "bool",
+          "value": true
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-int-zero-rejected-format",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y"
+        },
+        "value": {
+          "kind": "int",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-format-bang-prefix-diverged",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "!Y-m"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2026-10"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-format-pipe-prefix-diverged",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "|Y-m"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2026-10"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-format-plus-trailing-diverged",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m+"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2026-10xyz"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-format-timezone-P-diverged",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m-d P"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2026-10-08 +0000"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-format-literal-only-diverged",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "2026"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2026"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-format-dash-only-diverged",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "-"
+        },
+        "value": {
+          "kind": "string",
+          "value": "-"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-nul-only-diverged",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m"
+        },
+        "value": {
+          "kind": "string",
+          "value": "\u0000"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-formfeed-value-fails",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2026-\f10"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-vtab-value-fails",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2026-\u000b10"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-newline-value-fails",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2026-\n10"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-trailing-newline-fails",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m"
+        },
+        "value": {
+          "kind": "string",
+          "value": "2026-10\n"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-unicode-digits-fail",
+      "ability": "rule.card-expiration-date",
+      "op": "rule_direct",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m"
+        },
+        "value": {
+          "kind": "string",
+          "value": "\uff12\uff10\uff12\uff16-\uff11\uff10"
+        }
+      }
+    },
+    {
+      "id": "rule-exp-date-reuse-format-then-expired-diverged",
+      "ability": "rule.card-expiration-date.messages",
+      "op": "rule_reuse",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_expiration_date",
+          "format": "Y-m"
+        },
+        "values": [
+          {
+            "kind": "string",
+            "value": "bad"
+          },
+          {
+            "kind": "string",
+            "value": "2020-01"
+          },
+          {
+            "kind": "string",
+            "value": "2027-01"
+          },
+          {
+            "kind": "string",
+            "value": "xx"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rule-card-number-reuse-failure-then-success-stale-message",
+      "ability": "rule.card-number.messages",
+      "op": "rule_reuse",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "rule": {
+          "rule": "card_number"
+        },
+        "values": [
+          {
+            "kind": "string",
+            "value": "4111111"
+          },
+          {
+            "kind": "string",
+            "value": "4111000000000008"
+          }
+        ]
+      }
+    },
+    {
+      "id": "exp-year-int-args-strict-caller-type-error",
+      "ability": "expiration.validate",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "int",
+          "value": 26
+        },
+        "month": {
+          "kind": "int",
+          "value": 10
+        }
+      }
+    },
+    {
+      "id": "exp-year-null-strict-caller-type-error",
+      "ability": "expiration.validate",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "2026"
+        },
+        "month": {
+          "kind": "null"
+        }
+      }
+    },
+    {
+      "id": "exp-year-bool-strict-caller-type-error",
+      "ability": "expiration.validate",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "bool",
+          "value": true
+        },
+        "month": {
+          "kind": "string",
+          "value": "10"
+        }
+      }
+    },
+    {
+      "id": "exp-year-float-fractional-strict-caller-type-error",
+      "ability": "expiration.validate",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "float",
+          "value": 2027.5
+        },
+        "month": {
+          "kind": "string",
+          "value": "10"
+        }
+      }
+    },
+    {
+      "id": "exp-year-float-integral-strict-caller-type-error",
+      "ability": "expiration.validate",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "float",
+          "value": 2027.0
+        },
+        "month": {
+          "kind": "string",
+          "value": "10"
+        }
+      }
+    },
+    {
+      "id": "exp-clock-mixed-two-digit-year-far-future-diverged",
+      "ability": "expiration.year",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2100-01-15 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "25"
+        },
+        "month": {
+          "kind": "string",
+          "value": "06"
+        }
+      }
+    },
+    {
+      "id": "exp-clock-mixed-full-year-far-future-diverged",
+      "ability": "expiration.year",
+      "op": "expiration_validate",
+      "input": {
+        "now": "2100-01-15 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "2100"
+        },
+        "month": {
+          "kind": "string",
+          "value": "06"
+        }
+      }
+    },
+    {
+      "id": "exp-year-int-args-non-strict-caller-valid",
+      "ability": "expiration.validate",
+      "op": "expiration_validate_coerced",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "int",
+          "value": 26
+        },
+        "month": {
+          "kind": "int",
+          "value": 10
+        }
+      }
+    },
+    {
+      "id": "exp-year-null-non-strict-caller-type-error",
+      "ability": "expiration.validate",
+      "op": "expiration_validate_coerced",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "string",
+          "value": "2026"
+        },
+        "month": {
+          "kind": "null"
+        }
+      }
+    },
+    {
+      "id": "exp-year-bool-non-strict-caller-invalid",
+      "ability": "expiration.year",
+      "op": "expiration_validate_coerced",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "bool",
+          "value": true
+        },
+        "month": {
+          "kind": "string",
+          "value": "10"
+        }
+      }
+    },
+    {
+      "id": "exp-year-float-fractional-non-strict-caller-invalid",
+      "ability": "expiration.year",
+      "op": "expiration_validate_coerced",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "float",
+          "value": 2027.5
+        },
+        "month": {
+          "kind": "string",
+          "value": "10"
+        }
+      }
+    },
+    {
+      "id": "exp-year-float-integral-non-strict-caller-valid",
+      "ability": "expiration.year",
+      "op": "expiration_validate_coerced",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "year": {
+          "kind": "float",
+          "value": 2027.0
+        },
+        "month": {
+          "kind": "string",
+          "value": "10"
+        }
+      }
+    }
+  ]
+}

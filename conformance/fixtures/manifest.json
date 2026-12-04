@@ -1,0 +1,21 @@
+{
+    "format_version": 1,
+    "generator": "conformance/php/generate.php",
+    "php": "8.5.12",
+    "packages": {
+        "laravel-validation-rules/credit-card": "1.12.3",
+        "laravel/framework": "v13.45.0",
+        "nesbot/carbon": "3.15.2"
+    },
+    "system_year_century": "20",
+    "case_count": 587,
+    "files": {
+        "brands.json": "All 15 card brands: metadata, valid lengths, length boundaries, Luhn checks, direct validation and priority precedence.",
+        "cvc.json": "Standalone CVC length validation, per-brand CVC validation and CardCvc rule.",
+        "differences.json": "Hand-maintained list of fixture cases where both ports deliberately differ from PHP.",
+        "expiration.json": "ExpirationDateValidator, CardExpirationYear, CardExpirationMonth and CardExpirationDate rules with frozen clocks.",
+        "factory.json": "Factory::makeFromNumber, whitespace handling, non-scalar rejection, character validation and Card construction state.",
+        "manifest.json": "Provenance and file index for generated conformance fixtures.",
+        "rules.json": "Illuminate Validator integration, rule message constants and non-implicit validation semantics."
+    }
+}

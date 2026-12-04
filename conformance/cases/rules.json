@@ -1,0 +1,1004 @@
+{
+  "description": "Illuminate Validator integration, rule message constants and non-implicit validation semantics.",
+  "cases": [
+    {
+      "id": "rule-constants-all-nine",
+      "ability": "rule.messages.translation",
+      "op": "rule_constants",
+      "input": {}
+    },
+    {
+      "id": "rule-card-number-valid",
+      "ability": "rule.card-number",
+      "op": "rule_direct",
+      "input": {
+        "rule": {
+          "rule": "card_number"
+        },
+        "value": {
+          "kind": "string",
+          "value": "4111111111111111"
+        }
+      }
+    },
+    {
+      "id": "rule-card-number-int-valid",
+      "ability": "rule.card-number",
+      "op": "rule_direct",
+      "input": {
+        "rule": {
+          "rule": "card_number"
+        },
+        "value": {
+          "kind": "int",
+          "value": 4111111111111111
+        }
+      }
+    },
+    {
+      "id": "rule-card-number-invalid-unknown",
+      "ability": "rule.card-number.messages",
+      "op": "rule_direct",
+      "input": {
+        "rule": {
+          "rule": "card_number"
+        },
+        "value": {
+          "kind": "string",
+          "value": "1234000000000006"
+        }
+      }
+    },
+    {
+      "id": "rule-card-number-invalid-chars",
+      "ability": "rule.card-number.messages",
+      "op": "rule_direct",
+      "input": {
+        "rule": {
+          "rule": "card_number"
+        },
+        "value": {
+          "kind": "string",
+          "value": "4111-1111-1111-1111"
+        }
+      }
+    },
+    {
+      "id": "rule-card-number-invalid-length",
+      "ability": "rule.card-number.messages",
+      "op": "rule_direct",
+      "input": {
+        "rule": {
+          "rule": "card_number"
+        },
+        "value": {
+          "kind": "string",
+          "value": "4111111"
+        }
+      }
+    },
+    {
+      "id": "rule-card-number-invalid-checksum",
+      "ability": "rule.card-number.messages",
+      "op": "rule_direct",
+      "input": {
+        "rule": {
+          "rule": "card_number"
+        },
+        "value": {
+          "kind": "string",
+          "value": "4111111111111112"
+        }
+      }
+    },
+    {
+      "id": "rule-card-number-non-scalar-array",
+      "ability": "rule.card-number",
+      "op": "rule_direct",
+      "input": {
+        "rule": {
+          "rule": "card_number"
+        },
+        "value": {
+          "kind": "array",
+          "value": [
+            {
+              "kind": "string",
+              "value": "4111111111111111"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rule-card-number-reuse",
+      "ability": "rule.card-number.messages",
+      "op": "rule_reuse",
+      "input": {
+        "rule": {
+          "rule": "card_number"
+        },
+        "values": [
+          {
+            "kind": "string",
+            "value": "4111111"
+          },
+          {
+            "kind": "string",
+            "value": "4111111111111112"
+          },
+          {
+            "kind": "string",
+            "value": "not-a-card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "validator-full-checkout-valid",
+      "ability": "rule.card-number",
+      "op": "validator_make",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "data": {
+          "card_number": {
+            "kind": "string",
+            "value": "370000000000002"
+          },
+          "expiration_year": {
+            "kind": "string",
+            "value": "2028"
+          },
+          "expiration_month": {
+            "kind": "string",
+            "value": "06"
+          },
+          "expiration_date": {
+            "kind": "string",
+            "value": "06/28"
+          },
+          "cvc": {
+            "kind": "string",
+            "value": "1234"
+          }
+        },
+        "rules": {
+          "card_number": [
+            {
+              "rule": "required"
+            },
+            {
+              "rule": "card_number"
+            }
+          ],
+          "expiration_year": [
+            {
+              "rule": "required"
+            },
+            {
+              "rule": "card_expiration_year",
+              "month": {
+                "kind": "string",
+                "value": "06"
+              }
+            }
+          ],
+          "expiration_month": [
+            {
+              "rule": "required"
+            },
+            {
+              "rule": "card_expiration_month",
+              "year": {
+                "kind": "string",
+                "value": "2028"
+              }
+            }
+          ],
+          "expiration_date": [
+            {
+              "rule": "required"
+            },
+            {
+              "rule": "card_expiration_date",
+              "format": "m/y"
+            }
+          ],
+          "cvc": [
+            {
+              "rule": "required"
+            },
+            {
+              "rule": "card_cvc",
+              "card_number": {
+                "kind": "string",
+                "value": "370000000000002"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "validator-non-implicit-absent-skips",
+      "ability": "rule.card-number",
+      "op": "validator_make",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "data": {},
+        "rules": {
+          "card_number": [
+            {
+              "rule": "card_number"
+            }
+          ],
+          "cvc": [
+            {
+              "rule": "card_cvc",
+              "card_number": {
+                "kind": "string",
+                "value": "4111111111111111"
+              }
+            }
+          ],
+          "expiration_date": [
+            {
+              "rule": "card_expiration_date",
+              "format": "m/y"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "validator-non-implicit-empty-and-blank-skip",
+      "ability": "rule.card-number",
+      "op": "validator_make",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "data": {
+          "card_number": {
+            "kind": "string",
+            "value": ""
+          },
+          "cvc": {
+            "kind": "string",
+            "value": "   "
+          },
+          "expiration_date": {
+            "kind": "string",
+            "value": ""
+          }
+        },
+        "rules": {
+          "card_number": [
+            {
+              "rule": "card_number"
+            }
+          ],
+          "cvc": [
+            {
+              "rule": "card_cvc",
+              "card_number": {
+                "kind": "string",
+                "value": "4111111111111111"
+              }
+            }
+          ],
+          "expiration_date": [
+            {
+              "rule": "card_expiration_date",
+              "format": "m/y"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "validator-null-without-nullable-fails",
+      "ability": "rule.card-number",
+      "op": "validator_make",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "data": {
+          "card_number": {
+            "kind": "null"
+          },
+          "cvc": {
+            "kind": "null"
+          },
+          "expiration_date": {
+            "kind": "null"
+          }
+        },
+        "rules": {
+          "card_number": [
+            {
+              "rule": "card_number"
+            }
+          ],
+          "cvc": [
+            {
+              "rule": "card_cvc",
+              "card_number": {
+                "kind": "string",
+                "value": "4111111111111111"
+              }
+            }
+          ],
+          "expiration_date": [
+            {
+              "rule": "card_expiration_date",
+              "format": "m/y"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "validator-null-with-nullable-passes",
+      "ability": "rule.card-number",
+      "op": "validator_make",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "data": {
+          "card_number": {
+            "kind": "null"
+          },
+          "cvc": {
+            "kind": "null"
+          },
+          "expiration_date": {
+            "kind": "null"
+          }
+        },
+        "rules": {
+          "card_number": [
+            {
+              "rule": "nullable"
+            },
+            {
+              "rule": "card_number"
+            }
+          ],
+          "cvc": [
+            {
+              "rule": "nullable"
+            },
+            {
+              "rule": "card_cvc",
+              "card_number": {
+                "kind": "string",
+                "value": "4111111111111111"
+              }
+            }
+          ],
+          "expiration_date": [
+            {
+              "rule": "nullable"
+            },
+            {
+              "rule": "card_expiration_date",
+              "format": "m/y"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "validator-all-five-fail-messages",
+      "ability": "rule.messages.translation",
+      "op": "validator_make",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "data": {
+          "card_number": {
+            "kind": "string",
+            "value": "4111111111111112"
+          },
+          "expiration_year": {
+            "kind": "string",
+            "value": "2020"
+          },
+          "expiration_month": {
+            "kind": "string",
+            "value": "01"
+          },
+          "expiration_date": {
+            "kind": "string",
+            "value": "bad-date"
+          },
+          "cvc": {
+            "kind": "string",
+            "value": "1234"
+          }
+        },
+        "rules": {
+          "card_number": [
+            {
+              "rule": "required"
+            },
+            {
+              "rule": "card_number"
+            }
+          ],
+          "expiration_year": [
+            {
+              "rule": "required"
+            },
+            {
+              "rule": "card_expiration_year",
+              "month": {
+                "kind": "string",
+                "value": "01"
+              }
+            }
+          ],
+          "expiration_month": [
+            {
+              "rule": "required"
+            },
+            {
+              "rule": "card_expiration_month",
+              "year": {
+                "kind": "string",
+                "value": "2020"
+              }
+            }
+          ],
+          "expiration_date": [
+            {
+              "rule": "required"
+            },
+            {
+              "rule": "card_expiration_date",
+              "format": "m/y"
+            }
+          ],
+          "cvc": [
+            {
+              "rule": "required"
+            },
+            {
+              "rule": "card_cvc",
+              "card_number": {
+                "kind": "string",
+                "value": "4111111111111111"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "validator-blank-with-required-gives-required",
+      "ability": "rule.card-number",
+      "op": "validator_make",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "data": {
+          "card_number": {
+            "kind": "string",
+            "value": "  "
+          },
+          "cvc": {
+            "kind": "string",
+            "value": ""
+          },
+          "expiration_date": {
+            "kind": "string",
+            "value": ""
+          }
+        },
+        "rules": {
+          "card_number": [
+            {
+              "rule": "required"
+            },
+            {
+              "rule": "card_number"
+            }
+          ],
+          "cvc": [
+            {
+              "rule": "required"
+            },
+            {
+              "rule": "card_cvc",
+              "card_number": {
+                "kind": "string",
+                "value": "4111000000000008"
+              }
+            }
+          ],
+          "expiration_date": [
+            {
+              "rule": "required"
+            },
+            {
+              "rule": "card_expiration_date",
+              "format": "m/y"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "validator-unicode-nbsp-blank-runs-rule",
+      "ability": "rule.card-number",
+      "op": "validator_make",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "data": {
+          "cvc": {
+            "kind": "string",
+            "value": "\u00a0"
+          }
+        },
+        "rules": {
+          "cvc": [
+            {
+              "rule": "card_cvc",
+              "card_number": {
+                "kind": "string",
+                "value": "4111000000000008"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "validator-tab-blank-skips-rule",
+      "ability": "rule.card-number",
+      "op": "validator_make",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "data": {
+          "cvc": {
+            "kind": "string",
+            "value": "\t"
+          }
+        },
+        "rules": {
+          "cvc": [
+            {
+              "rule": "card_cvc",
+              "card_number": {
+                "kind": "string",
+                "value": "4111000000000008"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "validator-newline-blank-skips-rule",
+      "ability": "rule.card-number",
+      "op": "validator_make",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "data": {
+          "cvc": {
+            "kind": "string",
+            "value": "\n"
+          }
+        },
+        "rules": {
+          "cvc": [
+            {
+              "rule": "card_cvc",
+              "card_number": {
+                "kind": "string",
+                "value": "4111000000000008"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "validator-null-with-required-gives-required",
+      "ability": "rule.card-number",
+      "op": "validator_make",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "data": {
+          "card_number": {
+            "kind": "null"
+          }
+        },
+        "rules": {
+          "card_number": [
+            {
+              "rule": "required"
+            },
+            {
+              "rule": "card_number"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "validator-absent-with-required-gives-required",
+      "ability": "rule.card-number",
+      "op": "validator_make",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "data": {},
+        "rules": {
+          "card_number": [
+            {
+              "rule": "required"
+            },
+            {
+              "rule": "card_number"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "validator-array-value-runs-rule-and-fails",
+      "ability": "rule.card-number",
+      "op": "validator_make",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "data": {
+          "card_number": {
+            "kind": "array",
+            "value": [
+              {
+                "kind": "string",
+                "value": "4111000000000008"
+              }
+            ]
+          }
+        },
+        "rules": {
+          "card_number": [
+            {
+              "rule": "card_number"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "validator-int-card-number-valid",
+      "ability": "rule.card-number",
+      "op": "validator_make",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "data": {
+          "card_number": {
+            "kind": "int",
+            "value": 4111000000000008
+          }
+        },
+        "rules": {
+          "card_number": [
+            {
+              "rule": "card_number"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "validator-int-cvc-and-card-valid",
+      "ability": "rule.card-cvc",
+      "op": "validator_make",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "data": {
+          "cvc": {
+            "kind": "int",
+            "value": 123
+          }
+        },
+        "rules": {
+          "cvc": [
+            {
+              "rule": "card_cvc",
+              "card_number": {
+                "kind": "int",
+                "value": 4111000000000008
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "validator-int-year-month-valid",
+      "ability": "rule.card-expiration-year",
+      "op": "validator_make",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "data": {
+          "expiration_year": {
+            "kind": "int",
+            "value": 26
+          },
+          "expiration_month": {
+            "kind": "int",
+            "value": 10
+          }
+        },
+        "rules": {
+          "expiration_year": [
+            {
+              "rule": "card_expiration_year",
+              "month": {
+                "kind": "int",
+                "value": 10
+              }
+            }
+          ],
+          "expiration_month": [
+            {
+              "rule": "card_expiration_month",
+              "year": {
+                "kind": "int",
+                "value": 26
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "validator-split-expiry-cross-field-mismatch-past",
+      "ability": "rule.card-expiration-month",
+      "op": "validator_make",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "data": {
+          "expiration_year": {
+            "kind": "string",
+            "value": "2025"
+          },
+          "expiration_month": {
+            "kind": "string",
+            "value": "12"
+          }
+        },
+        "rules": {
+          "expiration_year": [
+            {
+              "rule": "card_expiration_year",
+              "month": {
+                "kind": "string",
+                "value": "12"
+              }
+            }
+          ],
+          "expiration_month": [
+            {
+              "rule": "card_expiration_month",
+              "year": {
+                "kind": "string",
+                "value": "2025"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "validator-grouped-spaces-card-number-valid",
+      "ability": "factory.whitespace",
+      "op": "validator_make",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "data": {
+          "card_number": {
+            "kind": "string",
+            "value": "4111 1111 1111 1111"
+          }
+        },
+        "rules": {
+          "card_number": [
+            {
+              "rule": "card_number"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "validator-leading-space-card-number-invalid",
+      "ability": "factory.whitespace",
+      "op": "validator_make",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "data": {
+          "card_number": {
+            "kind": "string",
+            "value": " 4111 1111 1111 1111"
+          }
+        },
+        "rules": {
+          "card_number": [
+            {
+              "rule": "card_number"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "validator-space-in-amex-prefix-invalid",
+      "ability": "factory.whitespace",
+      "op": "validator_make",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "data": {
+          "card_number": {
+            "kind": "string",
+            "value": "37 0000000000002"
+          }
+        },
+        "rules": {
+          "card_number": [
+            {
+              "rule": "card_number"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "validator-length-message",
+      "ability": "rule.card-number.messages",
+      "op": "validator_make",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "data": {
+          "card_number": {
+            "kind": "string",
+            "value": "4111111"
+          }
+        },
+        "rules": {
+          "card_number": [
+            {
+              "rule": "card_number"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "validator-checksum-message",
+      "ability": "rule.card-number.messages",
+      "op": "validator_make",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "data": {
+          "card_number": {
+            "kind": "string",
+            "value": "4111000000000009"
+          }
+        },
+        "rules": {
+          "card_number": [
+            {
+              "rule": "card_number"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "validator-cvc-amex-3-digits-invalid",
+      "ability": "rule.card-cvc",
+      "op": "validator_make",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "data": {
+          "cvc": {
+            "kind": "string",
+            "value": "123"
+          }
+        },
+        "rules": {
+          "cvc": [
+            {
+              "rule": "card_cvc",
+              "card_number": {
+                "kind": "string",
+                "value": "370000000000002"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "validator-expiration-date-format-vs-expired-messages",
+      "ability": "rule.card-expiration-date.messages",
+      "op": "validator_make",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "data": {
+          "a": {
+            "kind": "string",
+            "value": "nope"
+          },
+          "b": {
+            "kind": "string",
+            "value": "2020-01"
+          }
+        },
+        "rules": {
+          "a": [
+            {
+              "rule": "card_expiration_date",
+              "format": "Y-m"
+            }
+          ],
+          "b": [
+            {
+              "rule": "card_expiration_date",
+              "format": "Y-m"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "validator-year-rule-invalid-message",
+      "ability": "rule.card-expiration-year",
+      "op": "validator_make",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "data": {
+          "expiration_year": {
+            "kind": "string",
+            "value": "20"
+          }
+        },
+        "rules": {
+          "expiration_year": [
+            {
+              "rule": "card_expiration_year",
+              "month": {
+                "kind": "string",
+                "value": "12"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "validator-month-rule-invalid-message",
+      "ability": "rule.card-expiration-month",
+      "op": "validator_make",
+      "input": {
+        "now": "2026-10-08 12:00:00",
+        "data": {
+          "expiration_month": {
+            "kind": "string",
+            "value": "13"
+          }
+        },
+        "rules": {
+          "expiration_month": [
+            {
+              "rule": "card_expiration_month",
+              "year": {
+                "kind": "string",
+                "value": "2027"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

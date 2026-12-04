@@ -1,0 +1,626 @@
+{
+    "format_version": 1,
+    "note": "Hand-maintained: the only file in fixtures/ that is not generated. Each entry names a case where the ports deliberately return something other than what PHP returned. php is PHP's recorded output; ports is what the ports return, in the same shape, or null where the ports have no equivalent result. An entry without a case describes a difference of the whole ability. A port's tests expect ports for these cases and php for every other case.",
+    "differences": [
+        {
+            "case": "factory-leading-space-visa",
+            "file": "factory.json",
+            "ability": "factory.whitespace",
+            "php": {
+                "ok": false,
+                "error": "card_not_found"
+            },
+            "ports": {
+                "ok": true,
+                "type": "credit",
+                "name": "visa",
+                "brand": "Visa"
+            },
+            "reason": "PHP matches the brand before it strips whitespace, so a leading space or a space inside a brand prefix makes recognition fail, while direct validation against a brand strips it first. The ports strip ASCII whitespace once, before recognition, so both entry points agree."
+        },
+        {
+            "case": "factory-space-inside-amex-prefix",
+            "file": "factory.json",
+            "ability": "factory.whitespace",
+            "php": {
+                "ok": false,
+                "error": "card_not_found"
+            },
+            "ports": {
+                "ok": true,
+                "type": "credit",
+                "name": "amex",
+                "brand": "American Express"
+            },
+            "reason": "PHP matches the brand before it strips whitespace, so a leading space or a space inside a brand prefix makes recognition fail, while direct validation against a brand strips it first. The ports strip ASCII whitespace once, before recognition, so both entry points agree."
+        },
+        {
+            "case": "factory-space-splits-visaelectron-prefix",
+            "file": "factory.json",
+            "ability": "factory.whitespace",
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "visa",
+                "brand": "Visa"
+            },
+            "ports": {
+                "ok": true,
+                "type": "debit",
+                "name": "visaelectron",
+                "brand": "Visa Electron"
+            },
+            "reason": "PHP matches the brand before it strips whitespace, so a leading space or a space inside a brand prefix makes recognition fail, while direct validation against a brand strips it first. The ports strip ASCII whitespace once, before recognition, so both entry points agree. Here the space hid a narrower brand from PHP, so the port names a different brand for the same number."
+        },
+        {
+            "case": "factory-spaces-grouped-hipercard",
+            "file": "factory.json",
+            "ability": "factory.whitespace",
+            "php": {
+                "ok": false,
+                "error": "card_not_found"
+            },
+            "ports": {
+                "ok": true,
+                "type": "credit",
+                "name": "hipercard",
+                "brand": "Hipercard"
+            },
+            "reason": "PHP matches the brand before it strips whitespace, so a leading space or a space inside a brand prefix makes recognition fail, while direct validation against a brand strips it first. The ports strip ASCII whitespace once, before recognition, so both entry points agree."
+        },
+        {
+            "case": "rule-cvc-leading-space-card",
+            "file": "cvc.json",
+            "ability": "factory.whitespace",
+            "php": {
+                "passes": false,
+                "message": "validation.credit_card.card_cvc_invalid"
+            },
+            "ports": {
+                "passes": true,
+                "message": null
+            },
+            "reason": "PHP matches the brand before it strips whitespace, so a leading space or a space inside a brand prefix makes recognition fail, while direct validation against a brand strips it first. The ports strip ASCII whitespace once, before recognition, so both entry points agree."
+        },
+        {
+            "case": "validator-leading-space-card-number-invalid",
+            "file": "rules.json",
+            "ability": "factory.whitespace",
+            "php": {
+                "passes": false,
+                "errors": {
+                    "card_number": [
+                        "validation.credit_card.card_invalid"
+                    ]
+                }
+            },
+            "ports": {
+                "passes": true,
+                "errors": {}
+            },
+            "reason": "PHP matches the brand before it strips whitespace, so a leading space or a space inside a brand prefix makes recognition fail, while direct validation against a brand strips it first. The ports strip ASCII whitespace once, before recognition, so both entry points agree."
+        },
+        {
+            "case": "validator-space-in-amex-prefix-invalid",
+            "file": "rules.json",
+            "ability": "factory.whitespace",
+            "php": {
+                "passes": false,
+                "errors": {
+                    "card_number": [
+                        "validation.credit_card.card_invalid"
+                    ]
+                }
+            },
+            "ports": {
+                "passes": true,
+                "errors": {}
+            },
+            "reason": "PHP matches the brand before it strips whitespace, so a leading space or a space inside a brand prefix makes recognition fail, while direct validation against a brand strips it first. The ports strip ASCII whitespace once, before recognition, so both entry points agree."
+        },
+        {
+            "case": "brand-hipercard-unanchored-overlength",
+            "file": "brands.json",
+            "ability": "brand.hipercard",
+            "php": {
+                "ok": false,
+                "error": "length"
+            },
+            "ports": {
+                "ok": false,
+                "error": "card_not_found"
+            },
+            "reason": "PHP's second Hipercard prefix rule is not anchored at the start of the number, so a longer number that merely contains that prefix is taken for Hipercard and fails on length. The port anchors both rules at the start: the number matches no brand."
+        },
+        {
+            "case": "card-direct-zero",
+            "file": "factory.json",
+            "ability": "card.is-valid-number",
+            "php": {
+                "ok": false,
+                "error": "empty"
+            },
+            "ports": {
+                "ok": false,
+                "error": "length"
+            },
+            "reason": "PHP treats the string \"0\" as no number at all. The port checks its one digit against the brand's lengths."
+        },
+        {
+            "case": "card-state-empty-construct",
+            "file": "factory.json",
+            "ability": "card.construct-and-state",
+            "php": {
+                "is_valid_after": false,
+                "error": "empty"
+            },
+            "ports": null,
+            "reason": "The port's card is an immutable validated value. A failed validation produces an error and no card, so there is no instance left in a half-updated state."
+        },
+        {
+            "case": "card-state-zero-construct",
+            "file": "factory.json",
+            "ability": "card.construct-and-state",
+            "php": {
+                "construct_ok": false,
+                "error": "empty"
+            },
+            "ports": {
+                "construct_ok": false,
+                "error": "length"
+            },
+            "reason": "PHP treats the string \"0\" as no number at all. The port checks its one digit against the brand's lengths."
+        },
+        {
+            "case": "card-state-failed-checksum-does-not-retain",
+            "file": "factory.json",
+            "ability": "card.construct-and-state",
+            "php": {
+                "second_error": "checksum",
+                "is_valid_after": false,
+                "after_error": "checksum"
+            },
+            "ports": {
+                "second_error": "checksum",
+                "is_valid_after": true
+            },
+            "reason": "The port's card is an immutable validated value. A failed validation produces an error and no card, so there is no instance left in a half-updated state. PHP stores the second number before validating it, so its instance now holds an invalid number."
+        },
+        {
+            "case": "exp-year-nul-trimmed-php-diverged",
+            "file": "expiration.json",
+            "ability": "expiration.year",
+            "php": {
+                "valid": true
+            },
+            "ports": {
+                "valid": false
+            },
+            "reason": "PHP's trim() removes NUL bytes from both ends of the value. The ports trim the same whitespace and treat a NUL byte anywhere in the value as invalid input."
+        },
+        {
+            "case": "exp-month-nul-trimmed-php-diverged",
+            "file": "expiration.json",
+            "ability": "expiration.month",
+            "php": {
+                "valid": true
+            },
+            "ports": {
+                "valid": false
+            },
+            "reason": "PHP's trim() removes NUL bytes from both ends of the value. The ports trim the same whitespace and treat a NUL byte anywhere in the value as invalid input."
+        },
+        {
+            "case": "exp-clock-mixed-two-digit-year-far-future-diverged",
+            "file": "expiration.json",
+            "ability": "expiration.year",
+            "php": {
+                "valid": false
+            },
+            "ports": {
+                "valid": true
+            },
+            "reason": "PHP takes the century for two-digit years from the system clock and compares the date with the test clock. The ports read one clock for both."
+        },
+        {
+            "case": "exp-clock-mixed-full-year-far-future-diverged",
+            "file": "expiration.json",
+            "ability": "expiration.year",
+            "php": {
+                "valid": false
+            },
+            "ports": {
+                "valid": true
+            },
+            "reason": "PHP takes the century for two-digit years from the system clock and compares the date with the test clock. The ports read one clock for both."
+        },
+        {
+            "case": "exp-year-int-args-strict-caller-type-error",
+            "file": "expiration.json",
+            "ability": "expiration.validate",
+            "php": {
+                "valid": false,
+                "error": "php_type_error"
+            },
+            "ports": {
+                "valid": true
+            },
+            "reason": "PHP raises a TypeError for a null, a boolean or a float argument when the caller is in strict mode. The port's core takes text only and its adapter rejects these types with a validation failure."
+        },
+        {
+            "case": "exp-year-null-strict-caller-type-error",
+            "file": "expiration.json",
+            "ability": "expiration.validate",
+            "php": {
+                "valid": false,
+                "error": "php_type_error"
+            },
+            "ports": {
+                "valid": false
+            },
+            "reason": "PHP raises a TypeError for a null, a boolean or a float argument when the caller is in strict mode. The port's core takes text only and its adapter rejects these types with a validation failure."
+        },
+        {
+            "case": "exp-year-bool-strict-caller-type-error",
+            "file": "expiration.json",
+            "ability": "expiration.validate",
+            "php": {
+                "valid": false,
+                "error": "php_type_error"
+            },
+            "ports": {
+                "valid": false
+            },
+            "reason": "PHP raises a TypeError for a null, a boolean or a float argument when the caller is in strict mode. The port's core takes text only and its adapter rejects these types with a validation failure."
+        },
+        {
+            "case": "exp-year-float-fractional-strict-caller-type-error",
+            "file": "expiration.json",
+            "ability": "expiration.validate",
+            "php": {
+                "valid": false,
+                "error": "php_type_error"
+            },
+            "ports": {
+                "valid": false
+            },
+            "reason": "PHP raises a TypeError for a null, a boolean or a float argument when the caller is in strict mode. The port's core takes text only and its adapter rejects these types with a validation failure."
+        },
+        {
+            "case": "exp-year-float-integral-strict-caller-type-error",
+            "file": "expiration.json",
+            "ability": "expiration.validate",
+            "php": {
+                "valid": false,
+                "error": "php_type_error"
+            },
+            "ports": {
+                "valid": true
+            },
+            "reason": "PHP raises a TypeError for a null, a boolean or a float argument when the caller is in strict mode. The port's core takes text only and its adapter rejects these types with a validation failure."
+        },
+        {
+            "case": "exp-year-null-non-strict-caller-type-error",
+            "file": "expiration.json",
+            "ability": "expiration.validate",
+            "php": {
+                "valid": false,
+                "error": "php_type_error"
+            },
+            "ports": {
+                "valid": false
+            },
+            "reason": "PHP raises a TypeError for a null argument in every caller. The port's adapter rejects null before the core sees it."
+        },
+        {
+            "case": "rule-exp-date-low-4digit-year-0026-diverged",
+            "file": "expiration.json",
+            "ability": "rule.card-expiration-date",
+            "php": {
+                "passes": true,
+                "message": null
+            },
+            "ports": {
+                "passes": false,
+                "message": "validation.credit_card.card_expiration_date_invalid"
+            },
+            "reason": "PHP hands the parsed year to the split validator as an integer without leading zeros, so 0026 arrives as \"26\" and is expanded to 2026 (and 0099 to 2099). The ports keep the four-digit year and reject it."
+        },
+        {
+            "case": "rule-exp-date-Y-0026-month-12-diverged",
+            "file": "expiration.json",
+            "ability": "rule.card-expiration-date",
+            "php": {
+                "passes": true,
+                "message": null
+            },
+            "ports": {
+                "passes": false,
+                "message": "validation.credit_card.card_expiration_date_invalid"
+            },
+            "reason": "PHP hands the parsed year to the split validator as an integer without leading zeros, so 0026 arrives as \"26\" and is expanded to 2026 (and 0099 to 2099). The ports keep the four-digit year and reject it."
+        },
+        {
+            "case": "rule-exp-date-Y-low-year-0099-diverged",
+            "file": "expiration.json",
+            "ability": "rule.card-expiration-date",
+            "php": {
+                "passes": true,
+                "message": null
+            },
+            "ports": {
+                "passes": false,
+                "message": "validation.credit_card.card_expiration_date_invalid"
+            },
+            "reason": "PHP hands the parsed year to the split validator as an integer without leading zeros, so 0026 arrives as \"26\" and is expanded to 2026 (and 0099 to 2099). The ports keep the four-digit year and reject it."
+        },
+        {
+            "case": "rule-exp-date-nul-input-diverged",
+            "file": "expiration.json",
+            "ability": "rule.card-expiration-date",
+            "php": {
+                "passes": false,
+                "error": "php_value_error"
+            },
+            "ports": {
+                "passes": false,
+                "message": "validation.credit_card.card_expiration_date_format_invalid"
+            },
+            "reason": "PHP raises an uncaught ValueError for a NUL byte in the value. The port reports the value as malformed."
+        },
+        {
+            "case": "rule-exp-date-nul-only-diverged",
+            "file": "expiration.json",
+            "ability": "rule.card-expiration-date",
+            "php": {
+                "passes": false,
+                "error": "php_value_error"
+            },
+            "ports": {
+                "passes": false,
+                "message": "validation.credit_card.card_expiration_date_format_invalid"
+            },
+            "reason": "PHP raises an uncaught ValueError for a NUL byte in the value. The port reports the value as malformed."
+        },
+        {
+            "case": "rule-exp-date-exotic-format-c-diverged",
+            "file": "expiration.json",
+            "ability": "rule.card-expiration-date",
+            "php": {
+                "passes": true,
+                "message": null
+            },
+            "ports": {
+                "passes": false,
+                "message": "validation.credit_card.card_expiration_date_format_invalid"
+            },
+            "reason": "PHP parses every DateTime format token it knows. The port supports the expiration-date tokens listed in the spec and reports any other token as a malformed value."
+        },
+        {
+            "case": "rule-exp-date-exotic-format-U-diverged",
+            "file": "expiration.json",
+            "ability": "rule.card-expiration-date",
+            "php": {
+                "passes": true,
+                "message": null
+            },
+            "ports": {
+                "passes": false,
+                "message": "validation.credit_card.card_expiration_date_format_invalid"
+            },
+            "reason": "PHP parses every DateTime format token it knows. The port supports the expiration-date tokens listed in the spec and reports any other token as a malformed value."
+        },
+        {
+            "case": "rule-exp-date-format-literal-only-diverged",
+            "file": "expiration.json",
+            "ability": "rule.card-expiration-date",
+            "php": {
+                "passes": false,
+                "message": "validation.credit_card.card_expiration_date_invalid"
+            },
+            "ports": {
+                "passes": false,
+                "message": "validation.credit_card.card_expiration_date_format_invalid"
+            },
+            "reason": "PHP accepts a format made only of literal characters and then judges the date, which is 1970-01-01. The port requires at least one token and reports every value as malformed. The verdict is the same; the message differs."
+        },
+        {
+            "case": "rule-exp-date-format-dash-only-diverged",
+            "file": "expiration.json",
+            "ability": "rule.card-expiration-date",
+            "php": {
+                "passes": false,
+                "message": "validation.credit_card.card_expiration_date_invalid"
+            },
+            "ports": {
+                "passes": false,
+                "message": "validation.credit_card.card_expiration_date_format_invalid"
+            },
+            "reason": "PHP accepts a format made only of literal characters and then judges the date, which is 1970-01-01. The port requires at least one token and reports every value as malformed. The verdict is the same; the message differs."
+        },
+        {
+            "case": "rule-exp-date-empty-format-empty-value",
+            "file": "expiration.json",
+            "ability": "rule.card-expiration-date",
+            "php": {
+                "passes": false,
+                "message": "validation.credit_card.card_expiration_date_invalid"
+            },
+            "ports": {
+                "passes": false,
+                "message": "validation.credit_card.card_expiration_date_format_invalid"
+            },
+            "reason": "PHP accepts a format made only of literal characters and then judges the date, which is 1970-01-01. The port requires at least one token and reports every value as malformed. The verdict is the same; the message differs."
+        },
+        {
+            "case": "rule-exp-date-reuse-sticky-message-diverged",
+            "file": "expiration.json",
+            "ability": "rule.card-expiration-date.messages",
+            "php": {
+                "steps": [
+                    {
+                        "passes": false,
+                        "message": "validation.credit_card.card_expiration_date_format_invalid"
+                    },
+                    {
+                        "passes": false,
+                        "message": "validation.credit_card.card_expiration_date_format_invalid"
+                    }
+                ]
+            },
+            "ports": {
+                "steps": [
+                    {
+                        "passes": false,
+                        "message": "validation.credit_card.card_expiration_date_format_invalid"
+                    },
+                    {
+                        "passes": false,
+                        "message": "validation.credit_card.card_expiration_date_invalid"
+                    }
+                ]
+            },
+            "reason": "The PHP rule keeps the message of its last failure: after one malformed value it reports the same message for an expired date, and for a value that passes. The port's rule is stateless and reports the current value's failure kind."
+        },
+        {
+            "case": "rule-exp-date-reuse-format-then-expired-diverged",
+            "file": "expiration.json",
+            "ability": "rule.card-expiration-date.messages",
+            "php": {
+                "steps": [
+                    {
+                        "passes": false,
+                        "message": "validation.credit_card.card_expiration_date_format_invalid"
+                    },
+                    {
+                        "passes": false,
+                        "message": "validation.credit_card.card_expiration_date_format_invalid"
+                    },
+                    {
+                        "passes": true,
+                        "message": "validation.credit_card.card_expiration_date_format_invalid"
+                    },
+                    {
+                        "passes": false,
+                        "message": "validation.credit_card.card_expiration_date_format_invalid"
+                    }
+                ]
+            },
+            "ports": {
+                "steps": [
+                    {
+                        "passes": false,
+                        "message": "validation.credit_card.card_expiration_date_format_invalid"
+                    },
+                    {
+                        "passes": false,
+                        "message": "validation.credit_card.card_expiration_date_invalid"
+                    },
+                    {
+                        "passes": true,
+                        "message": null
+                    },
+                    {
+                        "passes": false,
+                        "message": "validation.credit_card.card_expiration_date_format_invalid"
+                    }
+                ]
+            },
+            "reason": "The PHP rule keeps the message of its last failure: after one malformed value it reports the same message for an expired date, and for a value that passes. The port's rule is stateless and reports the current value's failure kind."
+        },
+        {
+            "case": "rule-card-number-reuse-failure-then-success-stale-message",
+            "file": "expiration.json",
+            "ability": "rule.card-number.messages",
+            "php": {
+                "steps": [
+                    {
+                        "passes": false,
+                        "message": "validation.credit_card.card_length_invalid"
+                    },
+                    {
+                        "passes": true,
+                        "message": "validation.credit_card.card_length_invalid"
+                    }
+                ]
+            },
+            "ports": {
+                "steps": [
+                    {
+                        "passes": false,
+                        "message": "validation.credit_card.card_length_invalid"
+                    },
+                    {
+                        "passes": true,
+                        "message": null
+                    }
+                ]
+            },
+            "reason": "The PHP rule keeps the message of its last failure after a later value passes. That is never shown by the validator; the port's rule is stateless."
+        },
+        {
+            "case": "validator-null-without-nullable-fails",
+            "file": "rules.json",
+            "ability": "rule.card-number",
+            "php": {
+                "passes": false,
+                "errors": {
+                    "card_number": [
+                        "validation.credit_card.card_invalid"
+                    ],
+                    "cvc": [
+                        "validation.credit_card.card_cvc_invalid"
+                    ],
+                    "expiration_date": [
+                        "validation.credit_card.card_expiration_date_format_invalid"
+                    ]
+                }
+            },
+            "ports": {
+                "passes": true,
+                "errors": {}
+            },
+            "reason": "PHP runs a rule on a null value unless the field is nullable. In Laravel for Rust a null value only reaches an optional field, which is nullable by type, so the rule does not run. This is the framework's rule, not the package's."
+        },
+        {
+            "case": null,
+            "file": null,
+            "ability": "card.errors-redacted",
+            "php": "exception messages contain the card number",
+            "ports": "errors say which check failed and never contain the card number or the CVC",
+            "reason": "Card numbers must not reach logs through exception messages."
+        },
+        {
+            "case": null,
+            "file": null,
+            "ability": "card.pattern-property",
+            "php": "each card class has a public static pattern that a program can change",
+            "ports": "built-in brands are fixed; a custom brand is a value built with the typed card specification",
+            "reason": "A brand rule that can change at runtime cannot be checked when it is defined."
+        },
+        {
+            "case": null,
+            "file": null,
+            "ability": "card.marker-contract",
+            "php": "an empty marker interface that the card classes implement",
+            "ports": "cards and brands are concrete types",
+            "reason": "An empty interface carries no behaviour to reproduce."
+        },
+        {
+            "case": null,
+            "file": null,
+            "ability": "card.custom-implementation",
+            "php": "a custom card is a subclass whose untyped properties are checked when it is constructed",
+            "ports": "a custom card is a typed specification checked when it is built",
+            "reason": "The same checks, with types instead of runtime reflection."
+        },
+        {
+            "case": null,
+            "file": null,
+            "ability": "rule.messages.translation",
+            "php": "rules return a translation key and ship no translations",
+            "ports": "rules return the default English message of their failure kind; the keys are exported as constants",
+            "reason": "Laravel for Rust has no global translator; the spec lists the texts so both ports say the same thing."
+        }
+    ]
+}

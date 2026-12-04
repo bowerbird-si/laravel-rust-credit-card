@@ -28,6 +28,9 @@ matching one before you start:
 - Independent implementation from public specifications and observed behaviour. `laravel-validation-rules/credit-card`
   is licensed under Apache-2.0: never copy, translate or adapt its code or data. Work from `design/SPEC.md`,
   public specifications, its documentation and the parity fixtures. Never port from php-src.
+- Two-session rule: whoever implements never opens the upstream's PHP source or tests. If you are
+ implementing and you read some by accident, stop and tell the spec writer. Never read the Linear
+ document "Credit card: plan" or its history: an early revision quoted the upstream's source.
 - Vendored skills in `.agents/skills/` are never edited here; `kit upgrade` replaces them.
 - No telemetry, no network calls the package's purpose doesn't need.
 - Maintainers' commits and pull requests carry no AI attribution: no `Co-Authored-By:` trailer naming an AI
@@ -46,3 +49,4 @@ matching one before you start:
 | `conformance/` | The PHP oracle |
 | `parity.toml` | The coverage matrix |
 | `kit.toml` | The kit pin and settings |
+| `design/SPEC.md` | The behaviour specification the implementation follows |

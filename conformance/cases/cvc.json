@@ -1,0 +1,1007 @@
+{
+  "description": "Standalone CVC length validation, per-brand CVC validation and CardCvc rule.",
+  "cases": [
+    {
+      "id": "cvc-len-3-str",
+      "ability": "card.is-valid-cvc-length",
+      "op": "card_cvc_length",
+      "input": {
+        "cvc": {
+          "kind": "string",
+          "value": "243"
+        }
+      }
+    },
+    {
+      "id": "cvc-len-4-str",
+      "ability": "card.is-valid-cvc-length",
+      "op": "card_cvc_length",
+      "input": {
+        "cvc": {
+          "kind": "string",
+          "value": "5678"
+        }
+      }
+    },
+    {
+      "id": "cvc-len-3-leading-zero",
+      "ability": "card.is-valid-cvc-length",
+      "op": "card_cvc_length",
+      "input": {
+        "cvc": {
+          "kind": "string",
+          "value": "012"
+        }
+      }
+    },
+    {
+      "id": "cvc-len-3-all-zeros",
+      "ability": "card.is-valid-cvc-length",
+      "op": "card_cvc_length",
+      "input": {
+        "cvc": {
+          "kind": "string",
+          "value": "000"
+        }
+      }
+    },
+    {
+      "id": "cvc-len-3-int",
+      "ability": "card.is-valid-cvc-length",
+      "op": "card_cvc_length",
+      "input": {
+        "cvc": {
+          "kind": "int",
+          "value": 321
+        }
+      }
+    },
+    {
+      "id": "cvc-len-4-int",
+      "ability": "card.is-valid-cvc-length",
+      "op": "card_cvc_length",
+      "input": {
+        "cvc": {
+          "kind": "int",
+          "value": 1234
+        }
+      }
+    },
+    {
+      "id": "cvc-len-empty",
+      "ability": "card.is-valid-cvc-length",
+      "op": "card_cvc_length",
+      "input": {
+        "cvc": {
+          "kind": "string",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": "cvc-len-too-short-2",
+      "ability": "card.is-valid-cvc-length",
+      "op": "card_cvc_length",
+      "input": {
+        "cvc": {
+          "kind": "string",
+          "value": "12"
+        }
+      }
+    },
+    {
+      "id": "cvc-len-too-short-int-12",
+      "ability": "card.is-valid-cvc-length",
+      "op": "card_cvc_length",
+      "input": {
+        "cvc": {
+          "kind": "int",
+          "value": 12
+        }
+      }
+    },
+    {
+      "id": "cvc-len-too-short-int-0",
+      "ability": "card.is-valid-cvc-length",
+      "op": "card_cvc_length",
+      "input": {
+        "cvc": {
+          "kind": "int",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "cvc-len-too-long-5",
+      "ability": "card.is-valid-cvc-length",
+      "op": "card_cvc_length",
+      "input": {
+        "cvc": {
+          "kind": "string",
+          "value": "12345"
+        }
+      }
+    },
+    {
+      "id": "cvc-len-too-long-int-5",
+      "ability": "card.is-valid-cvc-length",
+      "op": "card_cvc_length",
+      "input": {
+        "cvc": {
+          "kind": "int",
+          "value": 12345
+        }
+      }
+    },
+    {
+      "id": "cvc-len-exponent",
+      "ability": "card.is-valid-cvc-length",
+      "op": "card_cvc_length",
+      "input": {
+        "cvc": {
+          "kind": "string",
+          "value": "1e3"
+        }
+      }
+    },
+    {
+      "id": "cvc-len-exponent-4",
+      "ability": "card.is-valid-cvc-length",
+      "op": "card_cvc_length",
+      "input": {
+        "cvc": {
+          "kind": "string",
+          "value": "1e30"
+        }
+      }
+    },
+    {
+      "id": "cvc-len-decimal",
+      "ability": "card.is-valid-cvc-length",
+      "op": "card_cvc_length",
+      "input": {
+        "cvc": {
+          "kind": "string",
+          "value": "1.2"
+        }
+      }
+    },
+    {
+      "id": "cvc-len-minus",
+      "ability": "card.is-valid-cvc-length",
+      "op": "card_cvc_length",
+      "input": {
+        "cvc": {
+          "kind": "string",
+          "value": "-12"
+        }
+      }
+    },
+    {
+      "id": "cvc-len-plus",
+      "ability": "card.is-valid-cvc-length",
+      "op": "card_cvc_length",
+      "input": {
+        "cvc": {
+          "kind": "string",
+          "value": "+12"
+        }
+      }
+    },
+    {
+      "id": "cvc-len-leading-space",
+      "ability": "card.is-valid-cvc-length",
+      "op": "card_cvc_length",
+      "input": {
+        "cvc": {
+          "kind": "string",
+          "value": " 12"
+        }
+      }
+    },
+    {
+      "id": "cvc-len-trailing-space",
+      "ability": "card.is-valid-cvc-length",
+      "op": "card_cvc_length",
+      "input": {
+        "cvc": {
+          "kind": "string",
+          "value": "12 "
+        }
+      }
+    },
+    {
+      "id": "cvc-len-trailing-newline",
+      "ability": "card.is-valid-cvc-length",
+      "op": "card_cvc_length",
+      "input": {
+        "cvc": {
+          "kind": "string",
+          "value": "123\n"
+        }
+      }
+    },
+    {
+      "id": "cvc-len-hex",
+      "ability": "card.is-valid-cvc-length",
+      "op": "card_cvc_length",
+      "input": {
+        "cvc": {
+          "kind": "string",
+          "value": "0x1"
+        }
+      }
+    },
+    {
+      "id": "cvc-len-negative-int",
+      "ability": "card.is-valid-cvc-length",
+      "op": "card_cvc_length",
+      "input": {
+        "cvc": {
+          "kind": "int",
+          "value": -12
+        }
+      }
+    },
+    {
+      "id": "cvc-len-float",
+      "ability": "card.is-valid-cvc-length",
+      "op": "card_cvc_length",
+      "input": {
+        "cvc": {
+          "kind": "float",
+          "value": 1.5
+        }
+      }
+    },
+    {
+      "id": "cvc-len-bool",
+      "ability": "card.is-valid-cvc-length",
+      "op": "card_cvc_length",
+      "input": {
+        "cvc": {
+          "kind": "bool",
+          "value": true
+        }
+      }
+    },
+    {
+      "id": "cvc-len-null",
+      "ability": "card.is-valid-cvc-length",
+      "op": "card_cvc_length",
+      "input": {
+        "cvc": {
+          "kind": "null"
+        }
+      }
+    },
+    {
+      "id": "cvc-len-array",
+      "ability": "card.is-valid-cvc-length",
+      "op": "card_cvc_length",
+      "input": {
+        "cvc": {
+          "kind": "array",
+          "value": [
+            {
+              "kind": "string",
+              "value": "123"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cvc-len-unicode-digits",
+      "ability": "card.is-valid-cvc-length",
+      "op": "card_cvc_length",
+      "input": {
+        "cvc": {
+          "kind": "string",
+          "value": "\uff11\uff12\uff13"
+        }
+      }
+    },
+    {
+      "id": "cvc-len-custom-5-valid",
+      "ability": "card.is-valid-cvc-length",
+      "op": "card_cvc_length",
+      "input": {
+        "cvc": {
+          "kind": "string",
+          "value": "12345"
+        },
+        "lengths": [
+          5
+        ]
+      }
+    },
+    {
+      "id": "cvc-len-custom-empty",
+      "ability": "card.is-valid-cvc-length",
+      "op": "card_cvc_length",
+      "input": {
+        "cvc": {
+          "kind": "string",
+          "value": "123"
+        },
+        "lengths": []
+      }
+    },
+    {
+      "id": "cvc-brand-amex-4-valid",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "amex",
+        "cvc": {
+          "kind": "string",
+          "value": "1234"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-amex-3-invalid",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "amex",
+        "cvc": {
+          "kind": "string",
+          "value": "123"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-visa-3-valid",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "visa",
+        "cvc": {
+          "kind": "string",
+          "value": "123"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-visa-4-invalid",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "visa",
+        "cvc": {
+          "kind": "string",
+          "value": "1234"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-mastercard-3-valid",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "mastercard",
+        "cvc": {
+          "kind": "string",
+          "value": "012"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-unionpay-3-valid",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "unionpay",
+        "cvc": {
+          "kind": "string",
+          "value": "321"
+        }
+      }
+    },
+    {
+      "id": "rule-cvc-amex-4-valid",
+      "ability": "rule.card-cvc",
+      "op": "rule_direct",
+      "input": {
+        "rule": {
+          "rule": "card_cvc",
+          "card_number": {
+            "kind": "string",
+            "value": "370000000000002"
+          }
+        },
+        "value": {
+          "kind": "string",
+          "value": "1234"
+        }
+      }
+    },
+    {
+      "id": "rule-cvc-amex-3-invalid",
+      "ability": "rule.card-cvc",
+      "op": "rule_direct",
+      "input": {
+        "rule": {
+          "rule": "card_cvc",
+          "card_number": {
+            "kind": "string",
+            "value": "370000000000002"
+          }
+        },
+        "value": {
+          "kind": "string",
+          "value": "123"
+        }
+      }
+    },
+    {
+      "id": "rule-cvc-visa-3-valid",
+      "ability": "rule.card-cvc",
+      "op": "rule_direct",
+      "input": {
+        "rule": {
+          "rule": "card_cvc",
+          "card_number": {
+            "kind": "string",
+            "value": "4111111111111111"
+          }
+        },
+        "value": {
+          "kind": "string",
+          "value": "123"
+        }
+      }
+    },
+    {
+      "id": "rule-cvc-visa-4-invalid",
+      "ability": "rule.card-cvc",
+      "op": "rule_direct",
+      "input": {
+        "rule": {
+          "rule": "card_cvc",
+          "card_number": {
+            "kind": "string",
+            "value": "4111111111111111"
+          }
+        },
+        "value": {
+          "kind": "string",
+          "value": "1234"
+        }
+      }
+    },
+    {
+      "id": "rule-cvc-int-card-and-int-cvc",
+      "ability": "rule.card-cvc",
+      "op": "rule_direct",
+      "input": {
+        "rule": {
+          "rule": "card_cvc",
+          "card_number": {
+            "kind": "int",
+            "value": 4111111111111111
+          }
+        },
+        "value": {
+          "kind": "int",
+          "value": 123
+        }
+      }
+    },
+    {
+      "id": "rule-cvc-unionpay-non-luhn-valid",
+      "ability": "rule.card-cvc",
+      "op": "rule_direct",
+      "input": {
+        "rule": {
+          "rule": "card_cvc",
+          "card_number": {
+            "kind": "string",
+            "value": "6200000000000006"
+          }
+        },
+        "value": {
+          "kind": "string",
+          "value": "123"
+        }
+      }
+    },
+    {
+      "id": "rule-cvc-bad-checksum-card-fails",
+      "ability": "rule.card-cvc",
+      "op": "rule_direct",
+      "input": {
+        "rule": {
+          "rule": "card_cvc",
+          "card_number": {
+            "kind": "string",
+            "value": "4111111111111112"
+          }
+        },
+        "value": {
+          "kind": "string",
+          "value": "123"
+        }
+      }
+    },
+    {
+      "id": "rule-cvc-bad-length-card-fails",
+      "ability": "rule.card-cvc",
+      "op": "rule_direct",
+      "input": {
+        "rule": {
+          "rule": "card_cvc",
+          "card_number": {
+            "kind": "string",
+            "value": "4111111"
+          }
+        },
+        "value": {
+          "kind": "string",
+          "value": "123"
+        }
+      }
+    },
+    {
+      "id": "rule-cvc-leading-space-card",
+      "ability": "factory.whitespace",
+      "op": "rule_direct",
+      "input": {
+        "rule": {
+          "rule": "card_cvc",
+          "card_number": {
+            "kind": "string",
+            "value": " 4111111111111111"
+          }
+        },
+        "value": {
+          "kind": "string",
+          "value": "123"
+        }
+      }
+    },
+    {
+      "id": "rule-cvc-null-card-fails",
+      "ability": "rule.card-cvc",
+      "op": "rule_direct",
+      "input": {
+        "rule": {
+          "rule": "card_cvc",
+          "card_number": {
+            "kind": "null"
+          }
+        },
+        "value": {
+          "kind": "string",
+          "value": "123"
+        }
+      }
+    },
+    {
+      "id": "rule-cvc-array-card-fails",
+      "ability": "rule.card-cvc",
+      "op": "rule_direct",
+      "input": {
+        "rule": {
+          "rule": "card_cvc",
+          "card_number": {
+            "kind": "array",
+            "value": [
+              {
+                "kind": "string",
+                "value": "4111111111111111"
+              }
+            ]
+          }
+        },
+        "value": {
+          "kind": "string",
+          "value": "123"
+        }
+      }
+    },
+    {
+      "id": "rule-cvc-array-value-fails",
+      "ability": "rule.card-cvc",
+      "op": "rule_direct",
+      "input": {
+        "rule": {
+          "rule": "card_cvc",
+          "card_number": {
+            "kind": "string",
+            "value": "4111111111111111"
+          }
+        },
+        "value": {
+          "kind": "array",
+          "value": [
+            {
+              "kind": "string",
+              "value": "123"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rule-cvc-newline-fails",
+      "ability": "rule.card-cvc",
+      "op": "rule_direct",
+      "input": {
+        "rule": {
+          "rule": "card_cvc",
+          "card_number": {
+            "kind": "string",
+            "value": "370000000000002"
+          }
+        },
+        "value": {
+          "kind": "string",
+          "value": "123\n"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-dankort-3-digits",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "dankort",
+        "cvc": {
+          "kind": "string",
+          "value": "123"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-dankort-4-digits",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "dankort",
+        "cvc": {
+          "kind": "string",
+          "value": "1234"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-forbrugsforeningen-3-digits",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "forbrugsforeningen",
+        "cvc": {
+          "kind": "string",
+          "value": "123"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-forbrugsforeningen-4-digits",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "forbrugsforeningen",
+        "cvc": {
+          "kind": "string",
+          "value": "1234"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-maestro-3-digits",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "maestro",
+        "cvc": {
+          "kind": "string",
+          "value": "123"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-maestro-4-digits",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "maestro",
+        "cvc": {
+          "kind": "string",
+          "value": "1234"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-visaelectron-3-digits",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "visaelectron",
+        "cvc": {
+          "kind": "string",
+          "value": "123"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-visaelectron-4-digits",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "visaelectron",
+        "cvc": {
+          "kind": "string",
+          "value": "1234"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-elo-3-digits",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "elo",
+        "cvc": {
+          "kind": "string",
+          "value": "123"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-elo-4-digits",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "elo",
+        "cvc": {
+          "kind": "string",
+          "value": "1234"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-amex-3-digits",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "amex",
+        "cvc": {
+          "kind": "string",
+          "value": "123"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-amex-4-digits",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "amex",
+        "cvc": {
+          "kind": "string",
+          "value": "1234"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-dinersclub-3-digits",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "dinersclub",
+        "cvc": {
+          "kind": "string",
+          "value": "123"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-dinersclub-4-digits",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "dinersclub",
+        "cvc": {
+          "kind": "string",
+          "value": "1234"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-discover-3-digits",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "discover",
+        "cvc": {
+          "kind": "string",
+          "value": "123"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-discover-4-digits",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "discover",
+        "cvc": {
+          "kind": "string",
+          "value": "1234"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-jcb-3-digits",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "jcb",
+        "cvc": {
+          "kind": "string",
+          "value": "123"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-jcb-4-digits",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "jcb",
+        "cvc": {
+          "kind": "string",
+          "value": "1234"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-hipercard-3-digits",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "hipercard",
+        "cvc": {
+          "kind": "string",
+          "value": "123"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-hipercard-4-digits",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "hipercard",
+        "cvc": {
+          "kind": "string",
+          "value": "1234"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-mastercard-3-digits",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "mastercard",
+        "cvc": {
+          "kind": "string",
+          "value": "123"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-mastercard-4-digits",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "mastercard",
+        "cvc": {
+          "kind": "string",
+          "value": "1234"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-unionpay-3-digits",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "unionpay",
+        "cvc": {
+          "kind": "string",
+          "value": "123"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-unionpay-4-digits",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "unionpay",
+        "cvc": {
+          "kind": "string",
+          "value": "1234"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-visa-3-digits",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "visa",
+        "cvc": {
+          "kind": "string",
+          "value": "123"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-visa-4-digits",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "visa",
+        "cvc": {
+          "kind": "string",
+          "value": "1234"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-mir-3-digits",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "mir",
+        "cvc": {
+          "kind": "string",
+          "value": "123"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-mir-4-digits",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "mir",
+        "cvc": {
+          "kind": "string",
+          "value": "1234"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-troy-3-digits",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "troy",
+        "cvc": {
+          "kind": "string",
+          "value": "123"
+        }
+      }
+    },
+    {
+      "id": "cvc-brand-troy-4-digits",
+      "ability": "card.is-valid-cvc",
+      "op": "card_cvc_direct",
+      "input": {
+        "brand": "troy",
+        "cvc": {
+          "kind": "string",
+          "value": "1234"
+        }
+      }
+    }
+  ]
+}
