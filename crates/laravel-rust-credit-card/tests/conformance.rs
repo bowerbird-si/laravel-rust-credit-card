@@ -26,7 +26,8 @@ fn tagged(value: &Value) -> Value {
     match value["kind"].as_str().unwrap() {
         "null" => Value::Null,
         "array" => Value::Array(value["value"].as_array().unwrap().iter().map(tagged).collect()),
-        "string" | "int" | "float" | "bool" => value["value"].clone(),
+        "float" => Value::Number(serde_json::Number::from_f64(value["value"].as_f64().unwrap()).unwrap()),
+        "string" | "int" | "bool" => value["value"].clone(),
         kind => panic!("unknown fixture value kind {kind}"),
     }
 }
