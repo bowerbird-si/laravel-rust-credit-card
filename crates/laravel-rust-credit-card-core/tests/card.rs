@@ -1,0 +1,59 @@
+//! Tests for PAN detection, validation order, and redaction.
+
+use laravel_rust_credit_card_core::{Brand, Card, CreditCardError, DEFAULT_CVC_LENGTHS, is_valid_cvc_length};
+
+#[test]
+fn detects_brand_after_normalization_without_fallback() {
+    assert_eq!(
+        Card::parse(" 40\x0b26000000000010").ok().map(|card| card.brand()),
+        Some(Brand::VisaElectron)
+    );
+    assert!(matches!(
+        Card::parse("4026000000002"),
+        Err(CreditCardError::Length)
+    ));
+}
+
+#[test]
+fn direct_validation_checks_characters_before_length() {
+    assert!(matches!(
+        Brand::Visa.parse("4x"),
+        Err(CreditCardError::Characters)
+    ));
+    assert!(matches!(Brand::Visa.parse("0"), Err(CreditCardError::Length)));
+}
+
+#[test]
+fn cvc_only_accepts_ascii_digits_of_an_allowed_length() {
+    assert!(is_valid_cvc_length("012", DEFAULT_CVC_LENGTHS));
+    assert!(Brand::AmericanExpress.is_valid_cvc("0123"));
+    assert!(!Brand::AmericanExpress.is_valid_cvc("012"));
+    assert!(!is_valid_cvc_length("123\n", DEFAULT_CVC_LENGTHS));
+}
+
+#[test]
+fn card_and_error_diagnostics_omit_input() {
+    let candidate = "6200000000000000";
+    let card = Card::parse(candidate).unwrap();
+    assert!(!format!("{card:?}").contains(candidate));
+    let err = Brand::Visa.parse(candidate).unwrap_err();
+    assert!(!format!("{err:?} {err}").contains(candidate));
+}
+
+#[test]
+fn custom_card_uses_typed_metadata_and_validates_number_and_security_code() {
+    use laravel_rust_credit_card_core::{CardSpec, CardType};
+
+    let spec = CardSpec::builder("example", CardType::Debit)
+        .prefixes(["98765432"])
+        .lengths([12])
+        .cvc_lengths([4])
+        .luhn(false)
+        .build()
+        .unwrap();
+    assert_eq!(spec.card_type(), CardType::Debit);
+    assert_eq!(spec.validate("9876 5432 0000"), Ok(()));
+    assert_eq!(spec.validate("9876 5433 0000"), Err(CreditCardError::Pattern));
+    assert!(spec.is_valid_cvc("0012"));
+    assert!(!spec.is_valid_cvc("012"));
+}

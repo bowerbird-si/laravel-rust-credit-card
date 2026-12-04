@@ -22,7 +22,8 @@ This document describes the security boundaries, threats, and mitigations for `l
 - **Risk:** Upstream PHP embeds normalized PANs in `CreditCardCharactersException`, `CreditCardLengthException`, `CreditCardChecksumException`, and `CreditCardPatternException` messages, which routinely propagate into application logs, Sentry/OTel traces, and HTTP error responses.
 - **Mitigation:**
   - `CreditCardError` carries structured enum variants only; `Display` and `Debug` never contain input digits or substrings.
-  - Validated `Card` types and all five Laravel rule structs redact or omit PANs and CVCs in `Debug` and `Display`.
+  - Validated `Card` values retain only the built-in brand. The five Laravel rule structs omit their
+    configuration fields in `Debug`.
   - `CardCvc` resolves explicit card-number constructor inputs immediately to brand / allowed CVC length metadata and discards the PAN so no raw PAN stays in memory on the rule instance.
   - Zero logging calls emitting card or CVC values; verified by dedicated privacy tests capturing `log`/`tracing` output and formatting `Debug`/`Display` on valid and invalid inputs.
 
@@ -41,8 +42,10 @@ This document describes the security boundaries, threats, and mitigations for `l
 - **Mitigation:**
   - `#![forbid(unsafe_code)]`, `clippy::unwrap_used = "deny"`, `clippy::expect_used = "deny"` across all library crates.
   - Implement brand prefix matching with deterministic linear-time byte/prefix checks — no backtracking regex engine.
-  - Bound or stream whitespace normalization cleanly without quadratic behavior, and check byte/char boundaries safely on arbitrary UTF-8 input.
-  - Reject overlong input early: a PAN is at most 19 digits and a CVC at most 4, so nothing scales with an attacker-supplied length.
+  - Stream PAN normalization into a fixed six-byte prefix buffer and two running checksum sums.
+    The parser checks remaining bytes for invalid characters before reporting a length failure.
+  - Built-in PANs accept up to 19 digits and built-in CVCs up to 4. A CVC with a disallowed byte
+    length is rejected before scanning its digits.
   - Parse the caller-supplied format string once, in linear time; a token the port does not support fails closed instead of being interpreted.
   - Parse JSON integer inputs with `InputNumber::as_i64()`, rejecting out-of-range integers and floating-point values cleanly.
   - Provide `cargo-fuzz` targets with committed corpora for every parser of untrusted input:

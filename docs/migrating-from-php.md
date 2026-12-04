@@ -1,9 +1,25 @@
 # Migrating from PHP
 
-This page lists each laravel-validation-rules/credit-card call and its Rust equivalent, for code moving from PHP.
+Map calls from laravel-validation-rules/credit-card to the Rust types, including immutable card metadata and typed custom brand definitions.
 
 | PHP | Rust |
 | --- | --- |
+| `Factory::makeFromNumber($number)` | `Card::parse(number)` |
+| `new Visa($number)` or `setCardNumber($number)` | `Brand::Visa.parse(number)` |
+| `$card->isValidCvc($cvc)` | `card.is_valid_cvc(cvc)` |
+| `Card::isValidCvcLength($cvc, $lengths)` | `is_valid_cvc_length(cvc, lengths)` |
+| `ExpirationDateValidator::validate($year, $month)` | `YearMonth::parse(year, month, today)` |
+| `new CardNumber()` | `CardNumber::new()` |
+| `new CardCvc($cardNumber)` | `CardCvc::for_number(number)` or `CardCvc::for_field("card_number")` |
+| `new CardExpirationYear($month)` | `CardExpirationYear::month(month)` or `CardExpirationYear::month_field("month")` |
+| `new CardExpirationMonth($year)` | `CardExpirationMonth::year(year)` or `CardExpirationMonth::year_field("year")` |
+| `new CardExpirationDate('m/y')` | `CardExpirationDate::new("m/y")` |
+| `Cards\Discovery` | `Brand::Discover` |
+| Custom card subclass | `CardSpec::builder(...)` |
+
+Rust strips ASCII whitespace before detecting the brand. Its failures omit submitted values,
+and rule messages are English by default. See the [rules guide](rules.md) for message overrides
+and the application setting that keeps card fields out of browser sessions.
 
 ## Input differences
 

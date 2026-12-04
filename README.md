@@ -19,15 +19,26 @@ laravel-rust-credit-card = { git = "https://github.com/bowerbird-si/laravel-rust
 ```
 
 ```rust
-//! Quick start: the README shows this program, and CI builds and runs it.
+use laravel_rust_credit_card::{CardCvc, CardExpirationDate, CardNumber};
 
-fn main() {
-    println!("laravel-rust-credit-card {}", laravel_rust_credit_card::version());
+#[laravel::input]
+#[validate(anyone)]
+struct Checkout {
+    #[validate(required, CardNumber::new())]
+    card_number: String,
+
+    #[validate(required, CardCvc::for_field("card_number"))]
+    cvc: String,
+
+    #[validate(required, CardExpirationDate::new("m/y"))]
+    expiration: String,
 }
+
+fn main() {}
 ```
 
-The same program is [`crates/laravel-rust-credit-card/examples/quickstart.rs`](crates/laravel-rust-credit-card/examples/quickstart.rs);
-CI builds and runs it.
+The [example](crates/laravel-rust-credit-card/examples/quickstart.rs) compiles in CI. In a browser form,
+register the card fields with [`Errors::dont_flash`](docs/rules.md#browser-forms) before handling submissions.
 
 ## PHP parity
 
@@ -58,7 +69,7 @@ This port keeps PHP's verdicts wherever it can. It differs on purpose in the way
   this port name the check that failed and nothing else.
 - **A card is an immutable validated value.** PHP stores a new number before checking it, so a failed
   `setCardNumber` leaves the instance holding the new number. Here a failed validation returns an error
-  and no card. `"0"` is a one-digit number here and "no number" in PHP.
+  and no card. A successful card holds brand metadata and discards the number. `"0"` is a one-digit number here and "no number" in PHP.
 - **A custom card is a typed specification**, checked when it is built. PHP checks an untyped subclass at
   construction. Both length lists in a custom specification require positive integers. Built-in brands
   have fixed patterns. PHP exposes them as public static properties. Cards and brands are plain types.
@@ -100,7 +111,8 @@ See the [guide](docs/index.md).
 <!-- kit:compatibility -->
 | Crate | Framework | MSRV |
 | --- | --- | --- |
-| `laravel-rust-credit-card` | none | 1.99 |
+| `laravel-rust-credit-card` | `laravel-rust` 0.2 | 1.99 |
+| `laravel-rust-credit-card-core` | none | 1.99 |
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->

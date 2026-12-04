@@ -31,7 +31,7 @@ count = 830
 source = "self"
 
 [parity]
-level = "partial"
+level = "full"
 verified = 2026-12-04
 
 # One row per upstream ability. A row written by the spec writer starts `planned` or `diverged`;
@@ -41,9 +41,10 @@ verified = 2026-12-04
 [[ability]]
 id = "factory.make-from-number"
 upstream = "Factory::makeFromNumber($card_number)"
-status = "planned"
+status = "covered"
 core = true
 tests = [
+    "crates/laravel-rust-credit-card/tests/conformance.rs::factory_make_from_number",
     "conformance/fixtures/factory.json#factory-visa-string",
     "conformance/fixtures/factory.json#factory-visa-int",
     "conformance/fixtures/factory.json#factory-unknown-prefix",
@@ -61,9 +62,10 @@ tests = [
 [[ability]]
 id = "factory.priority-order"
 upstream = "Factory::makeFromNumber: the order in which brands are tried"
-status = "planned"
+status = "covered"
 core = true
 tests = [
+    "crates/laravel-rust-credit-card/tests/conformance.rs::factory_priority_order",
     "conformance/fixtures/brands.json#elo-gap-506779-to-mc",
     "conformance/fixtures/brands.json#elo-gap-650034-to-discover",
     "conformance/fixtures/brands.json#elo-gap-650539-to-discover",
@@ -109,9 +111,10 @@ tests = [
 [[ability]]
 id = "factory.non-string-input"
 upstream = "Factory::makeFromNumber with a value that is neither a string nor an integer"
-status = "planned"
+status = "covered"
 core = true
 tests = [
+    "crates/laravel-rust-credit-card/tests/conformance.rs::factory_non_string_input",
     "conformance/fixtures/factory.json#factory-null",
     "conformance/fixtures/factory.json#factory-array",
     "conformance/fixtures/factory.json#factory-bool-true",
@@ -134,9 +137,10 @@ tests = [
 [[ability]]
 id = "card.set-number"
 upstream = "Card::setCardNumber($card_number)"
-status = "planned"
+status = "covered"
 core = true
 tests = [
+    "crates/laravel-rust-credit-card/tests/conformance.rs::card_set_number",
     "conformance/fixtures/brands.json#card-direct-visa-rejects-mastercard-pattern",
     "conformance/fixtures/brands.json#card-direct-amex-grouped-with-newlines-valid",
     "conformance/fixtures/factory.json#card-direct-leading-space-visa",
@@ -147,9 +151,10 @@ tests = [
 [[ability]]
 id = "card.is-valid-number"
 upstream = "Card::isValidCardNumber()"
-status = "planned"
+status = "covered"
 core = true
 tests = [
+    "crates/laravel-rust-credit-card/tests/conformance.rs::card_is_valid_number",
     "conformance/fixtures/brands.json#card-direct-visa-wrong-brand-bad-luhn-reports-checksum-first",
     "conformance/fixtures/brands.json#card-direct-visa-wrong-brand-bad-length-reports-length-first",
     "conformance/fixtures/factory.json#card-chars-letters",
@@ -164,9 +169,10 @@ tests = [
 [[ability]]
 id = "card.luhn-checksum"
 upstream = "the Luhn check made by Card::isValidCardNumber()"
-status = "planned"
+status = "covered"
 core = true
 tests = [
+    "crates/laravel-rust-credit-card/tests/conformance.rs::card_luhn_checksum",
     "conformance/fixtures/brands.json#brand-amex-bad-luhn",
     "conformance/fixtures/brands.json#brand-unionpay-bad-luhn",
     "conformance/fixtures/brands.json#brand-visa-bad-luhn",
@@ -177,9 +183,10 @@ tests = [
 [[ability]]
 id = "card.metadata"
 upstream = "Card::type(), Card::name() and Card::brand()"
-status = "planned"
+status = "covered"
 core = true
 tests = [
+    "crates/laravel-rust-credit-card/tests/conformance.rs::card_metadata",
     "conformance/fixtures/brands.json#metadata-dankort",
     "conformance/fixtures/brands.json#metadata-forbrugsforeningen",
     "conformance/fixtures/brands.json#metadata-maestro",
@@ -209,9 +216,10 @@ tests = [
 [[ability]]
 id = "card.is-valid-cvc"
 upstream = "Card::isValidCvc($cvc)"
-status = "planned"
+status = "covered"
 core = true
 tests = [
+    "crates/laravel-rust-credit-card/tests/conformance.rs::card_is_valid_cvc",
     "conformance/fixtures/cvc.json#cvc-brand-amex-4-valid",
     "conformance/fixtures/cvc.json#cvc-brand-amex-3-invalid",
     "conformance/fixtures/cvc.json#cvc-brand-visa-3-valid",
@@ -253,9 +261,10 @@ tests = [
 [[ability]]
 id = "card.is-valid-cvc-length"
 upstream = "Card::isValidCvcLength($cvc, $available_lengths = [3, 4])"
-status = "planned"
+status = "covered"
 core = true
 tests = [
+    "crates/laravel-rust-credit-card/tests/conformance.rs::card_is_valid_cvc_length",
     "conformance/fixtures/cvc.json#cvc-len-3-str",
     "conformance/fixtures/cvc.json#cvc-len-4-str",
     "conformance/fixtures/cvc.json#cvc-len-3-leading-zero",
@@ -333,8 +342,9 @@ tests = [
 [[ability]]
 id = "brand.dankort"
 upstream = "Cards\\Dankort"
-status = "planned"
+status = "covered"
 tests = [
+    "crates/laravel-rust-credit-card/tests/conformance.rs::brand_dankort",
     "conformance/fixtures/brands.json#brand-dankort-valid-len-16",
     "conformance/fixtures/brands.json#brand-dankort-direct-valid",
     "conformance/fixtures/brands.json#brand-dankort-invalid-len-15",
@@ -345,8 +355,9 @@ tests = [
 [[ability]]
 id = "brand.forbrugsforeningen"
 upstream = "Cards\\Forbrugsforeningen"
-status = "planned"
+status = "covered"
 tests = [
+    "crates/laravel-rust-credit-card/tests/conformance.rs::brand_forbrugsforeningen",
     "conformance/fixtures/brands.json#brand-forbrugsforeningen-valid-len-16",
     "conformance/fixtures/brands.json#brand-forbrugsforeningen-direct-valid",
     "conformance/fixtures/brands.json#brand-forbrugsforeningen-invalid-len-15",
@@ -357,9 +368,10 @@ tests = [
 [[ability]]
 id = "brand.maestro"
 upstream = "Cards\\Maestro"
-status = "planned"
+status = "covered"
 core = true
 tests = [
+    "crates/laravel-rust-credit-card/tests/conformance.rs::brand_maestro",
     "conformance/fixtures/brands.json#brand-maestro-valid-len-12",
     "conformance/fixtures/brands.json#brand-maestro-valid-len-13",
     "conformance/fixtures/brands.json#brand-maestro-valid-len-14",
@@ -388,8 +400,9 @@ tests = [
 [[ability]]
 id = "brand.visaelectron"
 upstream = "Cards\\VisaElectron"
-status = "planned"
+status = "covered"
 tests = [
+    "crates/laravel-rust-credit-card/tests/conformance.rs::brand_visaelectron",
     "conformance/fixtures/brands.json#brand-visaelectron-valid-len-16",
     "conformance/fixtures/brands.json#brand-visaelectron-valid-len-17",
     "conformance/fixtures/brands.json#brand-visaelectron-direct-valid",
@@ -408,8 +421,9 @@ tests = [
 [[ability]]
 id = "brand.elo"
 upstream = "Cards\\Elo"
-status = "planned"
+status = "covered"
 tests = [
+    "crates/laravel-rust-credit-card/tests/conformance.rs::brand_elo",
     "conformance/fixtures/brands.json#brand-elo-valid-len-16",
     "conformance/fixtures/brands.json#brand-elo-direct-valid",
     "conformance/fixtures/brands.json#brand-elo-invalid-len-15",
@@ -458,9 +472,10 @@ tests = [
 [[ability]]
 id = "brand.amex"
 upstream = "Cards\\AmericanExpress"
-status = "planned"
+status = "covered"
 core = true
 tests = [
+    "crates/laravel-rust-credit-card/tests/conformance.rs::brand_amex",
     "conformance/fixtures/brands.json#brand-amex-valid-len-15",
     "conformance/fixtures/brands.json#brand-amex-valid-len-16",
     "conformance/fixtures/brands.json#brand-amex-direct-valid",
@@ -472,8 +487,9 @@ tests = [
 [[ability]]
 id = "brand.dinersclub"
 upstream = "Cards\\DinersClub"
-status = "planned"
+status = "covered"
 tests = [
+    "crates/laravel-rust-credit-card/tests/conformance.rs::brand_dinersclub",
     "conformance/fixtures/brands.json#brand-dinersclub-valid-len-14",
     "conformance/fixtures/brands.json#brand-dinersclub-direct-valid",
     "conformance/fixtures/brands.json#brand-dinersclub-invalid-len-13",
@@ -488,9 +504,10 @@ tests = [
 [[ability]]
 id = "brand.discover"
 upstream = "Cards\\Discovery"
-status = "planned"
+status = "covered"
 core = true
 tests = [
+    "crates/laravel-rust-credit-card/tests/conformance.rs::brand_discover",
     "conformance/fixtures/brands.json#brand-discover-valid-len-16",
     "conformance/fixtures/brands.json#brand-discover-direct-valid",
     "conformance/fixtures/brands.json#brand-discover-invalid-len-15",
@@ -506,8 +523,9 @@ tests = [
 [[ability]]
 id = "brand.jcb"
 upstream = "Cards\\Jcb"
-status = "planned"
+status = "covered"
 tests = [
+    "crates/laravel-rust-credit-card/tests/conformance.rs::brand_jcb",
     "conformance/fixtures/brands.json#brand-jcb-valid-len-16",
     "conformance/fixtures/brands.json#brand-jcb-valid-len-17",
     "conformance/fixtures/brands.json#brand-jcb-valid-len-18",
@@ -547,9 +565,10 @@ tests = [
 [[ability]]
 id = "brand.mastercard"
 upstream = "Cards\\Mastercard"
-status = "planned"
+status = "covered"
 core = true
 tests = [
+    "crates/laravel-rust-credit-card/tests/conformance.rs::brand_mastercard",
     "conformance/fixtures/brands.json#brand-mastercard-valid-len-16",
     "conformance/fixtures/brands.json#brand-mastercard-direct-valid",
     "conformance/fixtures/brands.json#brand-mastercard-invalid-len-15",
@@ -573,8 +592,9 @@ tests = [
 [[ability]]
 id = "brand.unionpay"
 upstream = "Cards\\UnionPay"
-status = "planned"
+status = "covered"
 tests = [
+    "crates/laravel-rust-credit-card/tests/conformance.rs::brand_unionpay",
     "conformance/fixtures/brands.json#brand-unionpay-valid-len-16",
     "conformance/fixtures/brands.json#brand-unionpay-valid-len-17",
     "conformance/fixtures/brands.json#brand-unionpay-valid-len-18",
@@ -592,9 +612,10 @@ tests = [
 [[ability]]
 id = "brand.visa"
 upstream = "Cards\\Visa"
-status = "planned"
+status = "covered"
 core = true
 tests = [
+    "crates/laravel-rust-credit-card/tests/conformance.rs::brand_visa",
     "conformance/fixtures/brands.json#brand-visa-valid-len-13",
     "conformance/fixtures/brands.json#brand-visa-valid-len-16",
     "conformance/fixtures/brands.json#brand-visa-direct-valid",
@@ -609,8 +630,9 @@ tests = [
 [[ability]]
 id = "brand.mir"
 upstream = "Cards\\Mir"
-status = "planned"
+status = "covered"
 tests = [
+    "crates/laravel-rust-credit-card/tests/conformance.rs::brand_mir",
     "conformance/fixtures/brands.json#brand-mir-valid-len-16",
     "conformance/fixtures/brands.json#brand-mir-direct-valid",
     "conformance/fixtures/brands.json#brand-mir-invalid-len-15",
@@ -621,8 +643,9 @@ tests = [
 [[ability]]
 id = "brand.troy"
 upstream = "Cards\\Troy"
-status = "planned"
+status = "covered"
 tests = [
+    "crates/laravel-rust-credit-card/tests/conformance.rs::brand_troy",
     "conformance/fixtures/brands.json#brand-troy-valid-len-16",
     "conformance/fixtures/brands.json#brand-troy-direct-valid",
     "conformance/fixtures/brands.json#brand-troy-invalid-len-15",
@@ -640,9 +663,10 @@ tests = [
 [[ability]]
 id = "expiration.validate"
 upstream = "ExpirationDateValidator::validate($year, $month) and ExpirationDateValidator::isValid()"
-status = "planned"
+status = "covered"
 core = true
 tests = [
+    "crates/laravel-rust-credit-card/tests/conformance.rs::expiration_validate",
     "conformance/fixtures/expiration.json#exp-current-month-valid",
     "conformance/fixtures/expiration.json#exp-next-month-valid",
     "conformance/fixtures/expiration.json#exp-prev-month-invalid",
@@ -714,9 +738,10 @@ tests = [
 [[ability]]
 id = "expiration.boundaries"
 upstream = "ExpirationDateValidator::isValid() at the end of the expiration month"
-status = "planned"
+status = "covered"
 core = true
 tests = [
+    "crates/laravel-rust-credit-card/tests/conformance.rs::expiration_boundaries",
     "conformance/fixtures/expiration.json#exp-boundary-last-second-valid",
     "conformance/fixtures/expiration.json#exp-boundary-first-second-next-month-invalid",
     "conformance/fixtures/expiration.json#exp-boundary-jan28-feb-valid",
@@ -732,9 +757,10 @@ tests = [
 [[ability]]
 id = "rule.card-number"
 upstream = "CardNumber::passes($attribute, $value)"
-status = "planned"
+status = "covered"
 core = true
 tests = [
+    "crates/laravel-rust-credit-card/tests/conformance.rs::rule_card_number",
     "conformance/fixtures/rules.json#rule-card-number-valid",
     "conformance/fixtures/rules.json#rule-card-number-int-valid",
     "conformance/fixtures/rules.json#rule-card-number-non-scalar-array",
@@ -756,9 +782,10 @@ tests = [
 [[ability]]
 id = "rule.card-number.messages"
 upstream = "CardNumber::message() and the CardNumber::MSG_CARD_* constants"
-status = "planned"
+status = "covered"
 core = true
 tests = [
+    "crates/laravel-rust-credit-card/tests/conformance.rs::rule_card_number_messages",
     "conformance/fixtures/expiration.json#rule-card-number-reuse-failure-then-success-stale-message",
     "conformance/fixtures/rules.json#rule-card-number-invalid-unknown",
     "conformance/fixtures/rules.json#rule-card-number-invalid-chars",
@@ -772,9 +799,10 @@ tests = [
 [[ability]]
 id = "rule.card-cvc"
 upstream = "CardCvc::__construct($card_number) and CardCvc::passes($attribute, $value)"
-status = "planned"
+status = "covered"
 core = true
 tests = [
+    "crates/laravel-rust-credit-card/tests/conformance.rs::rule_card_cvc",
     "conformance/fixtures/cvc.json#rule-cvc-amex-4-valid",
     "conformance/fixtures/cvc.json#rule-cvc-amex-3-invalid",
     "conformance/fixtures/cvc.json#rule-cvc-visa-3-valid",
@@ -794,9 +822,10 @@ tests = [
 [[ability]]
 id = "rule.card-expiration-year"
 upstream = "CardExpirationYear::__construct($month) and CardExpirationYear::passes($attribute, $value)"
-status = "planned"
+status = "covered"
 core = true
 tests = [
+    "crates/laravel-rust-credit-card/tests/conformance.rs::rule_card_expiration_year",
     "conformance/fixtures/expiration.json#rule-exp-year-str-valid",
     "conformance/fixtures/expiration.json#rule-exp-year-2digit-valid",
     "conformance/fixtures/expiration.json#rule-exp-year-int-both-valid",
@@ -814,9 +843,10 @@ tests = [
 [[ability]]
 id = "rule.card-expiration-month"
 upstream = "CardExpirationMonth::__construct($year) and CardExpirationMonth::passes($attribute, $value)"
-status = "planned"
+status = "covered"
 core = true
 tests = [
+    "crates/laravel-rust-credit-card/tests/conformance.rs::rule_card_expiration_month",
     "conformance/fixtures/expiration.json#rule-exp-month-str-valid",
     "conformance/fixtures/expiration.json#rule-exp-month-1digit-valid",
     "conformance/fixtures/expiration.json#rule-exp-month-int-both-valid",

@@ -1,12 +1,11 @@
 # Getting started
 
-This page shows how to add laravel-rust-credit-card to a project and where to go from there.
-
-Add the crate:
+Install the adapter to add card number, security code, and expiration checks to a Laravel for Rust request.
 
 ```toml
 [dependencies]
 laravel-rust-credit-card = { git = "https://github.com/bowerbird-si/laravel-rust-credit-card" }
 ```
 
-Then follow the quick start in the [README](https://github.com/bowerbird-si/laravel-rust-credit-card#quick-start).
+Add the [validation rules](rules.md) to your request. For validation outside a Laravel application,
+use the [framework-free core](core.md).
