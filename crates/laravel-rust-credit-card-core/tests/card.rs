@@ -57,3 +57,14 @@ fn custom_card_uses_typed_metadata_and_validates_number_and_security_code() {
     assert!(spec.is_valid_cvc("0012"));
     assert!(!spec.is_valid_cvc("012"));
 }
+
+#[test]
+fn standalone_luhn_checks_only_nonempty_ascii_digits() {
+    use laravel_rust_credit_card_core::passes_luhn;
+
+    assert!(passes_luhn("4111000000000008"));
+    assert!(passes_luhn("370000000000002"));
+    for invalid in ["", "4111000000000009", "4111 0000 0000 0008", "０"] {
+        assert!(!passes_luhn(invalid));
+    }
+}

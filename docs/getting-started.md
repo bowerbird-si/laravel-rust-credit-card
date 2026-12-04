@@ -4,6 +4,7 @@ Install the adapter to add card number, security code, and expiration checks to 
 
 ```toml
 [dependencies]
+laravel-rust = { version = "0.2", default-features = false }
 laravel-rust-credit-card = { git = "https://github.com/bowerbird-si/laravel-rust-credit-card" }
 ```
 

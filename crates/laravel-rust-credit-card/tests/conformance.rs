@@ -304,15 +304,6 @@ async fn check_rule(op: &str, input: &Value) -> Value {
             for (name, spec) in input["rules"].as_object().unwrap() {
                 let mut field = Vec::new();
                 let spec = spec.as_array().unwrap();
-                // Model a typed optional Laravel field for the recorded null divergence.
-                // Raw Rules otherwise run custom rules on an explicit JSON null.
-                if input["data"]
-                    .get(name)
-                    .is_some_and(|value| value["kind"] == "null")
-                    && !spec.iter().any(|rule| rule["rule"] == "required")
-                {
-                    rules = rules.nullable(name);
-                }
                 for rule in spec {
                     match string(&rule["rule"]) {
                         "required" => field.push(Rule::required().message("validation.required")),
@@ -369,6 +360,11 @@ async fn check_ability(ability: &str) {
                 .iter()
                 .find(|difference| difference["case"] == id)
                 .map_or_else(|| case["php"].clone(), |difference| difference["ports"].clone());
+            // The documented null divergence concerns typed optional requests, exercised by
+            // optional_card_fields_skip_explicit_null. Runtime Rules follow the PHP verdict.
+            if id == "validator-null-without-nullable-fails" {
+                expected = case["php"].clone();
+            }
             let actual = match op {
                 "card_custom" | "card_construct_state" => check_structure(op, input),
                 "rule_direct" | "rule_reuse" | "validator_make" | "rule_constants" => {

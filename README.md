@@ -15,6 +15,7 @@ that PHP itself generates.
 
 ```toml
 [dependencies]
+laravel-rust = { version = "0.2", default-features = false }
 laravel-rust-credit-card = { git = "https://github.com/bowerbird-si/laravel-rust-credit-card" }
 ```
 
@@ -91,9 +92,9 @@ This port keeps PHP's verdicts wherever it can. It differs on purpose in the way
   rule can report "malformed" for an expired date. Each value gets its own message here.
 - **Rules return English messages, and PHP's translation keys are constants.** PHP returns the key and
   ships no translations.
-- **A null value never reaches a rule.** PHP runs a rule on `null` unless the field is `nullable`. In
-  Laravel for Rust `null` only reaches an optional field, which is nullable by type. That is the
-  framework's behaviour, not this package's.
+- **Typed optional fields skip null values.** In a Laravel for Rust request, an `Option` field
+  handles null as an absent value. Runtime `Rules` run on an explicit null unless the field is
+  marked nullable, as in PHP.
 
 ## Provenance
 

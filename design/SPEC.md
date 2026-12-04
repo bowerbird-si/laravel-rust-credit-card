@@ -276,7 +276,7 @@ All five rules are non-implicit (`ValidationRule::implicit()` returns `false`), 
 - An absent field: the rule does not run. With `required`, the field fails with the `required` message.
 - A blank string (only spaces, tabs, newlines, carriage returns, vertical tabs or NUL bytes): the rule does not run. With `required`, the field fails with the `required` message. Laravel for Rust uses the same set.
 - A string of any other characters, such as a no-break space: not blank. The rule runs and fails.
-- `null`: in PHP the rule runs and fails, unless the field is also `nullable`; with `required` it fails with the `required` message. In Laravel for Rust a null value only reaches an optional field (`Option`), which is the equivalent of `nullable`, so the rule does not run.
+- `null`: PHP and Laravel for Rust runtime `Rules` run the custom rule on an explicit null unless the field is nullable. With `required`, the field receives the required message. A typed Laravel for Rust `Option` request field skips explicit null. The null-without-nullable fixture is checked against PHP for runtime rules, with a separate typed request regression for the recorded port verdict.
 - An array or object: the rule runs and fails with its own message (`CardNumber` with the invalid-card message, the others with their single message).
 
 The core functions are stricter: they reject empty, blank and non-text input directly.

@@ -172,6 +172,7 @@ upstream = "the Luhn check made by Card::isValidCardNumber()"
 status = "covered"
 core = true
 tests = [
+    "crates/laravel-rust-credit-card-core/tests/card.rs::standalone_luhn_checks_only_nonempty_ascii_digits",
     "crates/laravel-rust-credit-card/tests/conformance.rs::card_luhn_checksum",
     "conformance/fixtures/brands.json#brand-amex-bad-luhn",
     "conformance/fixtures/brands.json#brand-unionpay-bad-luhn",
@@ -336,6 +337,8 @@ status = "diverged"
 core = true
 reason = "Errors name the failed check and never contain the card number or the CVC; PHP's exception messages contain the card number."
 tests = [
+    "crates/laravel-rust-credit-card/tests/form.rs::failed_form_redirect_keeps_card_fields_out_of_old_input",
+    "crates/laravel-rust-credit-card-core/tests/card.rs::card_and_error_diagnostics_omit_input",
     "conformance/fixtures/factory.json#card-chars-letters",
 ]
 

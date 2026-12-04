@@ -63,6 +63,12 @@ async fn failed_form_redirect_keeps_card_fields_out_of_old_input() {
 struct OptionalCard {
     #[validate(CardNumber::new())]
     card_number: Option<String>,
+
+    #[validate(CardCvc::for_number("4111000000000008"))]
+    cvc: Option<String>,
+
+    #[validate(laravel_rust_credit_card::CardExpirationDate::new("m/y"))]
+    expiration_date: Option<String>,
 }
 
 async fn validate_optional(request: Request) -> laravel::Result<()> {
@@ -71,7 +77,7 @@ async fn validate_optional(request: Request) -> laravel::Result<()> {
 }
 
 #[tokio::test]
-async fn optional_card_field_skips_explicit_null() {
+async fn optional_card_fields_skip_explicit_null() {
     let app = Application::configure()
         .for_testing(env!("CARGO_MANIFEST_DIR"))
         .with_routing(|routes, _| {
@@ -81,7 +87,7 @@ async fn optional_card_field_skips_explicit_null() {
         })
         .create();
     app.post("/checkout")
-        .json(json!({"card_number": null}))
+        .json(json!({"card_number": null, "cvc": null, "expiration_date": null}))
         .await
         .assert_ok();
 }
