@@ -74,7 +74,7 @@ tests = [
     "conformance/fixtures/brands.json#priority-elo-401178-13-does-not-fallback-to-visa",
     "conformance/fixtures/brands.json#priority-elo-504175-before-mastercard",
     "conformance/fixtures/recognition.json#recognition-mastercard-16-506000",
-    "conformance/fixtures/recognition.json#recognition-elo-16-509000",
+    "conformance/fixtures/brands.json#brand-elo-prefix-509000",
     "conformance/fixtures/brands.json#priority-elo-627780-before-unionpay-bad-luhn",
     "conformance/fixtures/brands.json#priority-dankort-5019-before-mastercard",
     "conformance/fixtures/brands.json#priority-maestro-5018-before-mastercard",
