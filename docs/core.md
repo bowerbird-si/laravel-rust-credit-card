@@ -4,7 +4,7 @@ The core crate validates card numbers, security codes, and expiration dates with
 
 ```toml
 [dependencies]
-laravel-rust-credit-card-core = { git = "https://github.com/bowerbird-si/laravel-rust-credit-card" }
+laravel-rust-credit-card-core = "0.1"
 ```
 
 ```rust

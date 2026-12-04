@@ -6,16 +6,14 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-04
+
 ### Added
 
-- The package scaffold.
-- `design/SPEC.md`: the behaviour specification the implementation follows, written from public
-  specifications and the PHP package's observed behaviour. The package is an independent
-  implementation of an Apache-2.0 upstream.
-- The threat model and the decision to implement independently.
-- PHP parity fixtures: 830 cases run through laravel-validation-rules/credit-card 1.12.3, and the
-  42-ability coverage matrix in `parity.toml`.
 - A framework-free core for card brand recognition, PAN and CVC validation, custom card
   specifications, and expiration checks with an injected clock.
-- Five Laravel for Rust validation rules, including sibling field lookup and customizable messages.
-- Parser fuzz targets and a browser form test for excluding PANs and CVCs from old input.
+- Five Laravel for Rust validation rules with sibling field lookup and customizable messages.
+- Conformance tests for 830 fixtures recorded from laravel-validation-rules/credit-card 1.12.3.
+  The parity matrix records 30 covered abilities and 12 intentional differences.
+- Three parser fuzz targets and browser form tests that verify card numbers and CVCs stay out of
+  old input when the application configures its exclusions.

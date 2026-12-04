@@ -61,5 +61,6 @@ also `case_count` in `fixtures/manifest.json`.
 `fixtures/differences.json` lists every case where the ports deliberately return something other
 than what PHP returned, with the reason. Each entry names the case, the ability, what PHP returned
 (`php`), what the ports return (`ports`, in the same shape as the fixture value, or `null` where
-the ports have no equivalent result) and the reason. The README's "Differences from PHP" section
+the ports have no equivalent result) and the reason. A `rust` field overrides the shared verdict
+for Rust-only behavior. The README's "Differences from PHP" section
 and the `reason` fields of `parity.toml` tell the same story.
