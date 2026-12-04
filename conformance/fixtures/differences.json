@@ -1,7 +1,99 @@
 {
     "format_version": 1,
-    "note": "Hand-maintained: the only file in fixtures/ that is not generated. Each entry names a case where the ports deliberately return something other than what PHP returned. php is PHP's recorded output; ports is what the ports return, in the same shape, or null where the ports have no equivalent result. An entry without a case describes a difference of the whole ability. A port's tests expect ports for these cases and php for every other case.",
+    "note": "Hand-maintained: the only file in fixtures/ that is not generated. Each entry names a case where the ports deliberately return something other than what PHP returned. php is PHP's recorded output; ports is what the ports return, in the same shape, or null where the ports have no equivalent result. An entry without a case describes a difference of the whole ability. A port's tests expect ports for these cases and php for every other case. A rust field overrides ports for Rust alone.",
     "differences": [
+        {
+            "case": "card-custom-missing-checksum-flag",
+            "file": "factory.json",
+            "ability": "card.custom-implementation",
+            "php": {
+                "ok": false,
+                "error": "checksum"
+            },
+            "ports": {
+                "ok": false,
+                "error": "checksum"
+            },
+            "rust": {
+                "ok": true,
+                "type": "credit",
+                "name": "demo",
+                "brand": "demo"
+            },
+            "reason": "The Rust builder requires Luhn by default when no checksum flag is supplied."
+        },
+        {
+            "case": "card-custom-valid-debit",
+            "file": "factory.json",
+            "ability": "card.custom-implementation",
+            "php": {
+                "ok": true,
+                "type": "debit",
+                "name": "demo",
+                "brand": null
+            },
+            "ports": {
+                "ok": true,
+                "type": "debit",
+                "name": "demo",
+                "brand": null
+            },
+            "rust": {
+                "ok": true,
+                "type": "debit",
+                "name": "demo",
+                "brand": "demo"
+            },
+            "reason": "The Rust builder uses the card name as the display label when no label is supplied."
+        },
+        {
+            "case": "card-custom-valid-credit",
+            "file": "factory.json",
+            "ability": "card.custom-implementation",
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "demo",
+                "brand": null
+            },
+            "ports": {
+                "ok": true,
+                "type": "credit",
+                "name": "demo",
+                "brand": null
+            },
+            "rust": {
+                "ok": true,
+                "type": "credit",
+                "name": "demo",
+                "brand": "demo"
+            },
+            "reason": "The Rust builder uses the card name as the display label when no label is supplied."
+        },
+        {
+            "case": "card-custom-display-brand-optional",
+            "file": "factory.json",
+            "ability": "card.custom-implementation",
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "demo",
+                "brand": null
+            },
+            "ports": {
+                "ok": true,
+                "type": "credit",
+                "name": "demo",
+                "brand": null
+            },
+            "rust": {
+                "ok": true,
+                "type": "credit",
+                "name": "demo",
+                "brand": "demo"
+            },
+            "reason": "The Rust builder uses the card name as the display label when no label is supplied."
+        },
         {
             "case": "factory-leading-space-visa",
             "file": "factory.json",

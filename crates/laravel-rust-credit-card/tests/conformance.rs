@@ -149,7 +149,6 @@ fn check_structure(op: &str, input: &Value) -> Value {
                 "missing_type" | "bad_type" => Some("type"),
                 "name_not_string" => Some("name"),
                 "pattern_not_string" => Some("pattern"),
-                "missing_checksum_flag" => Some("checksum"),
                 _ => None,
             };
             if let Some(error) = type_system_category {
@@ -161,7 +160,7 @@ fn check_structure(op: &str, input: &Value) -> Value {
                 CardType::Credit
             };
             let name = if mode == "missing_name" { "" } else { "demo" };
-            let mut builder = CardSpec::builder(name, card_type).display_name("");
+            let mut builder = CardSpec::builder(name, card_type);
             if mode != "missing_pattern" {
                 builder = builder.prefixes(["9"]);
             }
@@ -173,8 +172,8 @@ fn check_structure(op: &str, input: &Value) -> Value {
             }
             match builder.build() {
                 Ok(spec) => {
-                    assert_eq!(spec.display_name(), "");
-                    json!({"ok": true, "type": spec.card_type().as_str(), "name": spec.name(), "brand": null})
+                    assert_eq!(spec.validate("9000000000000000"), Err(CreditCardError::Checksum));
+                    json!({"ok": true, "type": spec.card_type().as_str(), "name": spec.name(), "brand": spec.display_name()})
                 }
                 Err(error) => {
                     let category = match error {
@@ -355,7 +354,10 @@ async fn check_ability(ability: &str) {
                 .unwrap()
                 .iter()
                 .find(|difference| difference["case"] == id)
-                .map_or_else(|| case["php"].clone(), |difference| difference["ports"].clone());
+                .map_or_else(
+                    || case["php"].clone(),
+                    |difference| difference.get("rust").unwrap_or(&difference["ports"]).clone(),
+                );
             // The documented null divergence concerns typed optional requests, exercised by
             // optional_card_fields_skip_explicit_null. Runtime Rules follow the PHP verdict.
             if id == "validator-null-without-nullable-fails" {

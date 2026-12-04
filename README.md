@@ -74,6 +74,7 @@ This port keeps PHP's verdicts wherever it can. It differs on purpose in the way
 - **A custom card is a typed specification**, checked when it is built. PHP checks an untyped subclass at
   construction. Both length lists in a custom specification require positive integers. Built-in brands
   have fixed patterns. PHP exposes them as public static properties. Cards and brands are plain types.
+  The Rust builder requires Luhn by default and uses the card name as its default display label.
 - **Both Hipercard prefix rules start at the first digit.** PHP's second rule matches anywhere in the
   number, so a longer number that contains that prefix fails on length in PHP and matches no brand here.
 - **Expiration is checked against one clock.** PHP takes the century for two-digit years from the system

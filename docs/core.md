@@ -2,6 +2,11 @@
 
 The core crate validates card numbers, security codes, and expiration dates with an explicit clock for date checks.
 
+```toml
+[dependencies]
+laravel-rust-credit-card-core = { git = "https://github.com/bowerbird-si/laravel-rust-credit-card" }
+```
+
 ```rust
 use laravel_rust_credit_card_core::{Brand, Card, YearMonth};
 
