@@ -3193,6 +3193,40 @@
             }
         },
         {
+            "id": "recognition-elo-outside-650404",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6504040000000004"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "discover",
+                "brand": "Discover"
+            }
+        },
+        {
+            "id": "recognition-elo-outside-650440",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6504400000000000"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "discover",
+                "brand": "Discover"
+            }
+        },
+        {
             "id": "recognition-elo-outside-650479",
             "ability": "brand.elo",
             "op": "factory_make",
@@ -3234,6 +3268,23 @@
                 "value": {
                     "kind": "string",
                     "value": "6505990000000009"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "discover",
+                "brand": "Discover"
+            }
+        },
+        {
+            "id": "recognition-elo-outside-650699",
+            "ability": "brand.elo",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "6506990000000008"
                 }
             },
             "php": {

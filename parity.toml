@@ -27,7 +27,7 @@ hand_maintained = ["conformance/fixtures/differences.json"]
 
 [fixtures]
 # The number of cases across the six generated fixture groups.
-count = 830
+count = 834
 source = "self"
 
 [parity]
@@ -470,6 +470,9 @@ tests = [
     "conformance/fixtures/brands.json#brand-elo-prefix-655019",
     "conformance/fixtures/brands.json#brand-elo-prefix-655021",
     "conformance/fixtures/brands.json#brand-elo-prefix-655058",
+    "conformance/fixtures/recognition.json#recognition-elo-outside-650404",
+    "conformance/fixtures/recognition.json#recognition-elo-outside-650440",
+    "conformance/fixtures/recognition.json#recognition-elo-outside-650699",
 ]
 
 [[ability]]
@@ -659,6 +662,7 @@ tests = [
     "conformance/fixtures/brands.json#brand-troy-prefix-979288",
     "conformance/fixtures/brands.json#brand-troy-excluded-979200",
     "conformance/fixtures/brands.json#brand-troy-excluded-979289",
+    "conformance/fixtures/brands.json#brand-troy-prefix-979200-adjacent-979199",
     "conformance/fixtures/brands.json#brand-troy-prefix-979200-adjacent-979201",
     "conformance/fixtures/brands.json#brand-troy-prefix-979289-adjacent-979290",
 ]

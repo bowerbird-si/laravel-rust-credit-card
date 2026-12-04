@@ -1,5 +1,5 @@
 {
-  "description": "Brand recognition at its limits: each prefix rule's minimum length, the digits just below it, the neighbours of every Elo range, and the excluded prefixes.",
+  "description": "Brand recognition at its limits: minimum prefix lengths, shorter inputs, and excluded prefixes. This file and brands.json together cover both endpoints of every Elo range and all 43 distinct immediate outside neighbours.",
   "cases": [
     {
       "id": "recognition-5019",
@@ -2301,6 +2301,28 @@
       }
     },
     {
+      "id": "recognition-elo-outside-650404",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "6504040000000004"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-650440",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "6504400000000000"
+        }
+      }
+    },
+    {
       "id": "recognition-elo-outside-650479",
       "ability": "brand.elo",
       "op": "factory_make",
@@ -2330,6 +2352,17 @@
         "value": {
           "kind": "string",
           "value": "6505990000000009"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-650699",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "6506990000000008"
         }
       }
     },

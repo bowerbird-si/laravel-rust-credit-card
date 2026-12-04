@@ -3600,6 +3600,23 @@
             }
         },
         {
+            "id": "brand-troy-prefix-979200-adjacent-979199",
+            "ability": "brand.troy",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "9791990000000006"
+                }
+            },
+            "php": {
+                "ok": true,
+                "type": "credit",
+                "name": "troy",
+                "brand": "Troy"
+            }
+        },
+        {
             "id": "brand-troy-prefix-979200-adjacent-979201",
             "ability": "brand.troy",
             "op": "factory_make",
