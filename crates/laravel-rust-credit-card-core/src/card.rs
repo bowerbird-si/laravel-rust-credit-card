@@ -47,12 +47,12 @@ macro_rules! brands {
             }
 
             /// The allowed number lengths in digits.
-            pub const fn lengths(self) -> &'static [u8] {
+            pub const fn lengths(self) -> &'static [usize] {
                 match self { $(Self::$variant => &[$($length),+]),+ }
             }
 
             /// The allowed security code lengths in digits.
-            pub const fn cvc_lengths(self) -> &'static [u8] {
+            pub const fn cvc_lengths(self) -> &'static [usize] {
                 match self { $(Self::$variant => &[$cvc]),+ }
             }
 
@@ -164,11 +164,7 @@ impl Brand {
             Self::DinersClub => (in_range("300", "305") || any(&["36", "38"])) && has_digits(4),
             Self::Discover => any(&["6011", "622126", "622925", "65"]) || in_range("644", "649"),
             Self::Jcb => any(&["1800", "2131"]) || (starts("35") && has_digits(5)),
-            Self::Hipercard => {
-                candidate.ascii_digits
-                    && ((matches!(candidate.len, 16 | 19) && starts("606282"))
-                        || (candidate.len == 19 && starts("3841")))
-            }
+            Self::Hipercard => (starts("606282") && has_digits(16)) || (starts("3841") && has_digits(19)),
             Self::Mastercard => {
                 in_range("50", "55")
                     || in_range("2221", "2720")
@@ -253,7 +249,7 @@ impl fmt::Display for CreditCardError {
 impl std::error::Error for CreditCardError {}
 
 struct Candidate {
-    prefix: [u8; 6],
+    prefix: [u8; 19],
     len: usize,
     ascii_digits: bool,
     checksum: bool,
@@ -268,7 +264,7 @@ fn normalized(input: &str) -> impl Iterator<Item = u8> + '_ {
 impl Candidate {
     fn new(input: &str) -> Self {
         let mut candidate = Self {
-            prefix: [0; 6],
+            prefix: [0; 19],
             len: 0,
             ascii_digits: true,
             checksum: false,
@@ -314,7 +310,7 @@ impl Candidate {
     }
 
     fn validate_brand(&self, brand: Brand) -> Result<(), CreditCardError> {
-        let allowed = u8::try_from(self.len).is_ok_and(|len| brand.lengths().contains(&len));
+        let allowed = brand.lengths().contains(&self.len);
         self.validate(allowed, brand.requires_luhn())
     }
 }
@@ -348,13 +344,11 @@ fn luhn_bytes(digits: &[u8]) -> bool {
 }
 
 /// Default standalone lengths used by PHP's `isValidCvcLength`.
-pub const DEFAULT_CVC_LENGTHS: &[u8] = &[3, 4];
+pub const DEFAULT_CVC_LENGTHS: &[usize] = &[3, 4];
 
 /// Checks an ASCII security code against explicit lengths, like PHP's `isValidCvcLength`.
-pub fn is_valid_cvc_length(cvc: &str, lengths: &[u8]) -> bool {
-    !cvc.is_empty()
-        && lengths.iter().any(|&len| cvc.len() == usize::from(len))
-        && cvc.bytes().all(|byte| byte.is_ascii_digit())
+pub fn is_valid_cvc_length(cvc: &str, lengths: &[usize]) -> bool {
+    !cvc.is_empty() && lengths.contains(&cvc.len()) && cvc.bytes().all(|byte| byte.is_ascii_digit())
 }
 
 /// A validated definition for a custom card brand, equivalent to a PHP card subclass.
@@ -444,7 +438,7 @@ impl CardSpec {
 
     /// Checks a security code against the configured lengths.
     pub fn is_valid_cvc(&self, cvc: &str) -> bool {
-        self.cvc_lengths.contains(&cvc.len()) && cvc.bytes().all(|byte| byte.is_ascii_digit())
+        is_valid_cvc_length(cvc, &self.cvc_lengths)
     }
 }
 

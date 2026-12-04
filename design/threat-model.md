@@ -42,7 +42,7 @@ This document describes the security boundaries, threats, and mitigations for `l
 - **Mitigation:**
   - `#![forbid(unsafe_code)]`, `clippy::unwrap_used = "deny"`, `clippy::expect_used = "deny"` across all library crates.
   - Implement brand prefix matching with deterministic linear-time byte/prefix checks — no backtracking regex engine.
-  - Stream PAN normalization into a fixed six-byte prefix buffer and two running checksum sums.
+  - Stream PAN normalization into a fixed 19-byte prefix buffer and two running checksum sums.
     The parser checks remaining bytes for invalid characters before reporting a length failure.
   - Built-in PANs accept up to 19 digits and built-in CVCs up to 4. A CVC with a disallowed byte
     length is rejected before scanning its digits.

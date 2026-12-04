@@ -8,12 +8,13 @@ use laravel::validation::{Field, Rule, RuleError, Rules, ValidationError, Valida
 use laravel_rust_credit_card::{messages::*, *};
 use serde_json::{Value, json};
 
-const FIXTURES: [&str; 5] = [
+const FIXTURES: [&str; 6] = [
     include_str!("../../../conformance/fixtures/brands.json"),
     include_str!("../../../conformance/fixtures/factory.json"),
     include_str!("../../../conformance/fixtures/cvc.json"),
     include_str!("../../../conformance/fixtures/expiration.json"),
     include_str!("../../../conformance/fixtures/rules.json"),
+    include_str!("../../../conformance/fixtures/recognition.json"),
 ];
 const DIFFERENCES: &str = include_str!("../../../conformance/fixtures/differences.json");
 
@@ -97,7 +98,7 @@ fn check_core(op: &str, input: &Value) -> Value {
             let lengths = input["lengths"].as_array().map(|lengths| {
                 lengths
                     .iter()
-                    .map(|len| u8::try_from(len.as_u64().unwrap()).unwrap())
+                    .map(|len| usize::try_from(len.as_u64().unwrap()).unwrap())
                     .collect::<Vec<_>>()
             });
             json!({"valid": scalar(&input["cvc"]).is_some_and(|cvc| {
@@ -105,17 +106,11 @@ fn check_core(op: &str, input: &Value) -> Value {
             })})
         }
         "expiration_validate" | "expiration_validate_coerced" => {
-            fn text(value: &Value) -> Option<String> {
-                match value["kind"].as_str()? {
-                    "float" => value["value"].as_f64().map(|number| number.to_string()),
-                    _ => scalar(value),
-                }
-            }
             let now = string(&input["now"]).as_bytes();
             let year = std::str::from_utf8(&now[..4]).unwrap().parse().unwrap();
             let month = std::str::from_utf8(&now[5..7]).unwrap().parse().unwrap();
             let now = YearMonth::new(year, month).unwrap();
-            json!({"valid": text(&input["year"]).zip(text(&input["month"]))
+            json!({"valid": scalar(&input["year"]).zip(scalar(&input["month"]))
                 .is_some_and(|(year, month)| YearMonth::parse(&year, &month, now).is_ok())})
         }
         _ => panic!("unexpected core fixture operation {op}"),

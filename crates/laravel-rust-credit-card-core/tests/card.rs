@@ -68,3 +68,25 @@ fn standalone_luhn_checks_only_nonempty_ascii_digits() {
         assert!(!passes_luhn(invalid));
     }
 }
+
+#[test]
+fn custom_lengths_are_positive_and_have_no_package_limit() {
+    use laravel_rust_credit_card_core::{CardSpec, CardSpecError, CardType};
+
+    let builder = CardSpec::builder("example", CardType::Credit)
+        .prefixes(["8"])
+        .luhn(false);
+    assert!(matches!(
+        builder.clone().lengths([0]).cvc_lengths([3]).build(),
+        Err(CardSpecError::Lengths)
+    ));
+    assert!(matches!(
+        builder.clone().lengths([16]).cvc_lengths([0]).build(),
+        Err(CardSpecError::CvcLengths)
+    ));
+    let spec = builder.lengths([4096]).cvc_lengths([4096]).build().unwrap();
+    let digits = "8".repeat(4096);
+    assert_eq!(spec.validate(&digits), Ok(()));
+    assert!(spec.is_valid_cvc(&digits));
+    assert!(is_valid_cvc_length(&digits, &[4096]));
+}

@@ -13,7 +13,7 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
   specifications and the PHP package's observed behaviour. The package is an independent
   implementation of an Apache-2.0 upstream.
 - The threat model and the decision to implement independently.
-- PHP parity fixtures: 587 cases run through laravel-validation-rules/credit-card 1.12.3, and the
+- PHP parity fixtures: 830 cases run through laravel-validation-rules/credit-card 1.12.3, and the
   42-ability coverage matrix in `parity.toml`.
 - A framework-free core for card brand recognition, PAN and CVC validation, custom card
   specifications, and expiration checks with an injected clock.
