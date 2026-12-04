@@ -1,0 +1,20 @@
+[package]
+name = "laravel-rust-credit-card"
+description = "Rust port of laravel-validation-rules/credit-card: credit card number, expiration date, and CVC validation rules. Community package, not affiliated with Laravel."
+documentation = "https://docs.rs/laravel-rust-credit-card"
+readme = "README.md"
+keywords = ["laravel", "credit-card", "luhn", "validation", "cvc"]
+categories = ["web-programming"]
+include = ["src/**", "examples/**", "README.md", "LICENSE", "NOTICE", "Cargo.toml"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

@@ -1,0 +1,13 @@
+{
+    "name": "bowerbird-si/laravel-rust-credit-card-conformance",
+    "description": "The PHP oracle for laravel-rust-credit-card's conformance fixtures.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "laravel-validation-rules/credit-card": "1.12.3"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
