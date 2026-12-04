@@ -763,6 +763,17 @@
       }
     },
     {
+      "id": "brand-hipercard-invalid-len-14",
+      "ability": "brand.hipercard",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "60628200000003"
+        }
+      }
+    },
+    {
       "id": "brand-hipercard-invalid-len-17",
       "ability": "brand.hipercard",
       "op": "factory_make",

@@ -295,9 +295,21 @@
                 "error": "php_type_error"
             },
             "ports": {
+                "valid": false
+            },
+            "reason": "PHP raises a TypeError for a float argument when the caller is in strict mode. The port's core takes text only, and its rules and adapter reject a float with a validation failure, whatever its value."
+        },
+        {
+            "case": "exp-year-float-integral-non-strict-caller-valid",
+            "file": "expiration.json",
+            "ability": "expiration.year",
+            "php": {
                 "valid": true
             },
-            "reason": "PHP raises a TypeError for a null, a boolean or a float argument when the caller is in strict mode. The port's core takes text only and its adapter rejects these types with a validation failure."
+            "ports": {
+                "valid": false
+            },
+            "reason": "PHP turns a float without a fraction into text when the calling file is not in strict mode (2027.0 becomes \"2027\"), so it validates like the integer 2027. The port's core takes text, and its rules and adapter accept only strings and integers, so a float is rejected. The PHP rules reject a float too."
         },
         {
             "case": "exp-year-null-non-strict-caller-type-error",
@@ -610,9 +622,9 @@
             "case": null,
             "file": null,
             "ability": "card.custom-implementation",
-            "php": "a custom card is a subclass whose untyped properties are checked when it is constructed",
-            "ports": "a custom card is a typed specification checked when it is built",
-            "reason": "The same checks, with types instead of runtime reflection."
+            "php": "a custom card is a subclass whose untyped properties are checked when it is constructed. Both length lists may contain zero",
+            "ports": "a custom card is a typed specification. Both length lists must contain positive integers",
+            "reason": "Empty PANs and CVCs fail before their lengths are compared, so a zero length can never match. The port checks for that when building the specification."
         },
         {
             "case": null,

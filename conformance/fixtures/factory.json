@@ -801,6 +801,83 @@
                 "is_valid_after": false,
                 "after_error": "checksum"
             }
+        },
+        {
+            "id": "factory-overlong-24-digits-reports-length",
+            "ability": "card.is-valid-number",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "411100000000000000000004"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "factory-overlong-with-letter-reports-characters",
+            "ability": "card.is-valid-number",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "4111000000x0000000000004"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "characters"
+            }
+        },
+        {
+            "id": "factory-unknown-prefix-with-letters-not-found",
+            "ability": "factory.make-from-number",
+            "op": "factory_make",
+            "input": {
+                "value": {
+                    "kind": "string",
+                    "value": "1234000000x0000000000004"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "card_not_found"
+            }
+        },
+        {
+            "id": "card-direct-visa-overlong-24-digits-reports-length",
+            "ability": "card.is-valid-number",
+            "op": "card_direct",
+            "input": {
+                "brand": "visa",
+                "value": {
+                    "kind": "string",
+                    "value": "411100000000000000000004"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "length"
+            }
+        },
+        {
+            "id": "card-direct-visa-overlong-with-letter-reports-characters",
+            "ability": "card.is-valid-number",
+            "op": "card_direct",
+            "input": {
+                "brand": "visa",
+                "value": {
+                    "kind": "string",
+                    "value": "4111000000x0000000000004"
+                }
+            },
+            "php": {
+                "ok": false,
+                "error": "characters"
+            }
         }
     ]
 }

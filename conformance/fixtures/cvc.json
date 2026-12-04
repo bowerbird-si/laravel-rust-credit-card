@@ -1259,6 +1259,91 @@
             "php": {
                 "valid": false
             }
+        },
+        {
+            "id": "cvc-len-custom-9-valid",
+            "ability": "card.is-valid-cvc-length",
+            "op": "card_cvc_length",
+            "input": {
+                "cvc": {
+                    "kind": "string",
+                    "value": "123456789"
+                },
+                "lengths": [
+                    9
+                ]
+            },
+            "php": {
+                "valid": true
+            }
+        },
+        {
+            "id": "cvc-len-custom-zero-length-never-matches",
+            "ability": "card.is-valid-cvc-length",
+            "op": "card_cvc_length",
+            "input": {
+                "cvc": {
+                    "kind": "string",
+                    "value": "123"
+                },
+                "lengths": [
+                    0
+                ]
+            },
+            "php": {
+                "valid": false
+            }
+        },
+        {
+            "id": "cvc-len-custom-empty-code-with-zero-length",
+            "ability": "card.is-valid-cvc-length",
+            "op": "card_cvc_length",
+            "input": {
+                "cvc": {
+                    "kind": "string",
+                    "value": ""
+                },
+                "lengths": [
+                    0
+                ]
+            },
+            "php": {
+                "valid": false
+            }
+        },
+        {
+            "id": "cvc-len-custom-one-zero-digit",
+            "ability": "card.is-valid-cvc-length",
+            "op": "card_cvc_length",
+            "input": {
+                "cvc": {
+                    "kind": "string",
+                    "value": "0"
+                },
+                "lengths": [
+                    1
+                ]
+            },
+            "php": {
+                "valid": true
+            }
+        },
+        {
+            "id": "cvc-len-custom-256-valid",
+            "ability": "card.is-valid-cvc-length",
+            "op": "card_cvc_length",
+            "input": {
+                "cvc": {
+                    "kind": "string",
+                    "value": "7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777"
+                },
+                "lengths": [
+                    256
+                ]
+            },
+            "php": {
+                "valid": true
+            }
         }
     ]
 }

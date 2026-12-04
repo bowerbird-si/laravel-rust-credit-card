@@ -8,7 +8,7 @@
         "nesbot/carbon": "3.15.2"
     },
     "system_year_century": "20",
-    "case_count": 587,
+    "case_count": 830,
     "files": {
         "brands.json": "All 15 card brands: metadata, valid lengths, length boundaries, Luhn checks, direct validation and priority precedence.",
         "cvc.json": "Standalone CVC length validation, per-brand CVC validation and CardCvc rule.",
@@ -16,6 +16,7 @@
         "expiration.json": "ExpirationDateValidator, CardExpirationYear, CardExpirationMonth and CardExpirationDate rules with frozen clocks.",
         "factory.json": "Factory::makeFromNumber, whitespace handling, non-scalar rejection, character validation and Card construction state.",
         "manifest.json": "Provenance and file index for generated conformance fixtures.",
+        "recognition.json": "Brand recognition at its limits: each prefix rule's minimum length, the digits just below it, the neighbours of every Elo range, and the excluded prefixes.",
         "rules.json": "Illuminate Validator integration, rule message constants and non-implicit validation semantics."
     }
 }

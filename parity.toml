@@ -26,8 +26,8 @@ outputs = ["conformance/fixtures"]
 hand_maintained = ["conformance/fixtures/differences.json"]
 
 [fixtures]
-# The number of cases across conformance/fixtures/{brands,factory,cvc,expiration,rules}.json.
-count = 587
+# The number of cases across the six generated fixture groups.
+count = 830
 source = "self"
 
 [parity]
@@ -49,6 +49,7 @@ tests = [
     "conformance/fixtures/factory.json#factory-unknown-prefix",
     "conformance/fixtures/factory.json#factory-amex-too-short-prefix-2",
     "conformance/fixtures/factory.json#factory-amex-prefix-3-short-len",
+    "conformance/fixtures/factory.json#factory-unknown-prefix-with-letters-not-found",
     "conformance/fixtures/factory.json#factory-diners-too-short-prefix-3",
     "conformance/fixtures/factory.json#factory-jcb-too-short-prefix-4",
     "conformance/fixtures/factory.json#factory-empty-string",
@@ -70,6 +71,8 @@ tests = [
     "conformance/fixtures/brands.json#priority-visaelectron-13-does-not-fallback-to-visa",
     "conformance/fixtures/brands.json#priority-elo-401178-13-does-not-fallback-to-visa",
     "conformance/fixtures/brands.json#priority-elo-504175-before-mastercard",
+    "conformance/fixtures/recognition.json#recognition-mastercard-16-506000",
+    "conformance/fixtures/recognition.json#recognition-elo-16-509000",
     "conformance/fixtures/brands.json#priority-elo-627780-before-unionpay-bad-luhn",
     "conformance/fixtures/brands.json#priority-dankort-5019-before-mastercard",
     "conformance/fixtures/brands.json#priority-maestro-5018-before-mastercard",
@@ -281,6 +284,10 @@ tests = [
     "conformance/fixtures/cvc.json#cvc-len-array",
     "conformance/fixtures/cvc.json#cvc-len-unicode-digits",
     "conformance/fixtures/cvc.json#cvc-len-custom-5-valid",
+    "conformance/fixtures/cvc.json#cvc-len-custom-9-valid",
+    "conformance/fixtures/cvc.json#cvc-len-custom-empty-code-with-zero-length",
+    "conformance/fixtures/cvc.json#cvc-len-custom-one-zero-digit",
+    "conformance/fixtures/cvc.json#cvc-len-custom-256-valid",
     "conformance/fixtures/cvc.json#cvc-len-custom-empty",
 ]
 
@@ -297,7 +304,7 @@ tests = [
 id = "card.custom-implementation"
 upstream = "the checks Card::__construct() makes on a custom card class"
 status = "diverged"
-reason = "A custom card is a typed specification checked when it is built, with the same checks as PHP's runtime checks on a subclass."
+reason = "A custom card is a typed specification checked when it is built, and requires both length lists to contain positive integers. PHP checks an untyped subclass and accepts list entries that cannot match any input."
 tests = [
     "conformance/fixtures/factory.json#card-custom-missing-type",
     "conformance/fixtures/factory.json#card-custom-bad-type",
@@ -655,7 +662,7 @@ id = "expiration.year"
 upstream = "the year handling of ExpirationDateValidator"
 status = "diverged"
 core = true
-reason = "One clock supplies the century for two-digit years and the comparison date, and a NUL byte is invalid input; PHP mixes the system clock with the test clock and trims NUL bytes."
+reason = "One clock supplies the century for two-digit years and the comparison date, and a NUL byte is invalid input; PHP mixes the system clock with the test clock and trims NUL bytes. Direct PHP calls in coercive mode can accept integral floats."
 tests = [
     "conformance/fixtures/expiration.json#exp-year-2digit-current",
     "conformance/fixtures/expiration.json#exp-year-2digit-70-valid",
@@ -798,6 +805,7 @@ tests = [
     "conformance/fixtures/expiration.json#rule-exp-year-null-month-invalid",
     "conformance/fixtures/expiration.json#rule-exp-year-array-month-invalid",
     "conformance/fixtures/expiration.json#rule-exp-year-float-value-invalid",
+    "conformance/fixtures/expiration.json#rule-exp-year-integral-float-value-invalid",
     "conformance/fixtures/expiration.json#rule-exp-year-bool-value-invalid",
     "conformance/fixtures/rules.json#validator-int-year-month-valid",
     "conformance/fixtures/rules.json#validator-year-rule-invalid-message",
@@ -816,6 +824,7 @@ tests = [
     "conformance/fixtures/expiration.json#rule-exp-month-null-year-invalid",
     "conformance/fixtures/expiration.json#rule-exp-month-array-value-invalid",
     "conformance/fixtures/expiration.json#rule-exp-month-float-year-invalid",
+    "conformance/fixtures/expiration.json#rule-exp-month-integral-float-year-invalid",
     "conformance/fixtures/rules.json#validator-split-expiry-cross-field-mismatch-past",
     "conformance/fixtures/rules.json#validator-month-rule-invalid-message",
 ]
@@ -825,7 +834,7 @@ id = "rule.card-expiration-date"
 upstream = "CardExpirationDate::__construct(string $format) and CardExpirationDate::passes($attribute, $value)"
 status = "diverged"
 core = true
-reason = "The four-digit year is kept as parsed, a NUL byte and a format token the port does not support are malformed input, and a format needs at least one token; PHP expands years below 100 to the current century, raises an uncaught ValueError on NUL and parses every DateTime token."
+reason = "The four-digit year is kept as parsed, a NUL byte and a format token the port does not support are malformed input, and a format needs at least one token; PHP can expand years from 0010 to 0099 to the current century, raises an uncaught ValueError on NUL and parses every DateTime token."
 tests = [
     "conformance/fixtures/expiration.json#rule-exp-date-ym-dash-valid",
     "conformance/fixtures/expiration.json#rule-exp-date-m-slash-Y-valid",
@@ -898,6 +907,9 @@ tests = [
     "conformance/fixtures/expiration.json#rule-exp-date-m-slash-d-slash-Y-valid",
     "conformance/fixtures/expiration.json#rule-exp-date-n-slash-j-slash-y-valid",
     "conformance/fixtures/expiration.json#rule-exp-date-Y-m-d-escaped-T-Z",
+    "conformance/fixtures/expiration.json#rule-exp-date-time-last-second-valid",
+    "conformance/fixtures/expiration.json#rule-exp-date-hour-24-fails-format",
+    "conformance/fixtures/expiration.json#rule-exp-date-second-60-fails-format",
     "conformance/fixtures/expiration.json#rule-exp-date-Y-m-d-escaped-literal-m",
     "conformance/fixtures/expiration.json#rule-exp-date-d-space-in-value-tab-fails",
     "conformance/fixtures/expiration.json#rule-exp-date-leading-space-in-format-double-space-fails",

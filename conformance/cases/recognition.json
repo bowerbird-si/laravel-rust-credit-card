@@ -1,0 +1,2502 @@
+{
+  "description": "Brand recognition at its limits: each prefix rule's minimum length, the digits just below it, the neighbours of every Elo range, and the excluded prefixes.",
+  "cases": [
+    {
+      "id": "recognition-5019",
+      "ability": "brand.dankort",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "5019"
+        }
+      }
+    },
+    {
+      "id": "recognition-600",
+      "ability": "brand.forbrugsforeningen",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "600"
+        }
+      }
+    },
+    {
+      "id": "recognition-56",
+      "ability": "brand.maestro",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "56"
+        }
+      }
+    },
+    {
+      "id": "recognition-57",
+      "ability": "brand.maestro",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "57"
+        }
+      }
+    },
+    {
+      "id": "recognition-58",
+      "ability": "brand.maestro",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "58"
+        }
+      }
+    },
+    {
+      "id": "recognition-61",
+      "ability": "brand.maestro",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "61"
+        }
+      }
+    },
+    {
+      "id": "recognition-639",
+      "ability": "brand.maestro",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "639"
+        }
+      }
+    },
+    {
+      "id": "recognition-67",
+      "ability": "brand.maestro",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "67"
+        }
+      }
+    },
+    {
+      "id": "recognition-68",
+      "ability": "brand.maestro",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "68"
+        }
+      }
+    },
+    {
+      "id": "recognition-69",
+      "ability": "brand.maestro",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "69"
+        }
+      }
+    },
+    {
+      "id": "recognition-502",
+      "ability": "brand.maestro",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "502"
+        }
+      }
+    },
+    {
+      "id": "recognition-503",
+      "ability": "brand.maestro",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "503"
+        }
+      }
+    },
+    {
+      "id": "recognition-505",
+      "ability": "brand.maestro",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "505"
+        }
+      }
+    },
+    {
+      "id": "recognition-5018",
+      "ability": "brand.maestro",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "5018"
+        }
+      }
+    },
+    {
+      "id": "recognition-4026",
+      "ability": "brand.visaelectron",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "4026"
+        }
+      }
+    },
+    {
+      "id": "recognition-417500",
+      "ability": "brand.visaelectron",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "417500"
+        }
+      }
+    },
+    {
+      "id": "recognition-4405",
+      "ability": "brand.visaelectron",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "4405"
+        }
+      }
+    },
+    {
+      "id": "recognition-4508",
+      "ability": "brand.visaelectron",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "4508"
+        }
+      }
+    },
+    {
+      "id": "recognition-4844",
+      "ability": "brand.visaelectron",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "4844"
+        }
+      }
+    },
+    {
+      "id": "recognition-4913",
+      "ability": "brand.visaelectron",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "4913"
+        }
+      }
+    },
+    {
+      "id": "recognition-4917",
+      "ability": "brand.visaelectron",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "4917"
+        }
+      }
+    },
+    {
+      "id": "recognition-340",
+      "ability": "brand.amex",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "340"
+        }
+      }
+    },
+    {
+      "id": "recognition-349",
+      "ability": "brand.amex",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "349"
+        }
+      }
+    },
+    {
+      "id": "recognition-370",
+      "ability": "brand.amex",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "370"
+        }
+      }
+    },
+    {
+      "id": "recognition-379",
+      "ability": "brand.amex",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "379"
+        }
+      }
+    },
+    {
+      "id": "recognition-3000",
+      "ability": "brand.dinersclub",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "3000"
+        }
+      }
+    },
+    {
+      "id": "recognition-3059",
+      "ability": "brand.dinersclub",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "3059"
+        }
+      }
+    },
+    {
+      "id": "recognition-3600",
+      "ability": "brand.dinersclub",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "3600"
+        }
+      }
+    },
+    {
+      "id": "recognition-3690",
+      "ability": "brand.dinersclub",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "3690"
+        }
+      }
+    },
+    {
+      "id": "recognition-3691",
+      "ability": "brand.dinersclub",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "3691"
+        }
+      }
+    },
+    {
+      "id": "recognition-3800",
+      "ability": "brand.dinersclub",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "3800"
+        }
+      }
+    },
+    {
+      "id": "recognition-3890",
+      "ability": "brand.dinersclub",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "3890"
+        }
+      }
+    },
+    {
+      "id": "recognition-6011",
+      "ability": "brand.discover",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "6011"
+        }
+      }
+    },
+    {
+      "id": "recognition-65",
+      "ability": "brand.discover",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "65"
+        }
+      }
+    },
+    {
+      "id": "recognition-644",
+      "ability": "brand.discover",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "644"
+        }
+      }
+    },
+    {
+      "id": "recognition-649",
+      "ability": "brand.discover",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "649"
+        }
+      }
+    },
+    {
+      "id": "recognition-650",
+      "ability": "brand.discover",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "650"
+        }
+      }
+    },
+    {
+      "id": "recognition-645",
+      "ability": "brand.discover",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "645"
+        }
+      }
+    },
+    {
+      "id": "recognition-646",
+      "ability": "brand.discover",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "646"
+        }
+      }
+    },
+    {
+      "id": "recognition-647",
+      "ability": "brand.discover",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "647"
+        }
+      }
+    },
+    {
+      "id": "recognition-648",
+      "ability": "brand.discover",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "648"
+        }
+      }
+    },
+    {
+      "id": "recognition-1800",
+      "ability": "brand.jcb",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "1800"
+        }
+      }
+    },
+    {
+      "id": "recognition-2131",
+      "ability": "brand.jcb",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "2131"
+        }
+      }
+    },
+    {
+      "id": "recognition-35000",
+      "ability": "brand.jcb",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "35000"
+        }
+      }
+    },
+    {
+      "id": "recognition-35999",
+      "ability": "brand.jcb",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "35999"
+        }
+      }
+    },
+    {
+      "id": "recognition-50",
+      "ability": "brand.mastercard",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "50"
+        }
+      }
+    },
+    {
+      "id": "recognition-55",
+      "ability": "brand.mastercard",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "55"
+        }
+      }
+    },
+    {
+      "id": "recognition-2221",
+      "ability": "brand.mastercard",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "2221"
+        }
+      }
+    },
+    {
+      "id": "recognition-2229",
+      "ability": "brand.mastercard",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "2229"
+        }
+      }
+    },
+    {
+      "id": "recognition-223",
+      "ability": "brand.mastercard",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "223"
+        }
+      }
+    },
+    {
+      "id": "recognition-229",
+      "ability": "brand.mastercard",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "229"
+        }
+      }
+    },
+    {
+      "id": "recognition-230",
+      "ability": "brand.mastercard",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "230"
+        }
+      }
+    },
+    {
+      "id": "recognition-23",
+      "ability": "brand.mastercard",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "23"
+        }
+      }
+    },
+    {
+      "id": "recognition-26",
+      "ability": "brand.mastercard",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "26"
+        }
+      }
+    },
+    {
+      "id": "recognition-270",
+      "ability": "brand.mastercard",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "270"
+        }
+      }
+    },
+    {
+      "id": "recognition-271",
+      "ability": "brand.mastercard",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "271"
+        }
+      }
+    },
+    {
+      "id": "recognition-2719",
+      "ability": "brand.mastercard",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "2719"
+        }
+      }
+    },
+    {
+      "id": "recognition-2720",
+      "ability": "brand.mastercard",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "2720"
+        }
+      }
+    },
+    {
+      "id": "recognition-27200",
+      "ability": "brand.mastercard",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "27200"
+        }
+      }
+    },
+    {
+      "id": "recognition-62",
+      "ability": "brand.unionpay",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "62"
+        }
+      }
+    },
+    {
+      "id": "recognition-620",
+      "ability": "brand.unionpay",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "620"
+        }
+      }
+    },
+    {
+      "id": "recognition-621",
+      "ability": "brand.unionpay",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "621"
+        }
+      }
+    },
+    {
+      "id": "recognition-622",
+      "ability": "brand.unionpay",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "622"
+        }
+      }
+    },
+    {
+      "id": "recognition-6221",
+      "ability": "brand.unionpay",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "6221"
+        }
+      }
+    },
+    {
+      "id": "recognition-62212",
+      "ability": "brand.unionpay",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "62212"
+        }
+      }
+    },
+    {
+      "id": "recognition-622125",
+      "ability": "brand.unionpay",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "622125"
+        }
+      }
+    },
+    {
+      "id": "recognition-622127",
+      "ability": "brand.unionpay",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "622127"
+        }
+      }
+    },
+    {
+      "id": "recognition-622924",
+      "ability": "brand.unionpay",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "622924"
+        }
+      }
+    },
+    {
+      "id": "recognition-622926",
+      "ability": "brand.unionpay",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "622926"
+        }
+      }
+    },
+    {
+      "id": "recognition-62292",
+      "ability": "brand.unionpay",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "62292"
+        }
+      }
+    },
+    {
+      "id": "recognition-6229",
+      "ability": "brand.unionpay",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "6229"
+        }
+      }
+    },
+    {
+      "id": "recognition-629",
+      "ability": "brand.unionpay",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "629"
+        }
+      }
+    },
+    {
+      "id": "recognition-623",
+      "ability": "brand.unionpay",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "623"
+        }
+      }
+    },
+    {
+      "id": "recognition-627",
+      "ability": "brand.unionpay",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "627"
+        }
+      }
+    },
+    {
+      "id": "recognition-628",
+      "ability": "brand.unionpay",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "628"
+        }
+      }
+    },
+    {
+      "id": "recognition-4",
+      "ability": "brand.visa",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "4"
+        }
+      }
+    },
+    {
+      "id": "recognition-41",
+      "ability": "brand.visa",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "41"
+        }
+      }
+    },
+    {
+      "id": "recognition-42",
+      "ability": "brand.visa",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "42"
+        }
+      }
+    },
+    {
+      "id": "recognition-49",
+      "ability": "brand.visa",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "49"
+        }
+      }
+    },
+    {
+      "id": "recognition-220",
+      "ability": "brand.mir",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "220"
+        }
+      }
+    },
+    {
+      "id": "recognition-2200",
+      "ability": "brand.mir",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "2200"
+        }
+      }
+    },
+    {
+      "id": "recognition-2209",
+      "ability": "brand.mir",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "2209"
+        }
+      }
+    },
+    {
+      "id": "recognition-2201",
+      "ability": "brand.mir",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "2201"
+        }
+      }
+    },
+    {
+      "id": "recognition-9",
+      "ability": "brand.troy",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "9"
+        }
+      }
+    },
+    {
+      "id": "recognition-90",
+      "ability": "brand.troy",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "90"
+        }
+      }
+    },
+    {
+      "id": "recognition-97",
+      "ability": "brand.troy",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "97"
+        }
+      }
+    },
+    {
+      "id": "recognition-979",
+      "ability": "brand.troy",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "979"
+        }
+      }
+    },
+    {
+      "id": "recognition-9792",
+      "ability": "brand.troy",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "9792"
+        }
+      }
+    },
+    {
+      "id": "recognition-97920",
+      "ability": "brand.troy",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "97920"
+        }
+      }
+    },
+    {
+      "id": "recognition-979201",
+      "ability": "brand.troy",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "979201"
+        }
+      }
+    },
+    {
+      "id": "recognition-979288",
+      "ability": "brand.troy",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "979288"
+        }
+      }
+    },
+    {
+      "id": "recognition-979290",
+      "ability": "brand.troy",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "979290"
+        }
+      }
+    },
+    {
+      "id": "recognition-99",
+      "ability": "brand.troy",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "99"
+        }
+      }
+    },
+    {
+      "id": "recognition-900",
+      "ability": "brand.troy",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "900"
+        }
+      }
+    },
+    {
+      "id": "recognition-9999",
+      "ability": "brand.troy",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "9999"
+        }
+      }
+    },
+    {
+      "id": "recognition-60",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "60"
+        }
+      }
+    },
+    {
+      "id": "recognition-601",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "601"
+        }
+      }
+    },
+    {
+      "id": "recognition-6012",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "6012"
+        }
+      }
+    },
+    {
+      "id": "recognition-606",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "606"
+        }
+      }
+    },
+    {
+      "id": "recognition-6062",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "6062"
+        }
+      }
+    },
+    {
+      "id": "recognition-60628",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "60628"
+        }
+      }
+    },
+    {
+      "id": "recognition-606282",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "606282"
+        }
+      }
+    },
+    {
+      "id": "recognition-59",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "59"
+        }
+      }
+    },
+    {
+      "id": "recognition-63",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "63"
+        }
+      }
+    },
+    {
+      "id": "recognition-638",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "638"
+        }
+      }
+    },
+    {
+      "id": "recognition-640",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "640"
+        }
+      }
+    },
+    {
+      "id": "recognition-66",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "66"
+        }
+      }
+    },
+    {
+      "id": "recognition-5",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "5"
+        }
+      }
+    },
+    {
+      "id": "recognition-6",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "6"
+        }
+      }
+    },
+    {
+      "id": "recognition-34",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "34"
+        }
+      }
+    },
+    {
+      "id": "recognition-37",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "37"
+        }
+      }
+    },
+    {
+      "id": "recognition-35",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "35"
+        }
+      }
+    },
+    {
+      "id": "recognition-3",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "3"
+        }
+      }
+    },
+    {
+      "id": "recognition-350",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "350"
+        }
+      }
+    },
+    {
+      "id": "recognition-359",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "359"
+        }
+      }
+    },
+    {
+      "id": "recognition-3599",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "3599"
+        }
+      }
+    },
+    {
+      "id": "recognition-33",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "33"
+        }
+      }
+    },
+    {
+      "id": "recognition-38",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "38"
+        }
+      }
+    },
+    {
+      "id": "recognition-39",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "39"
+        }
+      }
+    },
+    {
+      "id": "recognition-300",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "300"
+        }
+      }
+    },
+    {
+      "id": "recognition-305",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "305"
+        }
+      }
+    },
+    {
+      "id": "recognition-306",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "306"
+        }
+      }
+    },
+    {
+      "id": "recognition-30",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "30"
+        }
+      }
+    },
+    {
+      "id": "recognition-3060",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "3060"
+        }
+      }
+    },
+    {
+      "id": "recognition-360",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "360"
+        }
+      }
+    },
+    {
+      "id": "recognition-380",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "380"
+        }
+      }
+    },
+    {
+      "id": "recognition-390",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "390"
+        }
+      }
+    },
+    {
+      "id": "recognition-31",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "31"
+        }
+      }
+    },
+    {
+      "id": "recognition-32",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "32"
+        }
+      }
+    },
+    {
+      "id": "recognition-643",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "643"
+        }
+      }
+    },
+    {
+      "id": "recognition-641",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "641"
+        }
+      }
+    },
+    {
+      "id": "recognition-1801",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "1801"
+        }
+      }
+    },
+    {
+      "id": "recognition-2132",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "2132"
+        }
+      }
+    },
+    {
+      "id": "recognition-180",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "180"
+        }
+      }
+    },
+    {
+      "id": "recognition-213",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "213"
+        }
+      }
+    },
+    {
+      "id": "recognition-18",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "18"
+        }
+      }
+    },
+    {
+      "id": "recognition-21",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "21"
+        }
+      }
+    },
+    {
+      "id": "recognition-1",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "1"
+        }
+      }
+    },
+    {
+      "id": "recognition-2",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "2"
+        }
+      }
+    },
+    {
+      "id": "recognition-3500",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "3500"
+        }
+      }
+    },
+    {
+      "id": "recognition-2220",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "2220"
+        }
+      }
+    },
+    {
+      "id": "recognition-27",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "27"
+        }
+      }
+    },
+    {
+      "id": "recognition-272",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "272"
+        }
+      }
+    },
+    {
+      "id": "recognition-2721",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "2721"
+        }
+      }
+    },
+    {
+      "id": "recognition-28",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "28"
+        }
+      }
+    },
+    {
+      "id": "recognition-29",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "29"
+        }
+      }
+    },
+    {
+      "id": "recognition-22",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "22"
+        }
+      }
+    },
+    {
+      "id": "recognition-221",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "221"
+        }
+      }
+    },
+    {
+      "id": "recognition-222",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "222"
+        }
+      }
+    },
+    {
+      "id": "recognition-20",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "20"
+        }
+      }
+    },
+    {
+      "id": "recognition-2210",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "2210"
+        }
+      }
+    },
+    {
+      "id": "recognition-979200",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "979200"
+        }
+      }
+    },
+    {
+      "id": "recognition-979289",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "979289"
+        }
+      }
+    },
+    {
+      "id": "recognition-9792000",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "9792000"
+        }
+      }
+    },
+    {
+      "id": "recognition-9792890",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "9792890"
+        }
+      }
+    },
+    {
+      "id": "recognition-8",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "8"
+        }
+      }
+    },
+    {
+      "id": "recognition-0",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "0"
+        }
+      }
+    },
+    {
+      "id": "recognition-7",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "7"
+        }
+      }
+    },
+    {
+      "id": "recognition-71",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "71"
+        }
+      }
+    },
+    {
+      "id": "recognition-77",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "77"
+        }
+      }
+    },
+    {
+      "id": "recognition-81",
+      "ability": "factory.make-from-number",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "81"
+        }
+      }
+    },
+    {
+      "id": "recognition-5017",
+      "ability": "factory.priority-order",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "5017"
+        }
+      }
+    },
+    {
+      "id": "recognition-5020",
+      "ability": "factory.priority-order",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "5020"
+        }
+      }
+    },
+    {
+      "id": "recognition-504",
+      "ability": "factory.priority-order",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "504"
+        }
+      }
+    },
+    {
+      "id": "recognition-506",
+      "ability": "factory.priority-order",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "506"
+        }
+      }
+    },
+    {
+      "id": "recognition-507",
+      "ability": "factory.priority-order",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "507"
+        }
+      }
+    },
+    {
+      "id": "recognition-508",
+      "ability": "factory.priority-order",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "508"
+        }
+      }
+    },
+    {
+      "id": "recognition-509",
+      "ability": "factory.priority-order",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "509"
+        }
+      }
+    },
+    {
+      "id": "recognition-4027",
+      "ability": "factory.priority-order",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "4027"
+        }
+      }
+    },
+    {
+      "id": "recognition-402",
+      "ability": "factory.priority-order",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "402"
+        }
+      }
+    },
+    {
+      "id": "recognition-417501",
+      "ability": "factory.priority-order",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "417501"
+        }
+      }
+    },
+    {
+      "id": "recognition-4175",
+      "ability": "factory.priority-order",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "4175"
+        }
+      }
+    },
+    {
+      "id": "recognition-4406",
+      "ability": "factory.priority-order",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "4406"
+        }
+      }
+    },
+    {
+      "id": "recognition-4509",
+      "ability": "factory.priority-order",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "4509"
+        }
+      }
+    },
+    {
+      "id": "recognition-4845",
+      "ability": "factory.priority-order",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "4845"
+        }
+      }
+    },
+    {
+      "id": "recognition-4912",
+      "ability": "factory.priority-order",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "4912"
+        }
+      }
+    },
+    {
+      "id": "recognition-4918",
+      "ability": "factory.priority-order",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "4918"
+        }
+      }
+    },
+    {
+      "id": "recognition-4914",
+      "ability": "factory.priority-order",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "4914"
+        }
+      }
+    },
+    {
+      "id": "recognition-622126",
+      "ability": "factory.priority-order",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "622126"
+        }
+      }
+    },
+    {
+      "id": "recognition-6221260",
+      "ability": "factory.priority-order",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "6221260"
+        }
+      }
+    },
+    {
+      "id": "recognition-622925",
+      "ability": "factory.priority-order",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "622925"
+        }
+      }
+    },
+    {
+      "id": "recognition-6229250",
+      "ability": "factory.priority-order",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "6229250"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-401177",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "4011770000000007"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-401180",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "4011800000000002"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-431273",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "4312730000000007"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-431275",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "4312750000000005"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-438934",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "4389340000000003"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-438936",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "4389360000000001"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-451415",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "4514150000000004"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-451417",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "4514170000000002"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-457392",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "4573920000000008"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-457394",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "4573940000000006"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-457630",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "4576300000000000"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-457633",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "4576330000000007"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-504174",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "5041740000000001"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-504176",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "5041760000000009"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-506698",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "5066980000000003"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-506779",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "5067790000000005"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-508999",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "5089990000000005"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-510000",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "5100000000000008"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-627779",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "6277790000000009"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-627781",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "6277810000000005"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-636296",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "6362960000000004"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-636298",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "6362980000000002"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-636367",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "6363670000000008"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-636369",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "6363690000000006"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-650030",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "6500300000000006"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-650034",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "6500340000000002"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-650052",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "6500520000000009"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-650479",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "6504790000000004"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-650540",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "6505400000000009"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-650599",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "6505990000000009"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-650719",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "6507190000000004"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-650728",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "6507280000000003"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-650900",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "6509000000000003"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-650921",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "6509210000000008"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-651651",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "6516510000000002"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-651680",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "6516800000000007"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-654999",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "6549990000000007"
+        }
+      }
+    },
+    {
+      "id": "recognition-elo-outside-655059",
+      "ability": "brand.elo",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "6550590000000001"
+        }
+      }
+    },
+    {
+      "id": "recognition-mastercard-16-500000",
+      "ability": "factory.priority-order",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "5000000000000009"
+        }
+      }
+    },
+    {
+      "id": "recognition-mastercard-16-501000",
+      "ability": "factory.priority-order",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "5010000000000007"
+        }
+      }
+    },
+    {
+      "id": "recognition-mastercard-16-504000",
+      "ability": "factory.priority-order",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "5040000000000001"
+        }
+      }
+    },
+    {
+      "id": "recognition-mastercard-16-506000",
+      "ability": "factory.priority-order",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "5060000000000006"
+        }
+      }
+    },
+    {
+      "id": "recognition-mastercard-16-507000",
+      "ability": "factory.priority-order",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "5070000000000004"
+        }
+      }
+    },
+    {
+      "id": "recognition-mastercard-16-508000",
+      "ability": "factory.priority-order",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "5080000000000002"
+        }
+      }
+    },
+    {
+      "id": "recognition-mastercard-16-510000",
+      "ability": "factory.priority-order",
+      "op": "factory_make",
+      "input": {
+        "value": {
+          "kind": "string",
+          "value": "5100000000000008"
+        }
+      }
+    }
+  ]
+}

@@ -3813,6 +3813,112 @@
             "php": {
                 "valid": true
             }
+        },
+        {
+            "id": "rule-exp-year-integral-float-value-invalid",
+            "ability": "rule.card-expiration-year",
+            "op": "rule_direct",
+            "input": {
+                "now": "2026-10-08 12:00:00",
+                "rule": {
+                    "rule": "card_expiration_year",
+                    "month": {
+                        "kind": "string",
+                        "value": "12"
+                    }
+                },
+                "value": {
+                    "kind": "float",
+                    "value": 2027
+                }
+            },
+            "php": {
+                "passes": false,
+                "message": "validation.credit_card.card_expiration_year_invalid"
+            }
+        },
+        {
+            "id": "rule-exp-month-integral-float-year-invalid",
+            "ability": "rule.card-expiration-month",
+            "op": "rule_direct",
+            "input": {
+                "now": "2026-10-08 12:00:00",
+                "rule": {
+                    "rule": "card_expiration_month",
+                    "year": {
+                        "kind": "float",
+                        "value": 2027
+                    }
+                },
+                "value": {
+                    "kind": "string",
+                    "value": "12"
+                }
+            },
+            "php": {
+                "passes": false,
+                "message": "validation.credit_card.card_expiration_month_invalid"
+            }
+        },
+        {
+            "id": "rule-exp-date-time-last-second-valid",
+            "ability": "rule.card-expiration-date",
+            "op": "rule_direct",
+            "input": {
+                "now": "2026-10-08 12:00:00",
+                "rule": {
+                    "rule": "card_expiration_date",
+                    "format": "Y-m-d H:i:s"
+                },
+                "value": {
+                    "kind": "string",
+                    "value": "2027-01-01 23:59:59"
+                }
+            },
+            "php": {
+                "passes": true,
+                "message": null
+            }
+        },
+        {
+            "id": "rule-exp-date-hour-24-fails-format",
+            "ability": "rule.card-expiration-date",
+            "op": "rule_direct",
+            "input": {
+                "now": "2026-10-08 12:00:00",
+                "rule": {
+                    "rule": "card_expiration_date",
+                    "format": "Y-m-d H:i:s"
+                },
+                "value": {
+                    "kind": "string",
+                    "value": "2027-01-01 24:00:00"
+                }
+            },
+            "php": {
+                "passes": false,
+                "message": "validation.credit_card.card_expiration_date_format_invalid"
+            }
+        },
+        {
+            "id": "rule-exp-date-second-60-fails-format",
+            "ability": "rule.card-expiration-date",
+            "op": "rule_direct",
+            "input": {
+                "now": "2026-10-08 12:00:00",
+                "rule": {
+                    "rule": "card_expiration_date",
+                    "format": "Y-m-d H:i:s"
+                },
+                "value": {
+                    "kind": "string",
+                    "value": "2027-01-01 00:00:60"
+                }
+            },
+            "php": {
+                "passes": false,
+                "message": "validation.credit_card.card_expiration_date_format_invalid"
+            }
         }
     ]
 }

@@ -31,7 +31,7 @@ Everyone else works from `design/SPEC.md`, the upstream's published documentatio
 
 ## Cases
 
-Each file under `cases/` is one group: `brands`, `factory`, `cvc`, `expiration` and `rules`. A case
+Each file under `cases/` is one group: `brands`, `factory`, `cvc`, `expiration`, `recognition` and `rules`. A case
 has:
 
 - `id`: unique across every group, and shown when a test fails;
@@ -53,7 +53,7 @@ no card number in a case equals a number in the upstream's test files. None is r
 
 ## Fixture count
 
-`[fixtures] count` in `parity.toml` is the number of cases across the five group files, which is
+`[fixtures] count` in `parity.toml` is the number of cases across the six group files, which is
 also `case_count` in `fixtures/manifest.json`.
 
 ## Differences

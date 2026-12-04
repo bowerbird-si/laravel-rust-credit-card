@@ -10,7 +10,7 @@ Implementers must work only from this specification, the public standards listed
 2. **Published card-network issuer specifications** — Public IIN ranges, card lengths, and security-code lengths published by Visa, Visa Electron, Mastercard, American Express, Discover, Diners Club International, JCB, Maestro, UnionPay, Dankort, Forbrugsforeningen, Elo, Hipercard, Mir, and Troy.
 3. **ISO 8601 / Gregorian calendar rules** — Year/month ordering, month lengths (28/29/30/31 days), and Gregorian leap-year rules (divisible by 4, except centuries not divisible by 400).
 4. **PHP `DateTimeImmutable::createFromFormat` specification** — Format string parsing, the leading `!` reset flag (which resets unspecified date/time components to Unix epoch defaults `1970-01-01 00:00:00` instead of copying the current day of month), two-digit year pivot (`00`–`69` -> `2000`–`2069`, `70`–`99` -> `1970`–`1999`), month names (`M` English three-letter abbreviations, `F` English full names), numeric months (`m`, `n`), days (`d`, `j`), and backslash literal escapes.
-5. **Laravel validation rule behaviour** — Non-implicit rules do not run when an attribute is absent, null, or blank unless paired with `required`; custom rules report structured validation messages with `:attribute` substitution.
+5. **Laravel validation rule behaviour** — Non-implicit rules skip absent and blank attributes. Custom rules report structured validation messages with `:attribute` substitution. See §6.1 for framework-specific null handling.
 
 ## 2. Architecture and crate split
 
@@ -29,7 +29,11 @@ Automatic card detection (corresponding to `Factory::makeFromNumber`) evaluates 
 
 Automatic detection commits to the **first** brand whose prefix rule matches. If the number fails subsequent digit, length, or checksum validation under that matched brand, detection returns that failure and does **not** fall through to later brands.
 
-The 15 built-in brands, in exact priority order, with their public metadata (`type`, lowercase `name`, display `brand`), observed recognition rules, allowed PAN lengths, allowed CVC lengths, and Luhn requirement:
+Each rule below matches from the start of the normalized input. The prefix must be present in full. Only American Express, Diners Club, JCB's `35` branch, and Hipercard require additional digits after the stated prefix. The described digits must be ASCII. The rest of the input is checked separately, so a recognized prefix can be followed by invalid characters or by too few or too many digits. For UnionPay and Troy the six-digit exclusions apply once all six digits are present.
+
+For example, `34`, `300`, and `3500` match no brand. `340`, `3000`, and `35000` match American Express, Diners Club, and JCB respectively, then fail on length. `4`, `9`, `62`, and `65` already match Visa, Troy, UnionPay, and Discover and also fail on length. When a short prefix could match a broader rule, the broader brand can still win until all digits of the narrower prefix are present. The `recognition` fixtures exercise these boundaries.
+
+The following brands are listed in recognition order. Their metadata, PAN and CVC lengths, and checksum settings also apply when validating a brand directly.
 
 1. **Dankort** (`Cards\Dankort`)
    - Metadata: type `"debit"`, name `"dankort"`, brand `"Dankort"`.
@@ -47,7 +51,7 @@ The 15 built-in brands, in exact priority order, with their public metadata (`ty
 
 3. **Maestro** (`Cards\Maestro`)
    - Metadata: type `"debit"`, name `"maestro"`, brand `"Maestro"`.
-   - Prefix: starts with `5018`, `502`, `503`, `505`, `56`, `57`, `58`, `61`, `639`, `67`, `68`, or `69`.
+   - Prefix: starts with `5018`, `502`, `503`, `505`, `56`, `57`, `58`, `61`, `639`, `67`, `68`, or `69`. Numbers beginning with `506`, `507`, or `508` reach Mastercard unless the six-digit prefix is in Elo's `506699`–`506778` range.
    - Allowed PAN lengths: 12, 13, 14, 15, 16, 17, 18, 19.
    - Allowed CVC lengths: 3.
    - Luhn check: required.
@@ -62,9 +66,9 @@ The 15 built-in brands, in exact priority order, with their public metadata (`ty
 
 5. **Elo** (`Cards\Elo`)
    - Metadata: type `"credit"`, name `"elo"`, brand `"Elo"`.
-   - Prefix: starts with any of the following published Brazilian Elo six-digit IIN prefixes and inclusive six-digit ranges:
+   - Any of the following observed six-digit prefixes recognizes Elo. Ranges include both endpoints.
      - `401178`–`401179`, `431274`, `438935`, `451416`, `457393`, `457631`–`457632`
-     - `504175`, `506699`, `506700`–`506778`, `509000`–`509999`
+     - `504175`, `506699`–`506778`, `509000`–`509999`
      - `627780`, `636297`, `636368`
      - `650031`–`650033`, `650035`–`650051`
      - `650405`–`650439`, `650480`–`650538`, `650541`–`650598`
@@ -108,22 +112,22 @@ The 15 built-in brands, in exact priority order, with their public metadata (`ty
 
 10. **Hipercard** (`Cards\Hipercard`)
     - Metadata: type `"credit"`, name `"hipercard"`, brand `"Hipercard"`.
-    - Prefix rule: the number is 16 or 19 digits and starts with `606282`, or it is 19 digits and starts with `3841`.
-    - Allowed PAN lengths: 13, 16, 19. Length 13 is declared, but no 13-digit number satisfies the prefix rule: a 13-digit `606282…` number fails with a pattern error when validated against Hipercard directly, and automatic recognition matches no brand for it. A 15-digit `606282…` number matches no brand either.
+    - Prefix: `606282` immediately followed by at least ten ASCII digits, or `3841` immediately followed by at least fifteen ASCII digits.
+    - Declared PAN lengths are 13, 16 and 19. A digit-only `606282…` input of fewer than 16 digits matches no brand. At 16 or 19 digits it reaches the checksum check. At 17, 18 or more than 19 digits it is recognized as Hipercard and fails with `length`. The `3841…` branch can validate a 19-digit PAN directly. In the factory Diners Club claims that input first. A 13-digit PAN can pass Hipercard's direct length check, but even with a valid checksum it then fails with `pattern`.
     - **Anchored rules (deliberate difference):** both prefix rules are tested at the start of the number. PHP's second rule matches anywhere in the string, so a longer number that merely contains `3841` followed by 15 digits is taken for Hipercard in PHP and fails on length. The port reports that no brand matches.
     - Allowed CVC lengths: 3.
     - Luhn check: required.
 
 11. **Mastercard** (`Cards\Mastercard`)
     - Metadata: type `"credit"`, name `"mastercard"`, brand `"Mastercard"`.
-    - Prefix: starts with `50`–`55` (for `50...` prefixes not already claimed by Dankort, Maestro, or Elo), or starts with the 2-series range `2221`–`2720` (that is, `2221`–`2229`, `223`–`229`, `23`–`26`, `270`, `271`, `2720`).
+    - Prefix: starts with `50`–`55`, `2221`–`2229`, `223`–`229`, `23`–`26`, `270`, `271`, or `2720`. In the factory, Dankort, Maestro and Elo can claim overlapping prefixes first.
     - Allowed PAN lengths: 16.
     - Allowed CVC lengths: 3.
     - Luhn check: required.
 
 12. **UnionPay** (`Cards\UnionPay`)
     - Metadata: type `"credit"`, name `"unionpay"`, brand `"Union Pay"`.
-    - Prefix: starts with `62` except six-digit prefixes `622126` and `622925` (and after Elo's `627780`).
+    - Prefix: starts with `62`. The six-digit prefixes `622126` and `622925` are excluded even in direct validation. Elo claims `627780` first in the factory, while direct UnionPay validation also accepts that prefix.
     - Allowed PAN lengths: 16, 17, 18, 19.
     - Allowed CVC lengths: 3.
     - Luhn check: **disabled** (UnionPay numbers of valid prefix and length 16–19 pass regardless of Luhn check digit).
@@ -153,9 +157,9 @@ The 15 built-in brands, in exact priority order, with their public metadata (`ty
 
 #### Whitespace normalization (deliberate divergence from PHP in `Factory`)
 
-- **PHP observed behaviour:** `Card::setCardNumber` strips all six ASCII regex whitespace bytes (`0x20` space, `0x09` tab, `0x0A` newline, `0x0D` carriage return, `0x0B` vertical tab, `0x0C` form feed) before checking characters, length, checksum, and pattern. However, `Factory::makeFromNumber` runs prefix matching *before* stripping whitespace. As a result, PHP accepts `"4111 1111 1111 1111"` (space after `4`), but rejects `" 4111 1111 1111 1111"` (leading space), `"37 8282 2463 10005"` (space inside Amex prefix), `"40 26..."` (space splitting Visa Electron prefix, which PHP instead misclassifies as Visa!), and `"6062 8260 4342 7285"` (standard 4-4-4-4 grouped Hipercard), even though direct `Card::setCardNumber` accepts all of them.
-- **Port behaviour (diverged, ability `factory.whitespace`):** Strip the six ASCII regex whitespace bytes (`' '`, `\t`, `\n`, `\r`, `\x0b`, `\x0c`) **before** brand recognition as well as in direct brand validation. Non-ASCII whitespace (such as UTF-8 NBSP `U+00A0`), hyphens (`-`), dots (`.`), NUL bytes (`\0`), and letters are **not** stripped and fail character validation.
-- Note that stripping whitespace before recognition can change the recognized brand on split-prefix inputs (for example `"40 26..."` becomes `"4026..."` -> Visa Electron rather than Visa). `conformance/fixtures/differences.json` records every affected fixture case explicitly.
+- PHP strips the six ASCII whitespace bytes when validating a known brand. The factory first tries to recognize a brand in the submitted text. A leading space or a space inside the digits needed for recognition can cause PHP to miss a match or select a broader brand. For instance, a space between `40` and `26` can send a Visa Electron number to Visa.
+- The port strips spaces, tabs, line feeds, carriage returns, vertical tabs and form feeds before recognition and before direct validation (ability `factory.whitespace`). Other bytes, including nonbreaking spaces, hyphens and NUL, remain in the input. If the factory can recognize the brand, those bytes cause a character error. If they prevent any match, it reports `card_not_found`.
+- `conformance/fixtures/differences.json` records the affected cases.
 
 #### Validation steps and ordering
 
@@ -177,7 +181,7 @@ Note on automatic recognition (`Factory::makeFromNumber`):
 - **`card.construct-and-state` (diverged):** In PHP, `new Visa()` creates an empty mutable card, `new Visa("0")` leaves it unset because `"0"` is falsy, and a failed `setCardNumber(...)` call with another brand's number that passes the digit, length and checksum steps before failing the brand-pattern step leaves the normalized digits stored on the instance, so a subsequent `isValidCardNumber()` returns `true`. The port uses immutable validated card values: construction either succeeds with a valid card or returns an error without mutating state.
 - **`card.pattern-property` (diverged):** PHP exposes a public mutable static `$pattern` property on each card class. The port keeps built-in brand recognition rules immutable and supports custom brands through a typed specification API.
 - **`card.marker-contract` (diverged):** PHP defines an empty `Contracts\CreditCard` marker interface. Rust represents cards directly via concrete types (`Brand`, `Card`, `CardSpec`).
-- **`card.custom-implementation` (diverged):** PHP validates custom `Card` subclasses at runtime during construction (checking card type is `"debit"` or `"credit"`, non-empty string name, non-empty string pattern, non-empty array of number lengths, non-empty array of CVC lengths, boolean checksum flag — throwing `CreditCardTypeException`, `CreditCardNameException`, `CreditCardPatternException`, `CreditCardLengthException`, `CreditCardCvcException`, or `CreditCardChecksumException` respectively, without validating regex syntax, array element types, or brand display name). Rust validates custom card specifications through strongly typed fields (`CardType::Debit | Credit`, non-empty name, non-empty length slices, custom matcher/prefix predicate, bool checksum flag) checked at construction time.
+- **`card.custom-implementation` (diverged):** PHP validates custom `Card` subclasses at runtime during construction (checking card type is `"debit"` or `"credit"`, non-empty string name, non-empty string pattern, non-empty array of number lengths, non-empty array of CVC lengths, boolean checksum flag — throwing `CreditCardTypeException`, `CreditCardNameException`, `CreditCardPatternException`, `CreditCardLengthException`, `CreditCardCvcException`, or `CreditCardChecksumException` respectively, without validating regex syntax, array element types, or brand display name). Rust validates custom card specifications through strongly typed fields (`CardType::Debit | Credit`, non-empty name, non-empty length slices, custom matcher/prefix predicate, bool checksum flag) checked at construction time. Each custom length list must be nonempty and contain positive integers. Use native string-length integers (`usize` in Rust, `int` in Go), with no separate package limit. PHP accepts nonempty lists containing zero or other values, but its strict length comparison only matches integer lengths, and it rejects empty input before comparing lengths. Use a custom specification in direct validation. Automatic recognition tries the 15 built-in brands.
 
 ### 3.4 Error categories and strict PAN/CVC redaction (`card.errors-redacted`)
 
@@ -199,7 +203,7 @@ PHP defines nine public exception classes under `LVR\CreditCard\Exceptions`:
 ### 4.1 Standalone CVC length validation (`Card::isValidCvcLength`)
 
 - Accepts a string or integer (`i64` in adapter inputs; Rust core takes `&str` plus an optional integer convenience if appropriate).
-- Allowed lengths default to `[3, 4]`, or a caller-supplied slice of lengths (an empty allowed-lengths slice always returns `false`).
+- Allowed lengths default to 3 and 4. A caller-supplied positive integer length can match any nonempty digit string of that length, with no package-imposed maximum. An empty length list always fails. A zero entry never matches because the code must contain at least one digit.
 - Must consist strictly of ASCII decimal digits (`'0'`..=`'9'`) with no leading or trailing whitespace, newlines, signs (`+`/`-`), decimal points, or scientific notation (`1e3`).
 - Leading zeros in strings are preserved (for example `"012"` has length 3 and is valid; integer `12` formats as `"12"`, length 2, invalid).
 - Negative integers (for example `-12` -> `"-12"`) and non-string/non-integer types (float, bool, null, array) return `false`.
@@ -216,7 +220,7 @@ PHP defines nine public exception classes under `LVR\CreditCard\Exceptions`:
 
 Given `(year, month)` and the current date `(now_year, now_month)`:
 
-Both arguments are text. The two Laravel rules that call this validator accept strings and 64-bit integers for each of them and reject every other type before calling it. Called directly, PHP converts integers to text when the calling file is not in strict mode and raises a `TypeError` otherwise; `null` always raises a `TypeError`. The port's core takes text, and its adapter converts integers.
+The core takes text. The two Laravel rules and the fixture harness accept text or 64-bit integers for each argument and convert integers to decimal text. Both reject every float, including integral floats. The fixture harness uses the tagged input type even when a float is serialized as a whole number. A direct PHP call in strict mode raises a `TypeError` on a float or integer. A direct call in PHP's coercive mode converts both to text, so the float `2027.0` validates like the string `2027`. A null argument raises a `TypeError` in either mode.
 
 1. **Trimming:**
    - PHP trims `" \t\n\r\0\x0B"` (spaces, tabs, CR, LF, NUL, vertical tab; notably **not** form feed `\f`) from both year and month.
@@ -248,19 +252,19 @@ Given a format string `format`, a submitted `value`, and the current date `(now_
      - `M`: the English three-letter month name (`Jan` … `Dec`), written exactly as PHP writes it. `F`: the English full month name (`January` … `December`), written exactly as PHP writes it. `F` does not accept an abbreviation.
      - `d`: a two-digit day, `01`–`31`. `j`: a day without a leading zero, one or two digits.
      - `H`, `i`, `s`: a two-digit hour (`00`–`23`), minute (`00`–`59`) and second (`00`–`59`), so formats such as `"Y-m-d H:i:s"` work.
-     - A backslash followed by any byte: that byte as a literal. `Y\m` expects a literal `m` after the year; `Y\\m` expects a literal backslash.
+     - A backslash followed by any byte: that byte as a literal. `Y\m` expects a literal `m` after the year; `Y\\m` expects a literal backslash and a numeric month after the year.
    - Any other byte that is not an ASCII letter is a literal and must match the value byte for byte. A space matches one space: not a tab, and not two spaces.
    - **Unsupported formats (deliberate difference):** a format that contains any other ASCII letter or digit (PHP's other `DateTime` tokens, such as `U`, `c`, `T` or `P`), one of the bytes `!`, `|`, `+`, `#`, `?` or `;`, or no token at all (empty, or literals only), is rejected: every value fails with the **format invalid** message. PHP accepts some of these formats, for example `c` and `U`. `differences.json` lists the affected cases.
 3. **Parsing:**
-   - Tokens read digits from left to right. Each takes as many digits as it can, up to its maximum, and never gives any back. With `"nY"`, `"12027"` reads month `12` and year `027`, which then fails the round-trip check; `"2026"` reads month `20`, which is out of range.
+   - Tokens read digits from left to right. Each takes as many digits as it can up to its width, without backtracking. With `"nY"`, `"12027"` reads month `12` and year `027`, which then fails the round-trip check; `"2026"` reads month `20`, which is out of range.
    - Every field must be in range, and together the fields must be a real calendar date. Month `00` or `13`, `2026-04-31`, `2027-02-29`, hour `24` and minute `60` are format invalid.
-   - Fields the format does not mention take epoch defaults: year `1970`, month `1`, day `1`, midnight. That is PHP's `!` behaviour, and it is why the current day of the month can never roll a short month over. `"2027"` with `"Y"` is January 2027; `"12"` with `"m"` is December 1970.
+   - Missing components take the Unix epoch defaults `1970-01-01 00:00:00`, as observed in the PHP rule. With format `Y`, `2027` parses as January 2027. With format `n`, `12` parses as December 1970 and fails the expiry check.
    - The whole value must be consumed. Trailing characters are format invalid.
    - An empty or whitespace-only value is format invalid. So is a value with a NUL byte, a form feed, a vertical tab or a newline in it. PHP raises an uncaught `ValueError` for a NUL byte; the port returns the failure instead.
-4. **Round-trip check:** Format the parsed year, month and day back through the same format. The result must equal the value byte for byte; otherwise the value is format invalid. This rejects `"01/2027"` with `"n/Y"`, `"jan 30"` with `"M y"` (PHP writes `Jan`), `"2026-10-08"` with `"Y-m-j"`, `"10/2026 "` with `"m/Y"`, and `"12/2030 "` when the format has no trailing space.
+4. **Round-trip check:** Format the parsed date and time through the same format, padding a `Y` year to four digits even when it begins with zeros. The result must equal the value byte for byte; otherwise the value is format invalid. This rejects `"01/2027"` with `"n/Y"`, `"jan 30"` with `"M y"` (PHP writes `Jan`), `"2026-10-08"` with `"Y-m-j"`, `"10/2026 "` with `"m/Y"`, and `"12/2030 "` when the format has no trailing space.
 5. **Expiry check:** Pass the parsed year and month to the split validator of 5.1.
-   - A day in the format takes no part: `"2026-10-01"` with `"Y-m-d"` passes on 2026-10-08, because a card is valid through the end of its month.
-   - **Low four-digit years (deliberate difference):** PHP passes the year as an integer without leading zeros, so `"0026-12"` with `"Y-m"` reaches the split validator as year `"26"` and is expanded to 2026, and `"0099-12"` passes as 2099. The port keeps the four-digit year and rejects both with the **expiration date invalid** message.
+   - Day and time affect parsing and round-trip equality. Expiry depends only on the month and year, so `2026-10-01` with format `Y-m-d` passes on 2026-10-08.
+   - **Low four-digit years (deliberate difference):** `"0026-12"` with `"Y-m"` passes the round-trip check, because the year has four digits. PHP then passes the year on as an integer without leading zeros, so the split validator receives year `"26"` and expands it to 2026; `"0099-12"` passes as 2099 the same way. The port keeps the four-digit year and rejects both with the **expiration date invalid** message.
    - When the expiry check fails, the message is **expiration date invalid**, which is distinct from **format invalid**.
 
 ## 6. Laravel for Rust validation rules and messages
@@ -357,14 +361,14 @@ The fixtures are in `conformance/fixtures/` and are shared with the Go port thro
 ### 7.1 Files
 
 - `manifest.json`: provenance (`format_version` 1, the generator, the full PHP version, the Composer package versions, and the century of the system clock during generation) and the list of files.
-- `brands.json`, `factory.json`, `cvc.json`, `expiration.json`, `rules.json`: one file per group. Each has a `generated_by` header and a `cases` list. Each case repeats its `id`, `ability` and `op` and its `input`, and adds `php`, the observed output.
+- `brands.json`, `factory.json`, `cvc.json`, `expiration.json`, `rules.json`, `recognition.json`: one file per group. Each has a `generated_by` header and a `cases` list. Each case repeats its `id`, `ability` and `op` and its `input`, and adds `php`, the observed output.
 - `differences.json`: hand-maintained, the only file that is. It lists every case where the ports deliberately return something other than `php`, with what PHP returned, what the ports return, and why.
 
-`[fixtures] count` in `parity.toml` is the number of cases across the five group files.
+`[fixtures] count` in `parity.toml` is the number of cases across the six group files.
 
 ### 7.2 Values
 
-A submitted value is tagged: `{"kind": "string", "value": "4111"}`, `{"kind": "int", "value": 123}`, `{"kind": "float", "value": 1.5}`, `{"kind": "bool", "value": true}`, `{"kind": "null"}`, or `{"kind": "array", "value": [...]}` with tagged items. An `int` is a 64-bit integer; a JSON number with a fraction or an exponent is a `float`.
+A submitted value is tagged: `{"kind": "string", "value": "4111"}`, `{"kind": "int", "value": 123}`, `{"kind": "float", "value": 1.5}`, `{"kind": "bool", "value": true}`, `{"kind": "null"}`, or `{"kind": "array", "value": [...]}` with tagged items. An `int` is a 64-bit integer; a JSON number with a fraction or an exponent is a `float`. PHP writes an integral `float` without a fraction (for example, `2027.0` becomes `2027`). The fixture harness takes the type from `kind`.
 
 `now`, when present, freezes the clock for that case at `YYYY-MM-DD HH:MM:SS` UTC. Cases without `now` do not depend on the clock.
 
@@ -395,7 +399,8 @@ Where PHP raised, the `php` object has `"ok": false` (or `"valid": false`, `"pas
 | `card_custom` | `mode` | `ok: true` with the definition's `type`, `name`, `brand`; or `ok: false` with `error` |
 | `card_cvc_direct` | `brand` or `card_number`, and `cvc` | `valid` |
 | `card_cvc_length` | `cvc`, optional `lengths` | `valid` |
-| `expiration_validate` | `year`, `month`, `now` | `valid`, or `valid: false` with `error` |
+| `expiration_validate` | `year`, `month`, `now` | `valid`, or `valid: false` with `error`. The ports reject a `float`, `bool` or `null` year or month: `valid` is `false` |
+| `expiration_validate_coerced` | `year`, `month`, `now` | same as `expiration_validate`. PHP converts integers and floats to text in this call. The ports still reject floats based on the input tag |
 | `rule_direct` | `rule`, `value`, `now` | `passes`, and `message`: the translation key PHP returned, or `null` when the value passed |
 | `rule_reuse` | `rule`, `values` (a list), `now` | `steps`: `passes` and `message` after each value |
 | `validator_make` | `data` (field to value), `rules` (field to a list of rule specs), `now` | `passes`, and `errors`: each failed field with its list of messages |
@@ -413,5 +418,6 @@ Every card number in the cases is synthetic: a brand prefix, zero padding (a few
 | --- | --- | --- | --- |
 | 2026-12-04 | Spec writer | Rust spec-writer session (`mcp:b5ef9b93-c2d5-4c8e-b6ba-73518f6de976`) | Read `laravel-validation-rules/credit-card@1.12.3` (`194f41f4fc7d8078e3c1dba84faa30bc9c9add13`, Apache-2.0) to author this prose specification, `design/threat-model.md`, the 42-row `parity.toml`, and `conformance/` synthetic cases + PHP-generated fixtures. Wrote no Rust implementation code. Deleted upstream checkouts after writing the spec. |
 | 2026-12-04 | Plan reviewer | Codex `gpt-6.2-sol` (`xhigh`) | Reviewed coverage matrix completeness, brand precedence edge cases, expiration format semantics, security tier (`security_sensitive = true`), HTTP flashing boundary, and Apache-2.0 boundary. Findings folded into this specification and the scrubbed plan. |
+| 2026-12-04 | Spec writer handover | Codex spec-writer session | Verified the follow-up cases against the pinned PHP runtime, clarified factory recognition, custom lengths, CVC, and expiration parsing, and regenerated the shared fixtures. Wrote no Rust or Go implementation code. |
 | _pending_ | Implementer | _Fresh session (never reads upstream PHP source or tests)_ | Implement `laravel-rust-credit-card-core` and `laravel-rust-credit-card` strictly from this specification, public standards, upstream README, and `conformance/fixtures/`. Fill in session details on handover. |
 | _pending_ | Release reviewers | _Independent `review-port`, security review, and provenance review_ | Verify parity, security controls, fuzz targets, and absence of upstream-derived code or data before `v0.1.0`. |
