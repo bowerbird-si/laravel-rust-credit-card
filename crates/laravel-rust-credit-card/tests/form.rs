@@ -147,3 +147,43 @@ fn rule_debug_omits_sensitive_constructor_arguments() {
     let number = CardNumber::new().invalid_message(candidate);
     assert!(!format!("{cvc:?} {number:?}").contains(candidate));
 }
+
+#[tokio::test]
+async fn failed_browser_card_list_keeps_the_entire_collection_out_of_old_input() {
+    let app = Application::configure()
+        .for_testing(env!("CARGO_MANIFEST_DIR"))
+        .with_envs([("SESSION_DRIVER", "cookie")])
+        .with_errors(|errors, _| {
+            errors.dont_flash(["cards"]);
+        })
+        .with_routing(|routes, _| {
+            routes.web(|route| {
+                route.get("/checkout", || async {});
+                route.post("/checkout", validate_checkout);
+            });
+        })
+        .create();
+    let now: laravel::time::Timestamp = "2026-10-28T12:00:00Z".parse().unwrap();
+    app.travel_to(now);
+    let page = app.get("/checkout").await;
+    let response = app
+        .post("/checkout")
+        .with_cookies_from(&page)
+        .form([
+            ("cards[0][number]", "4111000000000008"),
+            ("cards[0][cvc]", "012"),
+            ("cards[0][year]", "26"),
+            ("cards[0][month]", "10"),
+            ("cards[1][number]", "370000000000002"),
+            ("cards[1][cvc]", "012"),
+            ("cards[1][year]", "26"),
+            ("cards[1][month]", "10"),
+            ("title", "keep me"),
+        ])
+        .await;
+    response
+        .assert_redirect_to("/checkout")
+        .assert_invalid(&["cards.1.cvc"])
+        .assert_session_has_input("title", "keep me")
+        .assert_session_missing_input("cards");
+}

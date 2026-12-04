@@ -460,7 +460,7 @@ impl CardSpecBuilder {
         self
     }
 
-    /// Sets the permitted prefixes as nonempty ASCII digit strings.
+    /// Sets the permitted prefixes as nonempty ASCII digit strings from trusted configuration.
     #[must_use]
     pub fn prefixes(mut self, values: impl IntoIterator<Item = impl Into<String>>) -> Self {
         self.0.prefixes = values.into_iter().map(Into::into).collect();

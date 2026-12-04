@@ -130,7 +130,8 @@ const MONTH_NAMES: [&str; 12] = [
 ];
 
 impl ExpirationFormat {
-    /// Compiles a format such as `"m/y"`, rejecting unsupported tokens.
+    /// Compiles a trusted application format such as `"m/y"`, rejecting unsupported tokens.
+    /// Compilation and parser working memory grow with the configured format.
     pub fn new(format: &str) -> Result<Self, ExpirationError> {
         let mut bytes = format.bytes();
         let mut tokens = Vec::new();

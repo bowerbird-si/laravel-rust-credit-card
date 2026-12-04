@@ -38,6 +38,9 @@ translation keys for applications that use them.
 
 ## Browser forms
 
+Configure date formats and custom brand prefixes in application code. Form inputs supply only
+the values being validated.
+
 List the submitted PAN and CVC paths with `Errors::dont_flash`. Laravel otherwise flashes
 submitted fields to the session when a browser validation failure redirects back.
 
@@ -46,6 +49,10 @@ laravel::Application::configure().with_errors(|errors, _| {
     errors.dont_flash(["card_number", "cvc"]);
 });
 ```
+
+For a list of cards, exclude the entire collection with `errors.dont_flash(["cards"])`.
+Laravel for Rust 0.2 matches exact paths for old input exclusions. A wildcard path such as
+`cards.*.cvc` leaves list entries in the session.
 
 The rules discard the PAN and CVC after validation and omit them from diagnostics. The
 checks establish syntactic plausibility. Use your payment provider to verify an account or a

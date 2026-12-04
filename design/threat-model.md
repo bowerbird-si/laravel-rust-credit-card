@@ -6,13 +6,13 @@ This document describes the security boundaries, threats, and mitigations for `l
 
 - **Primary Account Numbers (PANs):** Sensitive cardholder data. Must never appear in logs, error messages, `Debug` or `Display` output, panics, or flashed session data.
 - **Card Verification Codes (CVCs / CVVs):** Sensitive authentication data that must never be stored, logged, cached, or echoed in diagnostics or rule state.
-- **Expiration dates:** Submitted alongside PANs in untrusted request payloads; parsing untrusted date strings and format strings must not panic or consume unbounded CPU/memory.
+- **Expiration dates:** Submitted alongside PANs in untrusted request payloads; parsing untrusted date strings must not panic or allocate memory in proportion to the submitted value.
 
 ## 2. Trust boundaries and entry points
 
 1. **Untrusted request input** entering `CardNumber`, `CardCvc`, `CardExpirationYear`, `CardExpirationMonth`, and `CardExpirationDate` validation rules (JSON bodies, form-encoded bodies, query parameters — potentially arbitrary strings, deeply nested structures, control characters, NUL bytes, oversized payloads, non-ASCII text, floats, or out-of-range integers).
 2. **Direct core API callers** passing untrusted strings to brand recognition, Luhn checks, CVC checks, and expiration validators.
-3. **Caller-supplied format strings** passed to `CardExpirationDate` (normally static application literals, but treated defensively so malformed or adversarial format strings fail closed without panics or quadratic work).
+3. **Trusted configuration** includes format strings passed to `CardExpirationDate` and custom PAN prefixes. Configure them in application code and keep them independent of request input.
 4. **Laravel HTTP response path** when validation fails on a payment form request.
 
 ## 3. Threats and mitigations
@@ -25,13 +25,13 @@ This document describes the security boundaries, threats, and mitigations for `l
   - Validated `Card` values retain only the built-in brand. The five Laravel rule structs omit their
     configuration fields in `Debug`.
   - `CardCvc` resolves explicit card-number constructor inputs immediately to brand / allowed CVC length metadata and discards the PAN so no raw PAN stays in memory on the rule instance.
-  - Zero logging calls emitting card or CVC values; verified by dedicated privacy tests capturing `log`/`tracing` output and formatting `Debug`/`Display` on valid and invalid inputs.
+  - No runtime logging sites. Privacy tests check diagnostic formatting and HTTP responses.
 
 ### T2. Sensitive input flashed as old input on a browser validation redirect
 
 - **Risk:** When a browser (non-JSON) form fails validation on a route with a session, Laravel for Rust redirects back and flashes the submitted input to the session. By default it leaves out only the password fields, so a card number and CVC posted by a browser form would sit in the session store.
 - **Mitigation:**
-  - Laravel for Rust 0.2 already has the hook an application needs: `Errors::dont_flash` names the fields that are never flashed. The package documents that an application with a card form must add its card number and CVC fields there, next to the rules.
+  - Laravel for Rust 0.2 already has the hook an application needs: `Errors::dont_flash` names the fields that are never flashed. The package documents exact names for scalar fields and the entire collection path for a variable-length card list.
   - An integration test in the adapter checks the documented setup: a failed card form redirects back with the errors, and the flashed input contains neither the card number nor the CVC.
   - The rules never write input anywhere, and a JSON request gets a `422` response without flashed input.
   - The package cannot register fields on the application's behalf, in either framework; this is a documented setup step, not a framework gap.
@@ -46,7 +46,7 @@ This document describes the security boundaries, threats, and mitigations for `l
     The parser checks remaining bytes for invalid characters before reporting a length failure.
   - Built-in PANs accept up to 19 digits and built-in CVCs up to 4. A CVC with a disallowed byte
     length is rejected before scanning its digits.
-  - Parse the caller-supplied format string once, in linear time; a token the port does not support fails closed instead of being interpreted.
+  - Compile the trusted format once in linear time. Each parse uses working memory bounded by the compiled format. Custom prefix validation can scan the input once per configured prefix.
   - Parse JSON integer inputs with `InputNumber::as_i64()`, rejecting out-of-range integers and floating-point values cleanly.
   - Provide `cargo-fuzz` targets with committed corpora for every parser of untrusted input:
     1. PAN recognition and validation parser;
@@ -61,7 +61,7 @@ This document describes the security boundaries, threats, and mitigations for `l
   - End-of-month rollover (for example validating February on January 31) or stale mutable error messages on reused rule instances could falsely reject valid cards or report misleading errors.
   - Mixed system/test clocks could break expiration boundaries near century transitions or in tests.
 - **Mitigation:**
-  - Fail closed on all unrecognized types, non-ASCII digits, control bytes, embedded NULs, and unsupported format specifiers.
+  - Reject unrecognized types, non-ASCII digits, embedded NULs, and unsupported format specifiers. PAN and split date fields handle only the ASCII whitespace defined in the specification.
   - Reject raw integers in `CardExpirationDate`, enforce strict Gregorian date validity and byte-exact round-trip format matching.
   - Use a single clock source (`laravel::now()` or caller-supplied civil date) and stateless validation rules.
   - Maintain parity fixtures covering all 15 brands, length boundaries, date rollovers, and invalid input types.
