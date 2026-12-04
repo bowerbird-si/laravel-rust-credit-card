@@ -738,7 +738,7 @@
             "ability": "expiration.boundaries",
             "op": "expiration_validate",
             "input": {
-                "now": "2026-01-28 12:00:00",
+                "now": "2026-01-28 09:30:00",
                 "year": {
                     "kind": "string",
                     "value": "2026"
@@ -1853,7 +1853,7 @@
                 },
                 "value": {
                     "kind": "string",
-                    "value": "02/26"
+                    "value": "02/27"
                 }
             },
             "php": {
@@ -3561,7 +3561,7 @@
                 "values": [
                     {
                         "kind": "string",
-                        "value": "4111111"
+                        "value": "4111000"
                     },
                     {
                         "kind": "string",

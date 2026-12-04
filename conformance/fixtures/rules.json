@@ -38,7 +38,7 @@
                 },
                 "value": {
                     "kind": "string",
-                    "value": "4111111111111111"
+                    "value": "4111000000000008"
                 }
             },
             "php": {
@@ -56,7 +56,7 @@
                 },
                 "value": {
                     "kind": "int",
-                    "value": 4111111111111111
+                    "value": 4111000000000008
                 }
             },
             "php": {
@@ -92,7 +92,7 @@
                 },
                 "value": {
                     "kind": "string",
-                    "value": "4111-1111-1111-1111"
+                    "value": "4111-0000-0000-0008"
                 }
             },
             "php": {
@@ -110,7 +110,7 @@
                 },
                 "value": {
                     "kind": "string",
-                    "value": "4111111"
+                    "value": "4111000"
                 }
             },
             "php": {
@@ -128,7 +128,7 @@
                 },
                 "value": {
                     "kind": "string",
-                    "value": "4111111111111112"
+                    "value": "4111000000000009"
                 }
             },
             "php": {
@@ -149,7 +149,7 @@
                     "value": [
                         {
                             "kind": "string",
-                            "value": "4111111111111111"
+                            "value": "4111000000000008"
                         }
                     ]
                 }
@@ -170,11 +170,11 @@
                 "values": [
                     {
                         "kind": "string",
-                        "value": "4111111"
+                        "value": "4111000"
                     },
                     {
                         "kind": "string",
-                        "value": "4111111111111112"
+                        "value": "4111000000000009"
                     },
                     {
                         "kind": "string",
@@ -306,7 +306,7 @@
                             "rule": "card_cvc",
                             "card_number": {
                                 "kind": "string",
-                                "value": "4111111111111111"
+                                "value": "4111000000000008"
                             }
                         }
                     ],
@@ -354,7 +354,7 @@
                             "rule": "card_cvc",
                             "card_number": {
                                 "kind": "string",
-                                "value": "4111111111111111"
+                                "value": "4111000000000008"
                             }
                         }
                     ],
@@ -399,7 +399,7 @@
                             "rule": "card_cvc",
                             "card_number": {
                                 "kind": "string",
-                                "value": "4111111111111111"
+                                "value": "4111000000000008"
                             }
                         }
                     ],
@@ -460,7 +460,7 @@
                             "rule": "card_cvc",
                             "card_number": {
                                 "kind": "string",
-                                "value": "4111111111111111"
+                                "value": "4111000000000008"
                             }
                         }
                     ],
@@ -489,7 +489,7 @@
                 "data": {
                     "card_number": {
                         "kind": "string",
-                        "value": "4111111111111112"
+                        "value": "4111000000000009"
                     },
                     "expiration_year": {
                         "kind": "string",
@@ -558,7 +558,7 @@
                             "rule": "card_cvc",
                             "card_number": {
                                 "kind": "string",
-                                "value": "4111111111111111"
+                                "value": "4111000000000008"
                             }
                         }
                     ]
@@ -989,7 +989,7 @@
                 "data": {
                     "card_number": {
                         "kind": "string",
-                        "value": "4111 1111 1111 1111"
+                        "value": "4111 0000 0000 0008"
                     }
                 },
                 "rules": {
@@ -1014,7 +1014,7 @@
                 "data": {
                     "card_number": {
                         "kind": "string",
-                        "value": " 4111 1111 1111 1111"
+                        "value": " 4111 0000 0000 0008"
                     }
                 },
                 "rules": {
@@ -1072,7 +1072,7 @@
                 "data": {
                     "card_number": {
                         "kind": "string",
-                        "value": "4111111"
+                        "value": "4111000"
                     }
                 },
                 "rules": {

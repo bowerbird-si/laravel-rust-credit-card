@@ -47,8 +47,9 @@ as a category (`card_not_found`, `characters`, `length`, `checksum`, `pattern`, 
 exception's text: the upstream's exception messages contain the card number, and that text must not
 reach a fixture.
 
-Every card number in a case is synthetic: a brand prefix, zero padding and a check digit computed
-with the public Luhn algorithm. No number is copied from the upstream's tests and none is real.
+Every card number in a case is synthetic: a brand prefix, zero padding (a few end in a small non-zero
+number instead), and a check digit computed with the public Luhn algorithm. The spec writer checked that
+no card number in a case equals a number in the upstream's test files. None is real.
 
 ## Fixture count
 

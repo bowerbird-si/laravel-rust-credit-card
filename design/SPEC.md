@@ -405,7 +405,7 @@ A rule spec is `{"rule": "card_number"}`; `{"rule": "card_cvc", "card_number": .
 
 ### 7.5 Test card numbers
 
-Every card number in the cases is synthetic: a brand prefix, zero padding and a check digit computed with the public Luhn algorithm. None is copied from the upstream's test files, and none is a real card number.
+Every card number in the cases is synthetic: a brand prefix, zero padding (a few end in a small non-zero number instead) and a check digit computed with the public Luhn algorithm. None equals a number in the upstream's test files, and none is a real card number.
 
 ## 8. Provenance log
 
