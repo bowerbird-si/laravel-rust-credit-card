@@ -38,6 +38,9 @@ translation keys for applications that use them.
 
 ## Browser forms
 
+Submit the PAN and CVC in the body of a POST request. Keep both out of URLs and query strings.
+Laravel can save the full URL of a GET request in the session as a future redirect target.
+
 Configure date formats and custom brand prefixes in application code. Form inputs supply only
 the values being validated.
 

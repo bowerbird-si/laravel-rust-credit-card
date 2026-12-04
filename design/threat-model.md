@@ -10,7 +10,7 @@ This document describes the security boundaries, threats, and mitigations for `l
 
 ## 2. Trust boundaries and entry points
 
-1. **Untrusted request input** entering `CardNumber`, `CardCvc`, `CardExpirationYear`, `CardExpirationMonth`, and `CardExpirationDate` validation rules (JSON bodies, form-encoded bodies, query parameters — potentially arbitrary strings, deeply nested structures, control characters, NUL bytes, oversized payloads, non-ASCII text, floats, or out-of-range integers).
+1. **Untrusted request input** entering `CardNumber`, `CardCvc`, `CardExpirationYear`, `CardExpirationMonth`, and `CardExpirationDate` validation rules (JSON or form-encoded POST bodies — potentially arbitrary strings, deeply nested structures, control characters, NUL bytes, oversized payloads, non-ASCII text, floats, or out-of-range integers).
 2. **Direct core API callers** passing untrusted strings to brand recognition, Luhn checks, CVC checks, and expiration validators.
 3. **Trusted configuration** includes format strings passed to `CardExpirationDate` and custom PAN prefixes. Configure them in application code and keep them independent of request input.
 4. **Laravel HTTP response path** when validation fails on a payment form request.
@@ -35,6 +35,12 @@ This document describes the security boundaries, threats, and mitigations for `l
   - An integration test in the adapter checks the documented setup: a failed card form redirects back with the errors, and the flashed input contains neither the card number nor the CVC.
   - The rules never write input anywhere, and a JSON request gets a `422` response without flashed input.
   - The package cannot register fields on the application's behalf, in either framework; this is a documented setup step, not a framework gap.
+
+### Browser URL retention
+
+Applications must submit the PAN and CVC in POST bodies and keep them out of URLs and query strings.
+Laravel for Rust 0.2 can store the full URL from a GET request in the session's previous URL.
+The old input exclusions do not apply to that URL.
 
 ### T3. Denial of service (ReDoS, panics, integer overflow, memory exhaustion)
 
