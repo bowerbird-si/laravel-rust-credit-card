@@ -2,6 +2,39 @@
 
 Map calls from laravel-validation-rules/credit-card to the Rust types, including immutable card metadata and typed custom brand definitions.
 
+## Before and after
+
+PHP (`laravel-validation-rules/credit-card`):
+
+```php
+$request->validate([
+    'card_number' => ['required', new CardNumber()],
+    'cvc' => ['required', new CardCvc($request->input('card_number'))],
+    'expiration' => ['required', new CardExpirationDate('m/y')],
+]);
+```
+
+Rust (`laravel-rust-credit-card`):
+
+```rust
+use laravel_rust_credit_card::{CardCvc, CardExpirationDate, CardNumber};
+
+#[laravel::input]
+#[validate(anyone)]
+struct Checkout {
+    #[validate(required, CardNumber::new())]
+    card_number: String,
+
+    #[validate(required, CardCvc::for_field("card_number"))]
+    cvc: String,
+
+    #[validate(required, CardExpirationDate::new("m/y"))]
+    expiration: String,
+}
+```
+
+## API mapping
+
 | PHP | Rust |
 | --- | --- |
 | `Factory::makeFromNumber($number)` | `Card::parse(number)` |
