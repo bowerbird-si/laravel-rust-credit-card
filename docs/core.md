@@ -1,6 +1,6 @@
 # Framework-free validation
 
-Use laravel-rust-credit-card-core to validate card numbers, built-in and custom brands, security codes and expiration dates without any web framework dependency.
+Validate card numbers, built-in and custom brands, security codes, and expiration dates with no web framework.
 
 ```toml
 [dependencies]

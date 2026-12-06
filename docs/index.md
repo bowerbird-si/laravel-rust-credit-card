@@ -1,8 +1,8 @@
 # laravel-rust-credit-card
 
-Validate credit card numbers, CVC codes and expiration dates in Rust and Laravel for Rust, following [laravel-validation-rules/credit-card](https://github.com/laravel-validation-rules/credit-card) 1.12.3.
+Validate credit card numbers, CVC codes, and expiration dates in Rust and Laravel for Rust with redacted errors.
 
-Use `laravel-rust-credit-card` for Laravel validation rules, or depend directly on `laravel-rust-credit-card-core` for zero-dependency validation with redacted errors that never include card data.
+Port of [laravel-validation-rules/credit-card](https://github.com/laravel-validation-rules/credit-card) 1.12.3. Use `laravel-rust-credit-card` for Laravel validation rules, or depend directly on `laravel-rust-credit-card-core` for zero-dependency validation with redacted errors that never include card data.
 
 ## Start
 

@@ -30,3 +30,9 @@ and the application setting that keeps card fields out of browser sessions.
 - A formatted expiration date preserves its parsed four-digit year. For example, PHP can
   reinterpret the year in `0026-12` as 2026 after parsing. The port treats year 0026 as outside
   the accepted range and reports an invalid expiration date.
+
+## Next steps
+
+- Configure Laravel rules, custom messages, and `Errors::dont_flash` in [Validation rules](rules.md).
+- Copy tested core and checkout recipes from the [Cookbook](cookbook.md).
+- Look up error variants and brand rules in [Troubleshooting](troubleshooting.md).

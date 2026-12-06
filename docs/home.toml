@@ -1,6 +1,6 @@
 tagline = "Credit card number, expiration date and CVC validation for Laravel for Rust."
 lead = "Port of laravel-validation-rules/credit-card 1.12.3, tested against 834 PHP-generated fixtures. Validate card numbers, expiration dates and CVC codes in Laravel forms or with the dependency-free core crate, with redacted errors that never repeat card data."
-install = "cargo add laravel-rust-credit-card@0.1"
+install = "cargo add laravel-rust-credit-card"
 
 [[feature]]
 title = "Laravel validation rules"
@@ -37,4 +37,17 @@ struct Checkout {
     #[validate(required, CardExpirationDate::new("m/y"))]
     expiration: String,
 }
+"""
+
+[[example]]
+title = "Parse and inspect a card without Laravel"
+text = "Use the dependency-free core crate to parse a grouped PAN, verify its Luhn checksum, and check CVC length."
+lang = "rust"
+code = """
+use laravel_rust_credit_card_core::{Brand, Card, CardType};
+
+let card = Card::parse("4111 0000 0000 0008")?;
+assert_eq!(card.brand(), Brand::Visa);
+assert_eq!(card.brand().card_type(), CardType::Credit);
+assert!(card.is_valid_cvc("012"));
 """
