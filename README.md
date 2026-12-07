@@ -109,10 +109,10 @@ See the [guide](docs/index.md).
 ## Compatibility
 
 <!-- kit:compatibility -->
-| Crate | Framework | MSRV |
-| --- | --- | --- |
-| `laravel-rust-credit-card` | `laravel-rust` 0.2 | 1.99 |
-| `laravel-rust-credit-card-core` | none | 1.99 |
+| Crate | Framework | Lowest supported | Latest tested | MSRV |
+| --- | --- | --- | --- | --- |
+| `laravel-rust-credit-card` | `laravel-rust` 0.2 | 0.2.0 | 0.2.0 | 1.99 |
+| `laravel-rust-credit-card-core` | none | — | — | 1.99 |
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
