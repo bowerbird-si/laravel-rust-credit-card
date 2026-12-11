@@ -69,7 +69,7 @@ Errors never repeat the submitted card number or CVC.
 ### Failed checkout redirects flash card numbers into the session
 
 - **Cause:** Laravel flashes request input on validation redirect unless fields are explicitly excluded.
-- **Fix:** Add `errors.dont_flash(["card_number", "cvc"])` in `Application::configure().with_errors(...)`. In Laravel for Rust 0.2, `dont_flash` matches literal paths, so exclude a whole nested array key (such as `"cards"`) rather than `"cards.*.cvc"`.
+- **Fix:** Add `errors.dont_flash(["card_number", "cvc"])` in `Application::configure().with_errors(...)`. In Laravel for Rust 0.3, `dont_flash` matches literal paths, so exclude a whole nested array key (such as `"cards"`) rather than `"cards.*.cvc"`.
 
 ## Next steps
 

@@ -54,7 +54,7 @@ laravel::Application::configure().with_errors(|errors, _| {
 ```
 
 For a list of cards, exclude the entire collection with `errors.dont_flash(["cards"])`.
-Laravel for Rust 0.2 matches exact paths for old input exclusions. A wildcard path such as
+Laravel for Rust 0.3 matches exact paths for old input exclusions. A wildcard path such as
 `cards.*.cvc` leaves list entries in the session.
 
 The rules discard the PAN and CVC after validation and omit them from diagnostics. The

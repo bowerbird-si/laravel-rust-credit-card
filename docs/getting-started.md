@@ -6,7 +6,7 @@ Install laravel-rust-credit-card to validate card numbers, security codes and ex
 
 | Crate | Purpose | Framework dependency |
 | --- | --- | --- |
-| `laravel-rust-credit-card` | Five Laravel validation rules (`CardNumber`, `CardCvc`, `CardExpirationDate`, `CardExpirationYear`, `CardExpirationMonth`), translation keys, plus re-exports of the core types. | `laravel-rust` 0.2 |
+| `laravel-rust-credit-card` | Five Laravel validation rules (`CardNumber`, `CardCvc`, `CardExpirationDate`, `CardExpirationYear`, `CardExpirationMonth`), translation keys, plus re-exports of the core types. | `laravel-rust` 0.3 |
 | `laravel-rust-credit-card-core` | Standalone `Card`, `Brand`, `CardSpec`, `YearMonth`, `ExpirationFormat`, `passes_luhn`, and `is_valid_cvc_length`. | None |
 
 ## Install in a Laravel for Rust app
@@ -15,8 +15,8 @@ Add both `laravel-rust` and `laravel-rust-credit-card` to `Cargo.toml`:
 
 ```toml
 [dependencies]
-laravel-rust = { version = "0.2", default-features = false }
-laravel-rust-credit-card = "0.1"
+laravel-rust = { version = "0.3", default-features = false }
+laravel-rust-credit-card = "0.2"
 ```
 
 ## Validate a checkout request
@@ -58,7 +58,7 @@ If you only need card brand detection, Luhn checks, CVC length validation and ex
 
 ```toml
 [dependencies]
-laravel-rust-credit-card-core = "0.1"
+laravel-rust-credit-card-core = "0.2"
 ```
 
 ```rust

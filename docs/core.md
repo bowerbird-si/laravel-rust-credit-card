@@ -4,7 +4,7 @@ Validate card numbers, built-in and custom brands, security codes, and expiratio
 
 ```toml
 [dependencies]
-laravel-rust-credit-card-core = "0.1"
+laravel-rust-credit-card-core = "0.2"
 ```
 
 ## Parsing and brand detection

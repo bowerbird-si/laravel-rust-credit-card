@@ -15,8 +15,8 @@ homepage.workspace = true
 authors.workspace = true
 
 [dependencies]
-laravel-rust = { version = "0.2", default-features = false }
-laravel-rust-credit-card-core = { version = "0.1.0", path = "../laravel-rust-credit-card-core" }
+laravel-rust = { version = "0.3", default-features = false }
+laravel-rust-credit-card-core = { version = "0.2.0", path = "../laravel-rust-credit-card-core" }
 
 [lints]
 workspace = true

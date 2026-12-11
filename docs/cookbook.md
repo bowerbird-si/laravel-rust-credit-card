@@ -129,7 +129,7 @@ let app = Application::configure()
     .create();
 ```
 
-In Laravel for Rust 0.2, `dont_flash` matches literal paths—if you collect an array of cards under `cards`, exclude `"cards"` as a whole rather than `"cards.*.cvc"`. Never pass card numbers or CVCs in URL query strings.
+In Laravel for Rust 0.3, `dont_flash` matches literal paths—if you collect an array of cards under `cards`, exclude `"cards"` as a whole rather than `"cards.*.cvc"`. Never pass card numbers or CVCs in URL query strings.
 
 ## Next steps
 

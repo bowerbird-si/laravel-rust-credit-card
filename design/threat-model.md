@@ -31,7 +31,7 @@ This document describes the security boundaries, threats, and mitigations for `l
 
 - **Risk:** When a browser (non-JSON) form fails validation on a route with a session, Laravel for Rust redirects back and flashes the submitted input to the session. By default it leaves out only the password fields, so a card number and CVC posted by a browser form would sit in the session store.
 - **Mitigation:**
-  - Laravel for Rust 0.2 already has the hook an application needs: `Errors::dont_flash` names the fields that are never flashed. The package documents exact names for scalar fields and the entire collection path for a variable-length card list.
+  - In Laravel for Rust 0.3, the application controls old-input exclusions: `Errors::dont_flash` names the fields that are never flashed. The package documents exact names for scalar fields and the entire collection path for a variable-length card list.
   - An integration test in the adapter checks the documented setup: a failed card form redirects back with the errors, and the flashed input contains neither the card number nor the CVC.
   - The rules never write input anywhere, and a JSON request gets a `422` response without flashed input.
   - The package cannot register fields on the application's behalf, in either framework; this is a documented setup step, not a framework gap.
@@ -39,7 +39,7 @@ This document describes the security boundaries, threats, and mitigations for `l
 ### Browser URL retention
 
 Applications must submit the PAN and CVC in POST bodies and keep them out of URLs and query strings.
-Laravel for Rust 0.2 can store the full URL from a GET request in the session's previous URL.
+Laravel for Rust 0.3 can store the full URL from a GET request in the session's previous URL.
 The old input exclusions do not apply to that URL.
 
 ### T3. Denial of service (ReDoS, panics, integer overflow, memory exhaustion)
