@@ -5,10 +5,15 @@ use laravel::validation::{Field, InputValue, Rule, RuleError, ValidationRule};
 use crate::{Brand, Card, CreditCardError, ExpirationError, ExpirationFormat, YearMonth};
 
 fn text(value: Option<&InputValue>) -> Option<&str> {
-    match value? {
-        InputValue::String(text) => Some(text),
-        InputValue::Number(number) if number.as_i64().is_some() => Some(number.as_str()),
-        _ => None,
+    let value = value?;
+    if let Some(text) = value.as_str() {
+        Some(text)
+    } else if let Some(number) = value.as_number()
+        && number.as_i64().is_some()
+    {
+        Some(number.as_str())
+    } else {
+        None
     }
 }
 
@@ -276,7 +281,7 @@ impl CardExpirationDate {
     );
 
     fn check(&self, value: Option<&InputValue>) -> Result<YearMonth, ExpirationError> {
-        let Some(InputValue::String(value)) = value else {
+        let Some(value) = value.and_then(InputValue::as_str) else {
             return Err(ExpirationError::Format);
         };
         self.format
