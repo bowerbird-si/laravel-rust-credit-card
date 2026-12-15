@@ -4,7 +4,7 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-credit-card/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-credit-card/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-credit-card?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-credit-card) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-credit-card?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-credit-card) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%20834%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE)
 <!-- /kit:badges -->
 
-Rust port of [`laravel-validation-rules/credit-card`](https://github.com/laravel-validation-rules/credit-card): credit card number, expiration date, and CVC validation rules.
+Independent Rust implementation of the behaviour of [`laravel-validation-rules/credit-card`](https://github.com/laravel-validation-rules/credit-card): credit card number, expiration date, and CVC validation rules.
 
 It aims to produce the same output as the PHP package on Laravel for Rust, and is tested against fixtures
 that PHP itself generates.

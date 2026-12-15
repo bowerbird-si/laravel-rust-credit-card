@@ -1,6 +1,6 @@
 [package]
 name = "laravel-rust-credit-card"
-description = "Rust port of laravel-validation-rules/credit-card: credit card number, expiration date, and CVC validation rules. Community package, not affiliated with Laravel."
+description = "Independent Rust implementation of the behaviour of laravel-validation-rules/credit-card: credit card number, expiration date, and CVC validation rules. Community package, not affiliated with Laravel."
 documentation = "https://docs.rs/laravel-rust-credit-card"
 readme = "README.md"
 keywords = ["laravel", "credit-card", "luhn", "validation", "cvc"]
