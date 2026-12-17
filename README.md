@@ -13,8 +13,8 @@ that PHP itself generates.
 
 ```toml
 [dependencies]
-laravel-rust = { version = "0.3", default-features = false }
-laravel-rust-credit-card = "0.2"
+laravel-rust = { version = "0.4", default-features = false }
+laravel-rust-credit-card = "0.3"
 ```
 
 ```rust
@@ -111,7 +111,7 @@ See the [guide](docs/index.md).
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-credit-card` | `laravel-rust` 0.3 | 0.3.0 | 0.3.0 | 1.99 |
+| `laravel-rust-credit-card` | `laravel-rust` 0.4 | 0.4.0 | 0.4.0 | 1.99 |
 | `laravel-rust-credit-card-core` | none | — | — | 1.99 |
 <!-- /kit:compatibility -->
 
