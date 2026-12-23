@@ -15,8 +15,8 @@ Add both `laravel-rust` and `laravel-rust-credit-card` to `Cargo.toml`:
 
 ```toml
 [dependencies]
-laravel-rust = { version = "0.4", default-features = false }
-laravel-rust-credit-card = "0.3"
+laravel-rust = { version = "0.5", default-features = false }
+laravel-rust-credit-card = "0.4"
 ```
 
 ## Validate a checkout request
@@ -58,7 +58,7 @@ If you only need card brand detection, Luhn checks, CVC length validation and ex
 
 ```toml
 [dependencies]
-laravel-rust-credit-card-core = "0.3"
+laravel-rust-credit-card-core = "0.4"
 ```
 
 ```rust

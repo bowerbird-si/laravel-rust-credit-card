@@ -1,7 +1,7 @@
 # laravel-rust-credit-card
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-credit-card/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-credit-card/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-credit-card?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-credit-card) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-credit-card?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-credit-card) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%20834%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-credit-card/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-credit-card/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-credit-card?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-credit-card) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-credit-card?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-credit-card) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%20834%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE) [![Discord](https://img.shields.io/badge/community-Discord-5865F2?style=flat&logo=discord)](https://bowerbird.si/community)
 <!-- /kit:badges -->
 
 Independent Rust implementation of the behaviour of [`laravel-validation-rules/credit-card`](https://github.com/laravel-validation-rules/credit-card): credit card number, expiration date, and CVC validation rules.
@@ -13,8 +13,8 @@ that PHP itself generates.
 
 ```toml
 [dependencies]
-laravel-rust = { version = "0.4", default-features = false }
-laravel-rust-credit-card = "0.3"
+laravel-rust = { version = "0.5", default-features = false }
+laravel-rust-credit-card = "0.4"
 ```
 
 ```rust
@@ -111,7 +111,7 @@ See the [guide](docs/index.md).
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-credit-card` | `laravel-rust` 0.4 | 0.4.0 | 0.4.0 | 1.99 |
+| `laravel-rust-credit-card` | `laravel-rust` 0.5 | 0.5.0 | 0.5.0 | 1.99 |
 | `laravel-rust-credit-card-core` | none | — | — | 1.99 |
 <!-- /kit:compatibility -->
 
