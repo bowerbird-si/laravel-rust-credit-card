@@ -6,7 +6,7 @@ Install laravel-rust-credit-card to validate card numbers, security codes and ex
 
 | Crate | Purpose | Framework dependency |
 | --- | --- | --- |
-| `laravel-rust-credit-card` | Five Laravel validation rules (`CardNumber`, `CardCvc`, `CardExpirationDate`, `CardExpirationYear`, `CardExpirationMonth`), translation keys, plus re-exports of the core types. | `laravel-rust` 0.4 |
+| `laravel-rust-credit-card` | Five Laravel validation rules (`CardNumber`, `CardCvc`, `CardExpirationDate`, `CardExpirationYear`, `CardExpirationMonth`), translation keys, plus re-exports of the core types. | `laravel-rust` 0.7 |
 | `laravel-rust-credit-card-core` | Standalone `Card`, `Brand`, `CardSpec`, `YearMonth`, `ExpirationFormat`, `passes_luhn`, and `is_valid_cvc_length`. | None |
 
 ## Install in a Laravel for Rust app
